@@ -12,3 +12,6 @@
 | v0.9.1 | [下载 v0.9.1](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.1.zip) | `d90ba878475a46a255066d8aa15205a19504567cdb9a3fb85e7434ab4f995b30` |
 
 先解压完整 ZIP，再关闭 BetterGI，双击「一键安装.cmd」。说明及许可在各压缩包内。源码与最新说明见[主分支](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced)。
+
+
+- [独立材料折算停刷补丁（v0.1.0–v0.2.0 历史归档）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/material-fold)：适用于原背包材料统计插件，最后验证基线 BGI 0.68.0 / 背包材料统计 v2.77；完整养成增强版无需额外安装。
