@@ -1,0 +1,9 @@
+node_modules/
+record/**
+!record/.gitkeep
+*.log
+raw/
+legacy/
+core/legacy-generated.js
+data/route-cooldown-rules.json
+data/legacy-monster-families.json

@@ -1,0 +1,42 @@
+{
+  "characterName": "沃雅妮莎",
+  "requestedTab": "圣遗物",
+  "ok": true,
+  "tabClicked": true,
+  "cleanup": { "status": "succeeded" },
+  "reportPath": "record/artifact-guide-samples/20261014135445043-706610/sample.json",
+  "fixtureSource": "2026-10-14 实际采样的推荐相关OCR区域；不包含截图、UID或无关角色",
+  "snapshots": {
+    "first": {
+      "screen": { "width": 1920, "height": 1080 },
+      "snapshot_id": "20261014135445043-706610-5",
+      "regions": [
+        { "text": "沃雅妮莎", "x": 774, "y": 117, "width": 119, "height": 35 },
+        { "text": "当前圣遗物", "x": 670, "y": 377, "width": 125, "height": 29 },
+        { "text": "推荐: 5星圣遗物 +20", "x": 668, "y": 411, "width": 209, "height": 27 },
+        { "text": "推荐圣遗物搭配方案", "x": 649, "y": 599, "width": 222, "height": 27 },
+        { "text": "数据来源于近期活跃玩家", "x": 1632, "y": 602, "width": 213, "height": 20 },
+        { "text": "方案一:千岩牢固x4", "x": 655, "y": 642, "width": 216, "height": 30 },
+        { "text": "90.0%", "x": 1748, "y": 641, "width": 91, "height": 31 },
+        { "text": "成功挑战「祝圣秘境：不移」获得", "x": 780, "y": 711, "width": 341, "height": 27 },
+        { "text": "方案二:千岩牢固x2 花海甘露之光x2", "x": 659, "y": 816, "width": 390, "height": 29 },
+        { "text": "5.8%", "x": 1768, "y": 814, "width": 71, "height": 31 },
+        { "text": "成功挑战「祝圣秘境：不移」获得", "x": 780, "y": 883, "width": 341, "height": 29 },
+        { "text": "成功挑战「祝圣秘境：遗世边垒」获得", "x": 778, "y": 1009, "width": 391, "height": 26 }
+      ]
+    },
+    "second": {
+      "screen": { "width": 1920, "height": 1080 },
+      "snapshot_id": "20261014135445043-706610-6",
+      "regions": [
+        { "text": "沃雅妮莎", "x": 774, "y": 117, "width": 119, "height": 35 },
+        { "text": "推荐圣遗物搭配方案", "x": 649, "y": 599, "width": 222, "height": 27 },
+        { "text": "方案一:千岩牢固x4", "x": 655, "y": 642, "width": 216, "height": 30 },
+        { "text": "90.0%", "x": 1748, "y": 641, "width": 91, "height": 31 },
+        { "text": "成功挑战「祝圣秘境：不移」获得", "x": 780, "y": 711, "width": 341, "height": 27 },
+        { "text": "方案二:千岩牢固x2 花海甘露之光x2", "x": 659, "y": 816, "width": 390, "height": 29 },
+        { "text": "成功挑战「祝圣秘境：不移」获得", "x": 780, "y": 883, "width": 341, "height": 29 }
+      ]
+    }
+  }
+}
