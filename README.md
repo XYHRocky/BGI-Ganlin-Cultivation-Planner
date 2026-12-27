@@ -4,6 +4,9 @@
 
 ### 安装包与版本历史
 
+- [独立材料折算停刷补丁（v0.1.0–v0.2.0 历史归档）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/material-fold)：适用于原背包材料统计插件，最后验证基线 BGI 0.68.0 / 背包材料统计 v2.77；完整养成增强版无需额外安装。
+
+
 - [下载最新 v0.9.6 一键安装包（ZIP）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.6.zip)
 - [全部 v0.9.1–v0.9.6 安装包与 SHA-256 校验值](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/installers)
 - 主分支保留六个已发布源码快照的提交历史；历史版本源码可在 `release/v0.9.x` 分支查看。当前公开测试版不代表 BGI 官方已收录。
