@@ -38,3 +38,8 @@ SOFTWARE.
 达妮卡首领备用依赖：DarkFlameMaster（https://github.com/1004452714/AutoBoss）的「批量讨伐角色养成材料BOSS」v0.8.5。安装器从 BGI 社区仓库或本机读取并逐文件校验，生成本地依赖目录，公开发行包不包含其 JS 源码、路线和识别素材；除本地资源路径改写以外复用原版逻辑。请勿未经授权重新分发生成产物。
 
 官方 BGI 模型资源：BetterGI.Assets.Model 1.0.42（https://www.nuget.org/packages/BetterGI.Assets.Model/1.0.42），一键安装时按需从官方来源下载完整模型包，并校验官方整包 SHA512 及全部45项模型文件，备份既有模型目录后整体更新。发行压缩包不附带模型资源。
+
+长期每日计划的可选委托依赖为 DarkFlameMaster 的 [AutoCommissionNova v1.0.5](https://github.com/babalae/bettergi-scripts-list/tree/main/repo/js/AutoCommissionNova)，由玩家在 BGI 单独订阅并运行。本包不含该脚本源码、配置、图片或路线。备用秘境名称及对应套装核对自 BGI 0.69.0 官方 GameTask/AutoTrackPath/Assets/tp.json，不附带原资源。
+
+## 可选自动每日委托依赖
+DarkFlameMaster 的 AutoCommissionNova 1.0.5：官方脚本仓库固定提交 1f86b63cb13ea9a08d7393d9fdda3c817130742c（https://github.com/babalae/bettergi-scripts-list ）。安装器仅在缺失时从官方仓库下载并核验，不再分发其原代码和识别素材；保留上游作者、文档与许可说明。

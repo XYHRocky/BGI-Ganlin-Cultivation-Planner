@@ -4,7 +4,7 @@ import { createExecutionOutcome, updateRunOutcome } from './execution-outcome.js
 /** 获取单个已尝试任务关联的材料，沿合成配方补齐同系列各阶。 */
 function collectTaskMaterialIds(outcome, execution, materials, recipes, trackedIds) {
   if (outcome.status === 'skipped' || ['party', 'preflight'].includes(outcome.stage)
-    || outcome.taskType === 'artifactDomain') return [];
+    || outcome.taskType === 'artifactDomain' || outcome.taskType === 'leyLine' || outcome.evidence?.dailyFallback) return [];
   const allowed = new Set(trackedIds.map(String));
   const task = outcome.evidence?.task ?? ((execution.task?.bossName ?? execution.task?.domainName) === outcome.targetName
     ? execution.task : null);
@@ -95,7 +95,7 @@ export function applyRunRewardEvidence(execution, {
     appliedGains: Object.keys(rewards.trackedRewards).length > 0,
   });
   execution.tasks = (execution.tasks ?? []).map((outcome) => {
-    if (outcome.status === 'skipped' || outcome.taskType === 'artifactDomain') return outcome;
+    if (outcome.status === 'skipped' || outcome.taskType === 'artifactDomain' || outcome.evidence?.dailyFallback) return outcome;
     const ids = collectTaskMaterialIds(outcome, execution, materials, recipes, trackedMaterialIds);
     const names = new Set(ids.map((id) => materials[id]?.name ?? id));
     const gains = Object.fromEntries(Object.entries(rewards.trackedRewards).filter(([name]) => names.has(name)));
@@ -116,7 +116,7 @@ export function applyRunRewardEvidence(execution, {
   });
   // 运行收益结论可更新，原始失败和取消结论不能被后续采集收益覆盖。
   if (execution.status !== 'failed' && execution.code !== 'cancelled') {
-    const relevantTasks = execution.tasks.filter((task) => task.status !== 'skipped' && task.taskType !== 'artifactDomain');
+    const relevantTasks = execution.tasks.filter((task) => task.status !== 'skipped' && task.taskType !== 'artifactDomain' && !task.evidence?.dailyFallback);
     const applicable = relevantTasks.length > 0 || attemptedIds.length > 0;
     if (applicable) {
       updateRunOutcome(execution, {

@@ -92,7 +92,7 @@ export async function runBoundedResinQueue(entries, executeEntry) {
   return results;
 }
 
-function compileEntry(task, policy, settings, domainResinPolicy) {
+export function compileEntry(task, policy, settings, domainResinPolicy) {
   const category = getTaskPolicyType(task);
   if (!category) throw new Error(`暂不支持执行任务类型：“${task.executionType ?? '未知'}”`);
   const rule = policy.taskLimits[category];

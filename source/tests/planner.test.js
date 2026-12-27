@@ -342,7 +342,11 @@ test('精简设置页的级联默认值有效且不再暴露旧开关', () => {
   const progress = editableItems.filter(item => item.name === 'overlayProgress');
   assert.equal(progress.length, 1);
   assert.equal(progress[0].default, '');
-  assert.equal(editableItems.length - nativeOnly.length - progress.length, 46);
+  const daily = editableItems.filter(item => item.name.startsWith('daily'));
+  assert.deepEqual(daily.map(field => field.name), ['dailyAction','dailyFallback','dailySunday']);
+  assert.equal(daily[0].default, '常规运行');
+  assert.equal(daily[1].default, '保留树脂');
+  assert.equal(editableItems.length - nativeOnly.length - progress.length - daily.length, 46);
   assert.equal(nativeOnly.length, 1);
   assert.equal(nativeOnly[0].type, 'checkbox');
   assert.equal(nativeOnly[0].default, false);

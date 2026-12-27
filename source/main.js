@@ -1,4 +1,6 @@
 import { runDanicaCommunityBoss, isDanicaCommunityBoss } from './community-danica/adapter.js';
+import { DAILY, runDailyAction } from './core/daily.js';
+import { fallbackTask, readMapResin, runDailyResin } from './core/daily-resin.js';
 import { createPlan } from './core/planner.js';
 import { createRouteCooldownTracker } from './core/route-cooldown.js';
 import { deriveRouteObjective, evaluateRouteObjective, estimateRouteBatch, measureYieldUnits, getHistoricalYields } from './core/route-batch.js';
@@ -60,14 +62,14 @@ import {
 
 const failureNotificationState = { enabled: false, settings: null, stage: '初始化', targets: [] };
 
-async function main() {
-  if (resolveRunPurpose(settings) === '仅刷角色圣遗物') {
+async function main(rawSettings = settings, daily = null) {
+  if (resolveRunPurpose(rawSettings) === '仅刷角色圣遗物') {
     await runRoleArtifactFarming();
     return;
   }
   let scriptSettings;
   try {
-    scriptSettings = normalizeScriptSettings(settings);
+    scriptSettings = normalizeScriptSettings(rawSettings);
     scriptSettings.resinPolicyV2 = compileResinPolicyV2(scriptSettings);
     assertExecutionConfirmed(scriptSettings);
   } catch (error) {
@@ -87,7 +89,7 @@ async function main() {
   const recipes = JSON.parse(file.readTextSync('data/crafting-recipes.json'));
   const sourceCandidates = JSON.parse(file.readTextSync('data/source-candidates.json'));
   const rulebook = readRulebook(JSON.parse(file.readTextSync('data/rulebook.json')));
-  const observedPath = 'record/prefarm-observed.json';
+  const observedPath = daily ? 'record/prefarm-observed-' + daily.uid + '.json' : 'record/prefarm-observed.json';
   let observedCharacters = null;
   const bossCatalog = JSON.parse(file.readTextSync('data/bettergi-boss-catalog.json'));
   const bettergiVersion = typeof getVersion === 'undefined' ? '' : String(getVersion());
@@ -101,6 +103,8 @@ async function main() {
     if (isCancellationError(error)) throw error;
     // 首次运行没有历史文件属于正常情况。
   }
+  const allHistory = history;
+  if (daily) history = history.filter(record => !record.dailyUid || record.dailyUid === daily.uid);
   validateBossOverrideNames(scriptSettings, bossCatalog, materials);
   let targetData;
   let profileRecord = null;
@@ -281,7 +285,7 @@ async function main() {
 
   if (!suppressExecution) {
     failureNotificationState.stage = '执行前读取背包';
-    const initialInventoryScan = await scanInventoryMaterials(plan, inventory, materials, '执行前');
+    const initialInventoryScan = await scanInventoryMaterials(plan, inventory, materials, '执行前', scriptSettings.nativeInventoryOnly);
     inventory = initialInventoryScan.inventory;
     if (scriptSettings.targetInputMode === '材料库存目标') {
       const unresolvedNames = new Set([...initialInventoryScan.notFoundNames, ...initialInventoryScan.issueNames]);
@@ -410,7 +414,7 @@ async function main() {
   }
   let compiledQueue;
   try {
-    compiledQueue = compileResinExecutionQueue({
+    compiledQueue = daily ? { entries: [], omitted: [] } : compileResinExecutionQueue({
       plan,
       settings: scriptSettings,
       policy: resinPolicyV2,
@@ -421,7 +425,8 @@ async function main() {
   }
   plan.executionQueue = compiledQueue.entries.map(buildResinQueueRecord);
   plan.executionQueueOmitted = compiledQueue.omitted;
-  const executionWarnings = collectExecutionWarningOutcomes(plan, scriptSettings);
+  const executionWarnings = collectExecutionWarningOutcomes(
+    daily?.stage === 'gather' ? { ...plan, todayQueue: [] } : plan, scriptSettings);
   runWarnings.push(...executionWarnings);
   for (const warning of executionWarnings) {
     log.warn('[执行前检查] {warning}', warning.message);
@@ -436,7 +441,8 @@ async function main() {
     domainResinPolicy.condensedResinUseCount,
     domainResinPolicy.transientResinUseCount,
     domainResinPolicy.fragileResinUseCount);
-  log.info('[树脂规则 V2] 模式={mode}；任务顺序={order}；允许树脂={resins}；路线时机={routeTiming}',
+  if (daily) log.info('[长期计划] 仅执行当前入口，树脂按当次读数和培养缺口分配，采集顺序由配置组决定');
+  else log.info('[树脂规则 V2] 模式={mode}；任务顺序={order}；允许树脂={resins}；路线时机={routeTiming}',
     resinPolicyPreview.mode, resinPolicyPreview.order, resinPolicyPreview.resinTypes, resinPolicyPreview.routeTiming);
   for (const [index, entry] of compiledQueue.entries.entries()) {
     const target = entry.task.bossName ?? entry.task.domainName ?? entry.task.materialName;
@@ -461,7 +467,13 @@ async function main() {
         : resolvedTargetState.incomplete ? 'target_resolution_incomplete' : 'no_candidate',
       stage: 'preflight',
       message: allTargetsSatisfied ? '培养目标已全部完成'
-        : resolvedTargetState.incomplete ? '没有可安全执行的培养目标，且部分目标解析失败' : '今日没有已启用的树脂任务',
+        : resolvedTargetState.incomplete ? '没有可安全执行的培养目标，且部分目标解析失败'
+          : daily?.stage === 'gather'
+            ? (plan.displayShortages.some(item => ['localSpecialty', 'monster'].includes(sourceCandidates[item.materialId]?.type)
+                || /^(100|101)/.test(String(item.materialId)))
+              ? '本次采集未执行路线：请查看当前缺口、路线启用、订阅及冷却状态'
+              : '当前未发现特产或怪物材料缺口，无需采集')
+            : '今日没有已启用的树脂任务',
     });
     let routeRecords = [];
     const routeBatchContext = { requirements: plan.requirements, initialInventory: { ...inventory }, history, initialIssueNames: inventoryBeforeIssueNames, bettergiVersion };
@@ -474,7 +486,24 @@ async function main() {
         });
       }
     }
-    if (execution.status !== 'failed' && (!suppressExecution || compiledQueue.entries.length > 0)) {
+    if (daily?.stage === 'resin' && !resolvedTargetState.incomplete) {
+      const fallback = fallbackTask(scriptSettings, today, materials,
+        JSON.parse(file.readTextSync('data/bettergi-artifact-domain-catalog.json')), bettergiVersion);
+      if (!fallback && scriptSettings.dailyFallback !== '保留树脂') {
+        log.warn('[长期计划] 当前版本或开放日不支持所选备用项目，保留剩余树脂');
+      }
+      execution = await runDailyResin({
+        plan, settings: scriptSettings, recipes, domainPolicy: domainResinPolicy,
+        entries: compiledQueue.entries, fallback, log,
+        read: () => readMapResin({
+          home: () => typeof genshin.returnMainUi === 'function' ? genshin.returnMainUi() : genshin.ReturnMainUi(),
+          press: keyPress, wait: sleep, capture: captureGameRegion,
+          Rect: OpenCvSharp.OpenCvSharp.Rect, ocr: RecognitionObject.OcrThis, log,
+        }),
+        execute: entry => executeResinQueue([entry], scriptSettings, partySwitchState),
+      });
+      plan.executionQueue = compiledQueue.entries.map(buildResinQueueRecord);
+    } else if (!daily && execution.status !== 'failed' && (!suppressExecution || compiledQueue.entries.length > 0)) {
       execution = await executeResinQueue(compiledQueue.entries, scriptSettings, partySwitchState);
     }
     execution.warnings = [...runWarnings, ...(execution.warnings ?? [])];
@@ -510,7 +539,7 @@ async function main() {
         inventory,
         materials,
         '全部任务结束后',
-        { preserveDecreases: true, notFoundAsUnknown: true },
+        { preserveDecreases: true, notFoundAsUnknown: true, nativeInventoryOnly: scriptSettings.nativeInventoryOnly },
       );
       inventory = applyRunRewardEvidence(execution, {
         inventoryBefore: inventoryBeforeExecution,
@@ -682,7 +711,8 @@ async function main() {
     domainResinPolicy,
     resinPolicyV2,
   });
-  const updatedHistory = appendRunHistory(history, runRecord);
+  if (daily) runRecord.dailyUid = daily.uid;
+  const updatedHistory = appendRunHistory(allHistory, runRecord);
   await file.writeText('record/history.json', JSON.stringify(updatedHistory, null, 2), false);
   log.info('[记录] 已保存本次运行记录；历史保留 {count} 条', updatedHistory.length);
   const routeCount = plan.execution?.routes?.length ?? 0;
@@ -710,6 +740,7 @@ async function main() {
       recipes,
     }), '运行摘要');
   }
+  return plan.execution;
 }
 
 /** 独立刷取入口：先确认推荐与执行配置，再复用现有原生秘境执行链路。 */
@@ -894,7 +925,9 @@ async function executeResinQueue(entries, settings, partySwitchState) {
     log.info('[执行队列] 开始第 {index}/{total} 项：{target}', index + 1, entries.length, target);
     let execution;
     try {
-      if (entry.task.executionType === 'boss') {
+      if (entry.task.executionType === 'leyLine') {
+        execution = await executeDailyLeyLine(entry, settings);
+      } else if (entry.task.executionType === 'boss') {
         execution = await executeBossTask(entry, partySwitchState);
       } else if (entry.task.executionType === 'artifactDomain') {
         execution = await executeArtifactDomainTask(entry, partySwitchState);
@@ -935,6 +968,30 @@ async function executeResinQueue(entries, settings, partySwitchState) {
   return combined;
 }
 
+async function executeDailyLeyLine(entry, scriptSettings) {
+  if (typeof AutoLeyLineOutcropParam === 'undefined' || typeof dispatcher.RunAutoLeyLineOutcropTask !== 'function') {
+    throw new Error('当前 BGI 未提供原生地脉花接口');
+  }
+  const param = new AutoLeyLineOutcropParam();
+  param.LeyLineOutcropType = entry.task.materialName;
+  param.Count = entry.maxClaims;
+  param.IsResinExhaustionMode = false;
+  param.IsGoToSynthesizer = false;
+  param.UseTransientResin = false;
+  param.UseFragileResin = false;
+  if (scriptSettings.domainTeamName?.trim()) param.Team = scriptSettings.domainTeamName.trim();
+  await dispatcher.RunAutoLeyLineOutcropTask(param);
+  return createRunExecution({ task: entry.task, status: 'unconfirmed', code: 'reward_unconfirmed',
+    stage: 'reward', message: '原生地脉花调用已返回，未确认领奖',
+    evidence: { maxClaims: entry.maxClaims, resinBudget: entry.resinBudget } });
+}
+
+function disableGuideFallback(param) {
+  if (typeof param.TrainingGuideFallbackDomainName !== 'undefined') param.TrainingGuideFallbackDomainName = '';
+  if (typeof param.TrainingGuideCalculateRunsEnabled !== 'undefined') param.TrainingGuideCalculateRunsEnabled = false;
+  if (param.TargetItems && typeof param.TargetItems.Clear === 'function') param.TargetItems.Clear();
+}
+
 async function executeDomainTask(entry, partySwitchState) {
   const { task, config } = entry;
   const startedAt = new Date().toISOString();
@@ -962,12 +1019,8 @@ async function executeDomainTask(entry, partySwitchState) {
   if (config.strategyName) param.CombatStrategyPath = param.SetCombatStrategyPath(config.strategyName);
   applyDomainResinPolicyToParam(param, config.resinPolicy);
   param.AutoArtifactSalvage = false;
-  if (config.testSingleRun) {
-    param.DomainRoundNum = 1;
-    if (typeof param.TrainingGuideFallbackDomainName !== 'undefined') param.TrainingGuideFallbackDomainName = '';
-    if (typeof param.TrainingGuideCalculateRunsEnabled !== 'undefined') param.TrainingGuideCalculateRunsEnabled = false;
-    if (param.TargetItems && typeof param.TargetItems.Clear === 'function') param.TargetItems.Clear();
-  }
+  if (config.testSingleRun) param.DomainRoundNum = 1;
+  if (entry.daily || config.testSingleRun) disableGuideFallback(param);
   param.RewardRecognitionEnabled = true;
 
   let rawRewards;
@@ -1019,6 +1072,7 @@ async function executeArtifactDomainTask(entry, partySwitchState) {
   param.PartyName = config.partyName;
   if (config.strategyName) param.CombatStrategyPath = param.SetCombatStrategyPath(config.strategyName);
   applyDomainResinPolicyToParam(param, config.resinPolicy);
+  if (entry.daily) disableGuideFallback(param);
   param.AutoArtifactSalvage = config.autoArtifactSalvage;
   param.MaxArtifactStar = config.maxArtifactStar;
   param.RewardRecognitionEnabled = true;
@@ -1292,7 +1346,7 @@ async function executeMatchedRoutes(routes, scriptSettings, materials, recipes, 
           const remaining = readyPaths.slice(pathIndex + 1).filter(p => cooldown.decision(route, p).ready).length;
           // 无剩余路线则交给上游末次全量复查，避免不必要的中途盘点。
           if (remaining > 0 && batchCount >= batch.count) {
-            const scan = await scanInventoryItemIds(objective.scanIds, batchInventory, materials, '路线批次复查', { preserveDecreases: true, notFoundAsUnknown: true });
+            const scan = await scanInventoryItemIds(objective.scanIds, batchInventory, materials, '路线批次复查', { preserveDecreases: true, notFoundAsUnknown: true, nativeInventoryOnly: scriptSettings.nativeInventoryOnly });
             batchInventory = scan.inventory;
             const issues = new Set([...(scan.issueNames ?? []), ...(scan.notFoundNames ?? []), ...(scan.decreasedNames ?? [])]);
             for (const id of objective.scanIds) {
@@ -1404,8 +1458,8 @@ async function switchTaskParty(partyName, taskLabel, partySwitchState) {
   });
 }
 
-async function scanInventoryMaterials(plan, inventory, materials, phase) {
-  return scanInventoryItemIds(plan.crafting.scanMaterialIds, inventory, materials, phase);
+async function scanInventoryMaterials(plan, inventory, materials, phase, nativeInventoryOnly) {
+  return scanInventoryItemIds(plan.crafting.scanMaterialIds, inventory, materials, phase, { nativeInventoryOnly });
 }
 
 function logTaskRecognizedRewards(scope, rewards) {
@@ -1434,7 +1488,7 @@ async function scanInventoryItemIds(materialIds, inventory, materials, phase, op
   }
   if (issueNames.size) log.warn('[背包] 同名材料无法唯一映射，保留未知：{names}', [...issueNames].join('、'));
   const primary = await scanLegacyFirst(items.filter(item => !issueNames.has(item.name)), inventory,
-    settings.nativeInventoryOnly === true, log, phase);
+    (options.nativeInventoryOnly ?? settings.nativeInventoryOnly) === true, log, phase);
   if (primary.accepted.length) {
     updatedInventory = applyInventoryScanResult(inventory, primary.accepted, primary.counts, options).inventory;
   }
@@ -1503,7 +1557,12 @@ async function scanInventoryItemIds(materialIds, inventory, materials, phase, op
 }
 
 try {
-  await main();
+  if (!settings.dailyAction || settings.dailyAction === DAILY.off) await main();
+  else await runDailyAction(settings, {
+    file, log, run: main, getUid: () => typeof genshin.uid === 'function' ? genshin.uid() : genshin.Uid(),
+    getOffset: () => ServerTime.GetServerTimeZoneOffset(),
+    now: () => Date.now(),
+  });
 } catch (error) {
   if (!isCancellationError(error)) await sendFailureSummarySafely(error);
   throw error;

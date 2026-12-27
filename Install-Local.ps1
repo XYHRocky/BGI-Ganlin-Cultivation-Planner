@@ -93,7 +93,7 @@ $runtime=Join-Path $work 'runtime'
 if($LASTEXITCODE -ne 0){throw '组装失败'}
 & $node --check (Join-Path $runtime 'main.js');if($LASTEXITCODE -ne 0){throw '入口语法检查失败'}
 $manifest=Get-Content -LiteralPath (Join-Path $runtime 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
-if($manifest.name -ne '角色一键养成增强版（社区测试）' -or $manifest.version -ne '0.9.5'){throw '发行标识错误'}
+if($manifest.name -ne '角色一键养成增强版（社区测试）' -or $manifest.version -ne '0.9.6'){throw '发行标识错误'}
 & (Join-Path $here 'Update-BGIModels.ps1') -BGIRoot $BGIRoot -WorkRoot $work -DryRun:$DryRun
 if($DryRun){Write-Host '预检成功。未安装，构建目录：' $runtime;return}
 # Keep original scripts and any prior community version. Use a new folder, backup old version before replacement.
@@ -128,6 +128,10 @@ try{Copy-Item -LiteralPath $runtime -Destination $dest -Recurse -ErrorAction Sto
 }
 Write-Host '安装成功！原版插件未被更改。启动 BGI，在调度器添加「角色一键养成增强版（社区测试）」。'
 Write-Host '首次请选单次测试；先配置自己的队伍和已订阅路线。'
+try { & (Join-Path $here 'Ensure-AutoCommission.ps1') -BGIRoot $BGIRoot -NodePath $node -WorkRoot $work }
+catch { Write-Warning ('自动每日委托可选依赖未安装：'+$_.Exception.Message+'。不影响已安装的角色养成增强版；可重新运行安装器重试。') }
+try { & (Join-Path $here 'Create-DailyGroups.ps1') -BGIRoot $BGIRoot -MainOnly }
+catch { Write-Warning ('增强版已经安装成功；可在调度器手动添加完整入口。配置组创建未完成：'+$_.Exception.Message) }
 
 
 # Delete only this installation's own explicitly named temporary build after success.

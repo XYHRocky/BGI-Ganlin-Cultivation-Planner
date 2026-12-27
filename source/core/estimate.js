@@ -77,6 +77,13 @@ export function buildCompletionEstimate({ plan, history = [], materials, recipes
   };
 }
 
+// 长期计划沿用同一份掉落估算，仅作为本批授权上限，不作为已获得材料或消耗凭证。
+export function estimateDomainResin(task, recipes) {
+  const units = task.materials.reduce((sum, item) => sum + item.shortage * getBaseUnits(item.materialId, recipes), 0);
+  const kind = String(task.materials[0].materialId).startsWith('114') ? 'weaponMaterial' : 'talentBook';
+  return 20 * Math.ceil(units / DOMAIN_EXPECTED_BASE_YIELD[kind]);
+}
+
 function resolvePolicy(materialId, material) {
   if (material?.status !== 'supported') return null;
   if (material.executionType === 'boss' && material.bossName) {
