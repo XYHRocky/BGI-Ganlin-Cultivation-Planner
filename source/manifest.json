@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "name": "角色一键养成增强版（社区测试）",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "bgi_version": "0.68.0",
   "description": "基于角色一键养成的社区增强测试版：库存折算、批次停刷、路线CD，及原生首领/秘境。",
   "authors": [

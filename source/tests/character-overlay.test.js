@@ -184,3 +184,16 @@ test('角色选择同步指南身份，已有身份不被补充数据替换',()=
   for(const name of ['安娜丝塔夏','达妮卡','米提亚','瓦列里'])assert.equal(catalog.characters[name].combatSkills.length,3);
   assert.equal(Object.keys(catalog.characters).length,126);
 });
+
+test('0.69.0 官方原生同时支持女皇和达妮卡；0.68 不强制升级',()=>{
+  for(const version of ['0.69.0','v0.69.0','0.69.0.0']){
+    const db=setup(version);
+    assert.equal(db.materials[113093].executionType,'boss');
+    assert.equal(db.materials[113097].executionType,'boss');
+    assert.ok(db.bosses.bosses.includes('嵌合海盘兽'));
+    assert.ok(make(db,'达妮卡',{current:60,currentLimit:60,target:90},{}).todayQueue.some(x=>x.bossName==='嵌合海盘兽'));
+    assert.ok(make(db,'安娜丝塔夏',{current:70,currentLimit:70,target:90},{}).todayQueue.some(x=>x.bossName==='浪涛锚定者'));
+  }
+  assert.equal(setup('0.68.0').materials[113097].executionType,'none');
+  assert.equal(setup('0.70.0').materials[113097].executionType,'none');
+});

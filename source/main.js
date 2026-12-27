@@ -1273,7 +1273,7 @@ async function executeMatchedRoutes(routes, scriptSettings, materials, recipes, 
           : typeof genshin !== 'undefined' && typeof genshin.ReturnMainUi === 'function' ? () => genshin.ReturnMainUi() : null;
         const completionEvidence = await resolveRouteCompletionEvidence(nativeRouteResult, movement, readRoutePosition, typeof sleep === 'function' ? sleep : null, {
           restoreMainUi: restoreRouteUi, cooldownEnabled, startedAtMs: routeStartedAtMs,
-          allowOpaqueLegacyResult: /^v?0\.68\.0(?:\.0)?$/.test(String(batchContext.bettergiVersion ?? '')),
+          allowOpaqueLegacyResult: /^v?0\.(?:68|69)\.0(?:\.0)?$/.test(String(batchContext.bettergiVersion ?? '')),
           diagnose: detail => { if (cooldownEnabled) log.info('[路线CD诊断] {path}：{detail}', routePath, JSON.stringify(detail)); },
         });
         if (completionEvidence) {

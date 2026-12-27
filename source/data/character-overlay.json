@@ -7,6 +7,7 @@
     "release73": "https://genshin.hoyoverse.com/en/news/detail/168308",
     "travelerGeo": "https://wiki.biligame.com/ys/旅行者/岩",
     "manekin": "https://wiki.biligame.com/ys/奇偶·男性",
+    "nativeBoss069": "https://github.com/babalae/better-genshin-impact/blob/0.69.0/BetterGenshinImpact/GameTask/AutoBoss/Assets/AutoBossRoutes.json",
     "nativeBoss": "https://github.com/babalae/better-genshin-impact/blob/0.68.0/BetterGenshinImpact/GameTask/AutoBoss/AutoBossData.cs",
     "nativeProfile": "https://github.com/babalae/better-genshin-impact/blob/0.68.0/BetterGenshinImpact/GameTask/CharacterDevelopment/CharacterSelectionHelper.cs"
   },

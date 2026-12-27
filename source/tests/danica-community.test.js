@@ -30,3 +30,12 @@ test('手动输入破损的燧石目标与角色模式共用同一首领队列',
  const role=createPlan({targets:[{kind:'character',name:'达妮卡',level:{current:60,currentLimit:60,target:90}}],inventory:Object.fromEntries(Object.keys(materials).map(id=>[id,id==='113097'?6:0])),materials,recipes,rulebook,today:5});
  assert.equal(role.todayQueue.find(x=>x.bossName===DANICA_BOSS).materials[0].shortage,34);
 });
+
+test('0.69 手动燧石目标走原生队列，不走社区补丁',()=>{
+ const rulebook=readRulebook(json('rulebook')), materials=json('materials'), recipes=json('crafting-recipes'), sourceCandidates=json('source-candidates'), catalog=json('bettergi-boss-catalog');
+ applyCharacterOverlay(json('character-overlay'),rulebook,materials,sourceCandidates,catalog,'0.69.0',false);
+ const manual=parseMaterialInventoryTargets('破损的燧石=40',materials,recipes,sourceCandidates);
+ const plan=createPlan({targets:manual.targets,inventory:{113097:6},materials,recipes,rulebook,today:5});
+ assert.equal(plan.todayQueue.find(x=>x.bossName===DANICA_BOSS).materials[0].shortage,34);
+ assert.equal(isDanicaCommunityBoss(DANICA_BOSS,'0.69.0'),false);
+});

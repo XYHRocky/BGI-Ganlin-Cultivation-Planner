@@ -32,11 +32,11 @@ export function applyCharacterOverlay(data, rulebook, materials, sources, bossCa
     if (entry.type === 'excluded') item.status = 'excluded';
     if (entry.type === 'worldBoss') {
       candidate.bossNames = [entry.bossName];
-      // 0.68.0 的 AutoBossData 有浪涛锚定者。仅存在前往脚本不足以确认支持。
-      if (id === '113093' && entry.bossName === '浪涛锚定者' && /^v?0\.68\.0(?:\.0)?$/.test(version)) {
+      // 0.68.0 原生浪涛锚定者；0.69.0 官方 AutoBossRoutes 已确认两者。
+      if ((id === '113093' && entry.bossName === '浪涛锚定者' && /^v?0\.(?:68|69)\.0(?:\.0)?$/.test(version)) || (id === '113097' && entry.bossName === '嵌合海盘兽' && /^v?0\.69\.0(?:\.0)?$/.test(version))) {
         if (!bossCatalog.bosses.includes(entry.bossName)) bossCatalog.bosses.push(entry.bossName);
         Object.assign(item, { status:'supported', executionType:'boss', bossName:entry.bossName,
-          openDays:[0,1,2,3,4,5,6], limited:false, priority:150, reason:'已核对 BetterGI 0.68.0 支持表，未实机验证' });
+          openDays:[0,1,2,3,4,5,6], limited:false, priority:150, reason:'已核对 BetterGI 对应原生首领支持表' });
       } else if (communityDanicaReady && id === '113097' && entry.bossName === '嵌合海盘兽') {
         if (!bossCatalog.bosses.includes(entry.bossName)) bossCatalog.bosses.push(entry.bossName);
         Object.assign(item, { status:'supported', executionType:'boss', bossName:entry.bossName,
