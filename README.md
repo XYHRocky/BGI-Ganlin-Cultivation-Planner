@@ -1,5 +1,14 @@
 # 角色一键养成增强版 v0.9.6
 
+**角色你来选，材料自动刷！**
+
+### 安装包与版本历史
+
+- [下载最新 v0.9.6 一键安装包（ZIP）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.6.zip)
+- [全部 v0.9.1–v0.9.6 安装包与 SHA-256 校验值](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/installers)
+- 主分支保留六个已发布源码快照的提交历史；历史版本源码可在 `release/v0.9.x` 分支查看。当前公开测试版不代表 BGI 官方已收录。
+- 欢迎在 [Issues](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/issues) 提交问题。请写明 BGI 版本、游戏分辨率、功能、预期和实际结果，分享脱敏日志片段即可，不要公开 UID、账号或个人记录。
+
 > **推荐识别设置：OCR V6。** 请在 BGI 本体的设置中选择 OCR V6；这是文字识别模型选项，不是脚本版本或另一个下载包。原作者亦推荐 V6，实测 V4 可能无法读取角色天赋。安装器不擅自更改玩家的全局 OCR 选择。
 
 公开测试版：2026-12-27 已通过真实跨日智能每日闭环。实测一次20点原粹、完成4项委托、原生每日奖励确认领取、采集入口无缺口安全结束；初始部分历练点差额与特殊首领仍待扩大验证。长期计划默认关闭。保留原来的单次角色、手动材料库存和独立圣遗物模式。安装器仅在缺少同名组时创建一个完整养成入口，不改已有配置组、一条龙或树脂计划；长期模式仍默认关闭。
