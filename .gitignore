@@ -1,8 +1,0 @@
-# Local runtime state and generated dependencies
-/source/record/*
-!/source/record/.gitkeep
-/.env
-*.log
-node_modules/
-__pycache__/
-*.bak
