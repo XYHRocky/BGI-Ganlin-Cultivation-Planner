@@ -26,12 +26,12 @@ for(const url of urls){
   if(process.platform==='win32'){
    const call=spawnSync('curl.exe',['--fail','--location','--retry','2','--connect-timeout','15','--max-time','300','--output',archive,url],{stdio:'inherit',windowsHide:true});
    if(call.error?.code==='ENOENT'){
-    const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.3'},signal:AbortSignal.timeout(300000)});
+    const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.4'},signal:AbortSignal.timeout(300000)});
     if(!r.ok)throw Error('HTTP '+r.status);
     await fs.writeFile(archive,Buffer.from(await r.arrayBuffer()));
    }else if(call.status!==0)throw Error('curl failed '+call.status);
   }else{
-   const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.3'},signal:AbortSignal.timeout(300000)});
+   const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.4'},signal:AbortSignal.timeout(300000)});
    if(!r.ok)throw Error('HTTP '+r.status);
    await fs.writeFile(archive,Buffer.from(await r.arrayBuffer()));
   }
