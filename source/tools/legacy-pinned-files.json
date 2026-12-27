@@ -1,0 +1,3826 @@
+{
+  "commit": "b9a2a61919eeef28bdb1e92c125e7b10252e6837",
+  "tree": "5fded4e2d6474395bef234abcfe51e4743c7857b",
+  "files": [
+    {
+      "path": "assets/Bagpack.png",
+      "sha": "361984014c24ab492d7a9cb4051ba997d8cf4122",
+      "size": 2208
+    },
+    {
+      "path": "assets/CultivationItems.png",
+      "sha": "e5f84e5110888df8d977470e574766603d7bf505",
+      "size": 2138
+    },
+    {
+      "path": "assets/Food.png",
+      "sha": "a4c540c80f1f13fa32ef03ee07e13736e2d1c962",
+      "size": 2520
+    },
+    {
+      "path": "assets/Materials.png",
+      "sha": "18dbd0be026db12df5b663ac5954bd58200d3e93",
+      "size": 2815
+    },
+    {
+      "path": "assets/Monster-Materials.txt",
+      "sha": "c402edeee3ce468d946457635e02f8634e715b31",
+      "size": 3641
+    },
+    {
+      "path": "assets/XP.png",
+      "sha": "c5fca1cd9ff271d8ebc180b5e20a83227f1d0975",
+      "size": 2863
+    },
+    {
+      "path": "assets/images/一般素材/万相石.png",
+      "sha": "050d917eaba8d905fe6d005da6db8dd2644fa52f",
+      "size": 7798
+    },
+    {
+      "path": "assets/images/一般素材/久雨莲.png",
+      "sha": "2f0c8d13d409fc610e7d169efc9670fdcf575f3e",
+      "size": 9207
+    },
+    {
+      "path": "assets/images/一般素材/云岩裂叶.png",
+      "sha": "0abe33d60c0866cb6fae8cf1090b2144f5d31ee1",
+      "size": 9813
+    },
+    {
+      "path": "assets/images/一般素材/便携轴承.png",
+      "sha": "c830b0e453f4f3363eb1968bb08aeb5d83237032",
+      "size": 10355
+    },
+    {
+      "path": "assets/images/一般素材/冬凌草.png",
+      "sha": "64e602d1df4c137183e649cbf53cb77a0e94b77c",
+      "size": 9784
+    },
+    {
+      "path": "assets/images/一般素材/冰雾花花朵.png",
+      "sha": "14ceeb13b09300af8564a610d513a820678c983e",
+      "size": 8948
+    },
+    {
+      "path": "assets/images/一般素材/凝月泪滴.png",
+      "sha": "89f17de08909a1263aa4658d37f0c68e55cf7df6",
+      "size": 8399
+    },
+    {
+      "path": "assets/images/一般素材/初露之源.png",
+      "sha": "cc1823f27d28f2860b6c494de659bc793cea1861",
+      "size": 7647
+    },
+    {
+      "path": "assets/images/一般素材/劫波莲.png",
+      "sha": "43e23d9e3ae526380ec5ae8afe55fbbc16e610f6",
+      "size": 9503
+    },
+    {
+      "path": "assets/images/一般素材/发光髓.png",
+      "sha": "decf64fc01376e20e206bd56d8fcac30f1c267d9",
+      "size": 8062
+    },
+    {
+      "path": "assets/images/一般素材/嘟嘟莲.png",
+      "sha": "6a87b311c3ab7afec2bbe8cc45d8f0565f747a80",
+      "size": 8637
+    },
+    {
+      "path": "assets/images/一般素材/圣金虫.png",
+      "sha": "28b0dc82b00120a87ea76c6ef19276c34a89f22d",
+      "size": 9128
+    },
+    {
+      "path": "assets/images/一般素材/塞西莉亚花.png",
+      "sha": "7c713647898695c4b7adfedbe1fda74dec83cb9a",
+      "size": 8542
+    },
+    {
+      "path": "assets/images/一般素材/夜泊石.png",
+      "sha": "0f8759584d918ea66c3c8a1fb3ecd9d24e80b951",
+      "size": 8935
+    },
+    {
+      "path": "assets/images/一般素材/天云草实.png",
+      "sha": "86fefa6197fe4979f9ce56633310df072dc50936",
+      "size": 8775
+    },
+    {
+      "path": "assets/images/一般素材/妖精绿艾.png",
+      "sha": "8941a5919e4bd8a009c73f34af94cacff72398c6",
+      "size": 9581
+    },
+    {
+      "path": "assets/images/一般素材/子探测单元.png",
+      "sha": "9e0d42d7828b2c51213e6bf0d317f6057a2a1196",
+      "size": 9435
+    },
+    {
+      "path": "assets/images/一般素材/宿影花.png",
+      "sha": "7d7937eab7c0d223f7288a53c65b98fc2945b4e8",
+      "size": 10835
+    },
+    {
+      "path": "assets/images/一般素材/寒涌石.png",
+      "sha": "7b561ac900e1cf5a5202ff7eb2099b0e77c56130",
+      "size": 8667
+    },
+    {
+      "path": "assets/images/一般素材/小灯草.png",
+      "sha": "b3ab7ef14c01beecbb09840ca488ff2abf2901b6",
+      "size": 8514
+    },
+    {
+      "path": "assets/images/一般素材/帕蒂沙兰.png",
+      "sha": "2edc7c09bdfe79bc5004aa60a98582b500881a39",
+      "size": 9429
+    },
+    {
+      "path": "assets/images/一般素材/幽光星星.png",
+      "sha": "7f392b05255e81309a52143e017c9c61dffd3dac",
+      "size": 8627
+    },
+    {
+      "path": "assets/images/一般素材/幽光萤石.png",
+      "sha": "f12e9458f054ed6cc2046c499569c70276566a79",
+      "size": 9350
+    },
+    {
+      "path": "assets/images/一般素材/幽灯蕈.png",
+      "sha": "0971ce422af9d7cf7d18b82a00a176a25ebea739",
+      "size": 8275
+    },
+    {
+      "path": "assets/images/一般素材/微光角菌.png",
+      "sha": "a17bd4660716c5f1acc57a7a027b82f45dc28a5b",
+      "size": 9158
+    },
+    {
+      "path": "assets/images/一般素材/悼灵花.png",
+      "sha": "85ddaf4200fcf7a85a4228887a879c025b3a51a0",
+      "size": 9508
+    },
+    {
+      "path": "assets/images/一般素材/慕风蘑菇.png",
+      "sha": "45dce55c82120150b3d10422aa3cce8b7104e456",
+      "size": 9966
+    },
+    {
+      "path": "assets/images/一般素材/星螺.png",
+      "sha": "5912c922b0bd82858ab94d563cab163ba267247a",
+      "size": 9053
+    },
+    {
+      "path": "assets/images/一般素材/晶化骨髓.png",
+      "sha": "0edea98a87e0c0399936ac0e704a04d11f190055",
+      "size": 8583
+    },
+    {
+      "path": "assets/images/一般素材/晶核.png",
+      "sha": "980053fafc49b7403f7e222c6a478d9bf48cec50",
+      "size": 8695
+    },
+    {
+      "path": "assets/images/一般素材/月莲.png",
+      "sha": "407348da4414c8be7fa11b48771d45b503c9c2c0",
+      "size": 8979
+    },
+    {
+      "path": "assets/images/一般素材/月落银.png",
+      "sha": "6ceaba56a4faa3c5a9ba3a948edeb0e40a0049c2",
+      "size": 8159
+    },
+    {
+      "path": "assets/images/一般素材/松珀香.png",
+      "sha": "68c0fb53e461ee8afe5e470f8fdf8bea2de6bc61",
+      "size": 8445
+    },
+    {
+      "path": "assets/images/一般素材/析晶褶伞.png",
+      "sha": "de6f5f765687fab01802ac840fe36c3f78b58007",
+      "size": 9625
+    },
+    {
+      "path": "assets/images/一般素材/枯叶紫英.png",
+      "sha": "c8d8194219667afa5c9c78b9b918385ccdc11bcc",
+      "size": 9623
+    },
+    {
+      "path": "assets/images/一般素材/柔灯铃.png",
+      "sha": "5752c01ffcff7ddd56d238947a1a519485f87228",
+      "size": 8963
+    },
+    {
+      "path": "assets/images/一般素材/树王圣体菇.png",
+      "sha": "5863b0bfa0fb75bcc350902edae36b0a8603f797",
+      "size": 9226
+    },
+    {
+      "path": "assets/images/一般素材/植绒草.png",
+      "sha": "3b1e8a78984b54f02f39bb0b8bb2c9914a8b0b24",
+      "size": 9948
+    },
+    {
+      "path": "assets/images/一般素材/毗波耶.png",
+      "sha": "d3034e042af8adc0820034be8374a1ee45d5feda",
+      "size": 9557
+    },
+    {
+      "path": "assets/images/一般素材/沙脂蛹.png",
+      "sha": "b1578da150f2fd735212320b37ae430f616a36a3",
+      "size": 9810
+    },
+    {
+      "path": "assets/images/一般素材/浪沫羽鳃.png",
+      "sha": "d8f60c6b32a13b73d355f3a61d56f1fbe42ccaa3",
+      "size": 9772
+    },
+    {
+      "path": "assets/images/一般素材/海灵芝.png",
+      "sha": "e95fc64192f7d5738620a72238003a8dafaa6723",
+      "size": 9635
+    },
+    {
+      "path": "assets/images/一般素材/海露花.png",
+      "sha": "54bc6f46849cdc56ba738ff798057c8f0a1eb1a6",
+      "size": 8994
+    },
+    {
+      "path": "assets/images/一般素材/清心.png",
+      "sha": "23bb9e393060e0cafc991e810a69468f9b0f2519",
+      "size": 9438
+    },
+    {
+      "path": "assets/images/一般素材/清水玉.png",
+      "sha": "a289a07e0b292f23dfffec42b37d6a188e66a06b",
+      "size": 7406
+    },
+    {
+      "path": "assets/images/一般素材/湖光铃兰.png",
+      "sha": "c01e6b474ab7070889f48ccc1732ea2f940988c0",
+      "size": 9715
+    },
+    {
+      "path": "assets/images/一般素材/灼灼彩菊.png",
+      "sha": "a8d0ae0483100def38bc4a039dcadc9b3ce6ec8d",
+      "size": 8889
+    },
+    {
+      "path": "assets/images/一般素材/烈焰花花蕊.png",
+      "sha": "33b9e4ad88c74dc464b4b4de1d7867d0e553ad52",
+      "size": 8912
+    },
+    {
+      "path": "assets/images/一般素材/烬芯花.png",
+      "sha": "e9a54c7eb0cfc3c46c2b072e04e0f82828beee2c",
+      "size": 8386
+    },
+    {
+      "path": "assets/images/一般素材/珊瑚真珠.png",
+      "sha": "8d586ee342915082048d4e8ac4316ceead6b87ba",
+      "size": 7088
+    },
+    {
+      "path": "assets/images/一般素材/琉璃百合.png",
+      "sha": "1ceb6eeb2998d668556ef4016e48e0af2f54f1a7",
+      "size": 9257
+    },
+    {
+      "path": "assets/images/一般素材/琉璃袋.png",
+      "sha": "edc5480acb13877f076df003bede198d4199d6f1",
+      "size": 9736
+    },
+    {
+      "path": "assets/images/一般素材/琉鳞石.png",
+      "sha": "a59a3794a5f15e86d0f26e4e3b23fec3f1b33005",
+      "size": 8502
+    },
+    {
+      "path": "assets/images/一般素材/电气水晶.png",
+      "sha": "d021391a64c2876154f219e1ae59f3bbdbb563a2",
+      "size": 8031
+    },
+    {
+      "path": "assets/images/一般素材/石珀.png",
+      "sha": "5dcdf4fa1afc3a61b8a574d03fb42a82cb0fd8d6",
+      "size": 8626
+    },
+    {
+      "path": "assets/images/一般素材/空羽蛾.png",
+      "sha": "009dda6d2d99a825209a734de2443af378bb2c3f",
+      "size": 8703
+    },
+    {
+      "path": "assets/images/一般素材/绝云椒椒.png",
+      "sha": "b925a1381db914558755269e17a489eeab9c0b0c",
+      "size": 8182
+    },
+    {
+      "path": "assets/images/一般素材/绯樱绣球.png",
+      "sha": "f7177a5d680db7708243018d503674dc2cbd9d00",
+      "size": 9043
+    },
+    {
+      "path": "assets/images/一般素材/肉龙掌.png",
+      "sha": "21c55d250fd0f4b8a7cf32bbecf2790c3a5ad8ba",
+      "size": 9411
+    },
+    {
+      "path": "assets/images/一般素材/苍晶螺.png",
+      "sha": "f58e27a301a2b1b6cc70bd8e07ca6a2a544784f3",
+      "size": 10538
+    },
+    {
+      "path": "assets/images/一般素材/苦种.png",
+      "sha": "35994f6702f1cbe62477db9ed10f63dd3062e518",
+      "size": 9219
+    },
+    {
+      "path": "assets/images/一般素材/落落莓.png",
+      "sha": "714d354dcfd22d62055c321fde4ccddab225e588",
+      "size": 7304
+    },
+    {
+      "path": "assets/images/一般素材/蒲公英籽.png",
+      "sha": "9fe73e1b0bf78af658c86fa72bd08a96ab82a45b",
+      "size": 7837
+    },
+    {
+      "path": "assets/images/一般素材/虹彩蔷薇.png",
+      "sha": "93bf935aacf8b8b997296d8e6847994db1363867",
+      "size": 9619
+    },
+    {
+      "path": "assets/images/一般素材/蜥蜴尾巴.png",
+      "sha": "aa1053410dfe86df3f443b9595dc0cb27c40e6bf",
+      "size": 8619
+    },
+    {
+      "path": "assets/images/一般素材/蝴蝶翅膀.png",
+      "sha": "b067a4ec69cfa4afa8c7a8e5a1be04f3a2ad6d09",
+      "size": 9159
+    },
+    {
+      "path": "assets/images/一般素材/血斛.png",
+      "sha": "ec885ce8707584ba4b0539c90d8392a7e796dd64",
+      "size": 10306
+    },
+    {
+      "path": "assets/images/一般素材/赤念果.png",
+      "sha": "eed3c3d4590a897e6e84d96a0780370b53f38333",
+      "size": 9106
+    },
+    {
+      "path": "assets/images/一般素材/金蕨.png",
+      "sha": "6f671d89f3a293aba37b97aea39e9c0836098a20",
+      "size": 10277
+    },
+    {
+      "path": "assets/images/一般素材/钩钩果.png",
+      "sha": "1fe7d243ce21e5dcf39f3c1ce06823ce4ca10203",
+      "size": 7914
+    },
+    {
+      "path": "assets/images/一般素材/霓裳花.png",
+      "sha": "8cb226176056edc1bec7def91d84f0a32491daec",
+      "size": 9529
+    },
+    {
+      "path": "assets/images/一般素材/霜仙花.png",
+      "sha": "fa7a188812bbc9e74c173615f05f8c542b2f4143",
+      "size": 10226
+    },
+    {
+      "path": "assets/images/一般素材/霜盏花.png",
+      "sha": "ccd065e55843022390c3d70862181899d9efa9e6",
+      "size": 10400
+    },
+    {
+      "path": "assets/images/一般素材/青蛙.png",
+      "sha": "cd53d725fba81c2792d982d06f1e2f5ec7114a27",
+      "size": 9264
+    },
+    {
+      "path": "assets/images/一般素材/青蜜莓.png",
+      "sha": "27b0a5d639135dbb5d164d0365efa17cecd2f271",
+      "size": 8497
+    },
+    {
+      "path": "assets/images/一般素材/风车菊.png",
+      "sha": "343ffbad6fb1f7302c3f93592deb8688f4d80b21",
+      "size": 9469
+    },
+    {
+      "path": "assets/images/一般素材/马尾.png",
+      "sha": "df04ad627ae34c96dd96439ab7a8a9abd261eb63",
+      "size": 9018
+    },
+    {
+      "path": "assets/images/一般素材/鬼兜虫.png",
+      "sha": "2053309bb73434290d5efb6da8342f0bb40b41f9",
+      "size": 9203
+    },
+    {
+      "path": "assets/images/一般素材/鳅鳅宝玉.png",
+      "sha": "72ce4fa455c2bea8199613172b0a0a8b63866ece",
+      "size": 7134
+    },
+    {
+      "path": "assets/images/一般素材/鸣草.png",
+      "sha": "173303643153bdba67696327354c159d2dab5820",
+      "size": 9511
+    },
+    {
+      "path": "assets/images/周本素材/万劫之真意.png",
+      "sha": "0e5cba7ef8d9693bdc5b1c4782fa77fc498dd2a1",
+      "size": 8588
+    },
+    {
+      "path": "assets/images/周本素材/东风之爪.png",
+      "sha": "999419c3ebe63b7aa5353b82dc914634c2562e9a",
+      "size": 7038
+    },
+    {
+      "path": "assets/images/周本素材/东风之翎.png",
+      "sha": "d1596708e86a49cc23cea8ac50cf0888544cae06",
+      "size": 8392
+    },
+    {
+      "path": "assets/images/周本素材/东风的吐息.png",
+      "sha": "6e50142821269feee124b6b2bf7932878b422d11",
+      "size": 8510
+    },
+    {
+      "path": "assets/images/周本素材/丝织之羽.png",
+      "sha": "2c05c6f04e956904a19e02bb39650386864d52d1",
+      "size": 8053
+    },
+    {
+      "path": "assets/images/周本素材/亘古树海之一瞬.png",
+      "sha": "ffbf5980cb5395c95ed98efea8f8b080dd270e47",
+      "size": 8530
+    },
+    {
+      "path": "assets/images/周本素材/亵渎的新芽.png",
+      "sha": "8d4a467200c304d62bc51828b28790ab6211e490",
+      "size": 11099
+    },
+    {
+      "path": "assets/images/周本素材/傀儡的悬丝.png",
+      "sha": "e466053fe58e3602069aa15c4463ae88eb5f7ca1",
+      "size": 8747
+    },
+    {
+      "path": "assets/images/周本素材/凶将之手眼.png",
+      "sha": "e03fced9032559be205f683ccee6a4a8587cd2e0",
+      "size": 9578
+    },
+    {
+      "path": "assets/images/周本素材/北风之尾.png",
+      "sha": "865a45d0ae524ad2f375a92e7d9c68c9c3d24e4c",
+      "size": 8737
+    },
+    {
+      "path": "assets/images/周本素材/北风之环.png",
+      "sha": "618333b6ca16419c6a16935a889094dc0406ee3b",
+      "size": 8882
+    },
+    {
+      "path": "assets/images/周本素材/北风的魂匣.png",
+      "sha": "ab3d381ca959146fd838603dd260d658363914cd",
+      "size": 7555
+    },
+    {
+      "path": "assets/images/周本素材/升扬样本·战车.png",
+      "sha": "fa9e53fb379d8256c0c57faf322469e44372dca7",
+      "size": 9310
+    },
+    {
+      "path": "assets/images/周本素材/升扬样本·王族.png",
+      "sha": "d79c37546fcf31aa1f44ada72ca3c8a0da12e028",
+      "size": 9814
+    },
+    {
+      "path": "assets/images/周本素材/升扬样本·骑士.png",
+      "sha": "67c34f74486c4e0902a7a573ab052f9126138eca",
+      "size": 9506
+    },
+    {
+      "path": "assets/images/周本素材/原初绿洲之初绽.png",
+      "sha": "2a40d0df480654ee3eda1e9f100a8dd02f47c0d2",
+      "size": 9260
+    },
+    {
+      "path": "assets/images/周本素材/吞天之鲸·只角.png",
+      "sha": "e626f68165a89e84877bc9c2fbb3a6cd40d26350",
+      "size": 8820
+    },
+    {
+      "path": "assets/images/周本素材/否定裁断.png",
+      "sha": "857757ce6a47f8be121a1780fe72e66c5d3898b4",
+      "size": 9395
+    },
+    {
+      "path": "assets/images/周本素材/异端的瓶剂.png",
+      "sha": "4757c7f85e6bd989f656be6d49730d7f220e9487",
+      "size": 8944
+    },
+    {
+      "path": "assets/images/周本素材/扭曲的枯枝.png",
+      "sha": "73ea841382fbd309f38b6260eb743e0ae8aac9ac",
+      "size": 10482
+    },
+    {
+      "path": "assets/images/周本素材/无光丝线.png",
+      "sha": "c83440c0d9eb1c47cde0c69a2ceed5044270bca3",
+      "size": 8157
+    },
+    {
+      "path": "assets/images/周本素材/无光涡眼.png",
+      "sha": "c9a66a6e7d570cd9f813fa92af4410ec2f1f7071",
+      "size": 6761
+    },
+    {
+      "path": "assets/images/周本素材/无光质块.png",
+      "sha": "f5cbdca7c984867b094d0d681ea8cf1cc475d5f4",
+      "size": 7800
+    },
+    {
+      "path": "assets/images/周本素材/无心的渊镜.png",
+      "sha": "9cd2505b4b8b90b23c473900f26f0b3b868901ec",
+      "size": 9464
+    },
+    {
+      "path": "assets/images/周本素材/星与火的基石.png",
+      "sha": "115e6022e2f73d62e45de5130d3ab6a893ac0b26",
+      "size": 9349
+    },
+    {
+      "path": "assets/images/周本素材/武炼之魂·孤影.png",
+      "sha": "44a0dfd5d6102bb4e7a30ffd4ec510b6223cbce7",
+      "size": 8889
+    },
+    {
+      "path": "assets/images/周本素材/残火灯烛.png",
+      "sha": "a857658a3689ef1bbf503cbcd66c625be6bf0fba",
+      "size": 9795
+    },
+    {
+      "path": "assets/images/周本素材/灰烬之心.png",
+      "sha": "3515743b33af906e13148bf7c8121fed4691bbc1",
+      "size": 8937
+    },
+    {
+      "path": "assets/images/周本素材/熔毁之刻.png",
+      "sha": "de4c1432dacf78504adc49869285f2b79d15b443",
+      "size": 9046
+    },
+    {
+      "path": "assets/images/周本素材/狂人的约束.png",
+      "sha": "2c3e4064148dc955036fa11eda01ad7aa6c0ef08",
+      "size": 10305
+    },
+    {
+      "path": "assets/images/周本素材/狱火之蝶.png",
+      "sha": "925dd9e00c3d6311ec47d508d9909b01988b74a2",
+      "size": 9328
+    },
+    {
+      "path": "assets/images/周本素材/生长天地之蕨草.png",
+      "sha": "a9c669789d3e5bf06536fcdec9ae5323de421de8",
+      "size": 9419
+    },
+    {
+      "path": "assets/images/周本素材/祸神之禊泪.png",
+      "sha": "02e7d6a21a0f17487e177398ebd20087977e6628",
+      "size": 8601
+    },
+    {
+      "path": "assets/images/周本素材/空行的虚铃.png",
+      "sha": "a57d634a51ca887ef5045e86108cfeaedc771efd",
+      "size": 8108
+    },
+    {
+      "path": "assets/images/周本素材/蚀灭的灵犀.png",
+      "sha": "c20edf9d553250b9273e90431f01c89d09ef459e",
+      "size": 8266
+    },
+    {
+      "path": "assets/images/周本素材/蚀灭的阳焰.png",
+      "sha": "16347bc46216542b4a84a4bad6c46ff9622d1ffc",
+      "size": 10003
+    },
+    {
+      "path": "assets/images/周本素材/蚀灭的鳞羽.png",
+      "sha": "4f96c3db782c31cd2d5f937e5ca86d1070e69041",
+      "size": 7942
+    },
+    {
+      "path": "assets/images/周本素材/血玉之枝.png",
+      "sha": "9e7d0e881a60a6731f09529f5dd1016570b334df",
+      "size": 9181
+    },
+    {
+      "path": "assets/images/周本素材/贤医的假面.png",
+      "sha": "7ab1c67383d4a059367f6a5a97d74f5bab1dbfbc",
+      "size": 8734
+    },
+    {
+      "path": "assets/images/周本素材/赝作的树脂.png",
+      "sha": "1461efc55d8a6dcbf1bd64f2ab9cf4ff025abe9b",
+      "size": 9098
+    },
+    {
+      "path": "assets/images/周本素材/鎏金之鳞.png",
+      "sha": "fb882202feb6a80c9097ac4b55ea0e29ca9784d0",
+      "size": 8964
+    },
+    {
+      "path": "assets/images/周本素材/魔王之刃·残片.png",
+      "sha": "4ccc49d8dceea3202bb80755b9b46ec2a80c93c3",
+      "size": 8698
+    },
+    {
+      "path": "assets/images/周本素材/龙王之冕.png",
+      "sha": "bbd7c51a43f4cd307f6febc5f3c387e7bc5aa5c5",
+      "size": 8652
+    },
+    {
+      "path": "assets/images/宝石/哀叙冰玉.png",
+      "sha": "6c5a0aa9e787b75f6ec10a17bf03a7cc6552e36e",
+      "size": 8082
+    },
+    {
+      "path": "assets/images/宝石/哀叙冰玉块.png",
+      "sha": "448286dac9aad9e7498fb7232762b73c21e9e596",
+      "size": 8280
+    },
+    {
+      "path": "assets/images/宝石/哀叙冰玉断片.png",
+      "sha": "6152ce83e574886ae039aac76244c5f5523b372c",
+      "size": 7848
+    },
+    {
+      "path": "assets/images/宝石/哀叙冰玉碎屑.png",
+      "sha": "e8364af5833c0a08dfae6f5230d8e5b5b886d868",
+      "size": 8030
+    },
+    {
+      "path": "assets/images/宝石/坚牢黄玉.png",
+      "sha": "9f0d87240fde246775786c4f6eecf46895fb45b8",
+      "size": 7374
+    },
+    {
+      "path": "assets/images/宝石/坚牢黄玉块.png",
+      "sha": "f5813cc2aa1f3cfd78bb703ede4cbf08564a8edd",
+      "size": 7141
+    },
+    {
+      "path": "assets/images/宝石/坚牢黄玉断片.png",
+      "sha": "4748e4b7ce7577ff5ba7a1962e23f5fffc982634",
+      "size": 7118
+    },
+    {
+      "path": "assets/images/宝石/坚牢黄玉碎屑.png",
+      "sha": "405815a093e8f55cb6416e1b135c1f9042d74d25",
+      "size": 7818
+    },
+    {
+      "path": "assets/images/宝石/最胜紫晶.png",
+      "sha": "ab55a9087aff652885298e295967044f46890943",
+      "size": 8025
+    },
+    {
+      "path": "assets/images/宝石/最胜紫晶块.png",
+      "sha": "014dded3d020153e057d95cedd44e595a90ab3ee",
+      "size": 7932
+    },
+    {
+      "path": "assets/images/宝石/最胜紫晶断片.png",
+      "sha": "ecb648e8150943d69f22496b16e536bc35780b8d",
+      "size": 7246
+    },
+    {
+      "path": "assets/images/宝石/最胜紫晶碎屑.png",
+      "sha": "d43ac3f1407416b6c0feb8f5769e26cd315cf30c",
+      "size": 7982
+    },
+    {
+      "path": "assets/images/宝石/涤净青金.png",
+      "sha": "dc14f8109828da5ecc6a3da68f62efede50ad274",
+      "size": 8042
+    },
+    {
+      "path": "assets/images/宝石/涤净青金块.png",
+      "sha": "f4ad07fc024be352e3ba20419e461e6b609d9c33",
+      "size": 7714
+    },
+    {
+      "path": "assets/images/宝石/涤净青金断片.png",
+      "sha": "b6c51b901b4f3304e4222bfe18e239978b503991",
+      "size": 7227
+    },
+    {
+      "path": "assets/images/宝石/涤净青金碎屑.png",
+      "sha": "473ffe5189793363d55414a133e157c02d411d6b",
+      "size": 7702
+    },
+    {
+      "path": "assets/images/宝石/燃愿玛瑙.png",
+      "sha": "989f3a7fa806d49e0ef25bb3c58c871cf65594b4",
+      "size": 7724
+    },
+    {
+      "path": "assets/images/宝石/燃愿玛瑙块.png",
+      "sha": "79343dc598f4a379dd97e2d388c35727645c1a61",
+      "size": 7421
+    },
+    {
+      "path": "assets/images/宝石/燃愿玛瑙断片.png",
+      "sha": "4e80bd32ea8a7f8defd3e2a18cdfa1ef365a9e91",
+      "size": 7310
+    },
+    {
+      "path": "assets/images/宝石/燃愿玛瑙碎屑.png",
+      "sha": "0da401bf0d18b24d3b81e756cb46d9a7da74952b",
+      "size": 7827
+    },
+    {
+      "path": "assets/images/宝石/生长碧翡.png",
+      "sha": "16e6c9fd5f41d7dae2ab36c4b89eb26394ceab57",
+      "size": 7817
+    },
+    {
+      "path": "assets/images/宝石/生长碧翡块.png",
+      "sha": "89d967df1aafa9c6497dd8c6c36cca057b537230",
+      "size": 7688
+    },
+    {
+      "path": "assets/images/宝石/生长碧翡断片.png",
+      "sha": "0f2308d575657f5c3cac14fd5a10b67fa7d3061d",
+      "size": 7145
+    },
+    {
+      "path": "assets/images/宝石/生长碧翡碎屑.png",
+      "sha": "ac85c0f3097a51fc62e361a1e968f1955cc4c742",
+      "size": 7860
+    },
+    {
+      "path": "assets/images/宝石/自在松石.png",
+      "sha": "0bb7ac652d74bd07926b1056f08b8aced7676a97",
+      "size": 7677
+    },
+    {
+      "path": "assets/images/宝石/自在松石块.png",
+      "sha": "c45dbcc8b0e64b7d048dcd01c1bb169d0c5ffca7",
+      "size": 7689
+    },
+    {
+      "path": "assets/images/宝石/自在松石断片.png",
+      "sha": "ff6b44a21a52dfabbd2ef398f0565029569d1324",
+      "size": 7454
+    },
+    {
+      "path": "assets/images/宝石/自在松石碎屑.png",
+      "sha": "e7b5e9c1078c64c7fba845639d34f2bb63d91357",
+      "size": 7957
+    },
+    {
+      "path": "assets/images/怪物掉落素材/不祥的面具.png",
+      "sha": "0d526a73dcb8a8590dc6525411204fea67c0a365",
+      "size": 9166
+    },
+    {
+      "path": "assets/images/怪物掉落素材/休眠菌核.png",
+      "sha": "5fa81aef6260d9d48fe625ba31a5e7740f68985e",
+      "size": 8394
+    },
+    {
+      "path": "assets/images/怪物掉落素材/何人所珍藏之花.png",
+      "sha": "5f488597f8a8f9a08fcbc02183ed9a342bb1337b",
+      "size": 8458
+    },
+    {
+      "path": "assets/images/怪物掉落素材/偏光棱镜.png",
+      "sha": "bd88f7dfc003d15665a89be98c2aedc255a513f6",
+      "size": 8322
+    },
+    {
+      "path": "assets/images/怪物掉落素材/冒险家的经验.png",
+      "sha": "48a732c9e3485fd4d9604c1b1d8e3ff066d5d3d7",
+      "size": 8673
+    },
+    {
+      "path": "assets/images/怪物掉落素材/冷裂壳块.png",
+      "sha": "f357d3cbbf7681db8b41193996db5b5eddfbc9a1",
+      "size": 7632
+    },
+    {
+      "path": "assets/images/怪物掉落素材/初生的浊水幻灵.png",
+      "sha": "150d5f98162118ec0fec6859f9f3e80981d114a2",
+      "size": 9037
+    },
+    {
+      "path": "assets/images/怪物掉落素材/加固机轴.png",
+      "sha": "455589761560d57674ca0ec93fae1a2fd9b00834",
+      "size": 9371
+    },
+    {
+      "path": "assets/images/怪物掉落素材/卫从的木哨.png",
+      "sha": "36fa53df9dd8762cc6cd6b7611c8301840364b2d",
+      "size": 9527
+    },
+    {
+      "path": "assets/images/怪物掉落素材/历战的箭簇.png",
+      "sha": "5e5663cb668bed96c5b53e7ca3c1bb5168dd723a",
+      "size": 8489
+    },
+    {
+      "path": "assets/images/怪物掉落素材/原素花蜜.png",
+      "sha": "79180953e3082fbd8a6005c2e4fc903bec3b34ba",
+      "size": 10172
+    },
+    {
+      "path": "assets/images/怪物掉落素材/史莱姆凝液.png",
+      "sha": "0fcbdab4efe8d058a5430d3a7b3dc0248539e2e9",
+      "size": 8300
+    },
+    {
+      "path": "assets/images/怪物掉落素材/史莱姆原浆.png",
+      "sha": "54b2b1493f40c0623554270a0faf136235d13e73",
+      "size": 7242
+    },
+    {
+      "path": "assets/images/怪物掉落素材/史莱姆清.png",
+      "sha": "0f75949578dfe280c64e6fa7ea512281f7efc548",
+      "size": 7893
+    },
+    {
+      "path": "assets/images/怪物掉落素材/名刀镡.png",
+      "sha": "3b987d1b86fc972416b60923dedcf7b399ce6b27",
+      "size": 10066
+    },
+    {
+      "path": "assets/images/怪物掉落素材/啮合齿轮.png",
+      "sha": "872e76d56351ef1be08f0c6d7b3b039388656954",
+      "size": 8548
+    },
+    {
+      "path": "assets/images/怪物掉落素材/地脉的新芽.png",
+      "sha": "bb2abde811d822baac107ef22599334a1cd9fcb4",
+      "size": 8445
+    },
+    {
+      "path": "assets/images/怪物掉落素材/地脉的旧枝.png",
+      "sha": "c64c991771911533ff2f4052c0c62315c8f2885e",
+      "size": 7922
+    },
+    {
+      "path": "assets/images/怪物掉落素材/地脉的枯叶.png",
+      "sha": "cc02b1e0b18f93c1db8abcaf4ffdf2570ded7689",
+      "size": 8512
+    },
+    {
+      "path": "assets/images/怪物掉落素材/士官的徽记.png",
+      "sha": "efdcbaa0bf12316c5857d3cb830eb14b6770f3c4",
+      "size": 9180
+    },
+    {
+      "path": "assets/images/怪物掉落素材/外世突触.png",
+      "sha": "eac0bec5fe85daee417f7916f1355780f928f960",
+      "size": 8165
+    },
+    {
+      "path": "assets/images/怪物掉落素材/夤夜刻像.png",
+      "sha": "13c5e0b4d8dd7cc84ac60f6ef64bba4a097bc967",
+      "size": 8484
+    },
+    {
+      "path": "assets/images/怪物掉落素材/大英雄的经验.png",
+      "sha": "f3c1d1007d7793f840e901c625eecc8347972f9c",
+      "size": 8350
+    },
+    {
+      "path": "assets/images/怪物掉落素材/失光块骨.png",
+      "sha": "edd6fa57b484abb0545b088b79bed09e9957e601",
+      "size": 7679
+    },
+    {
+      "path": "assets/images/怪物掉落素材/失活菌核.png",
+      "sha": "5f8a3557d30ce48a87ed61c5fa2db486069831d6",
+      "size": 8406
+    },
+    {
+      "path": "assets/images/怪物掉落素材/失色的焰剑.png",
+      "sha": "7bada04c986c862a660dbb01f098712162c3a474",
+      "size": 9776
+    },
+    {
+      "path": "assets/images/怪物掉落素材/奇械机芯齿轮.png",
+      "sha": "a7842e232423a2c804c8c11a8e527dd0f1446392",
+      "size": 9545
+    },
+    {
+      "path": "assets/images/怪物掉落素材/孢囊晶尘.png",
+      "sha": "57a0c9cde7cdf2b9f8dc40bd5bf66e0fd1567aac",
+      "size": 9544
+    },
+    {
+      "path": "assets/images/怪物掉落素材/宝饰的焰剑.png",
+      "sha": "365098f6582508d6eb8f647fa49ea0d8c2169ec3",
+      "size": 10374
+    },
+    {
+      "path": "assets/images/怪物掉落素材/密固的横脊.png",
+      "sha": "5e79cb58d6e19688a93f4381db632a2206beb266",
+      "size": 8177
+    },
+    {
+      "path": "assets/images/怪物掉落素材/寻宝鸦印.png",
+      "sha": "e60cdf0309c392195a34223b986d62a2c1733f21",
+      "size": 8675
+    },
+    {
+      "path": "assets/images/怪物掉落素材/导能绘卷.png",
+      "sha": "8a791c2432dce56320ad2e9eb9193d19eb5ef58e",
+      "size": 9289
+    },
+    {
+      "path": "assets/images/怪物掉落素材/封魔绘卷.png",
+      "sha": "6d6f983abe69f008e8e6e33cd9b7fb10d06cf2b8",
+      "size": 8893
+    },
+    {
+      "path": "assets/images/怪物掉落素材/尉官的徽记.png",
+      "sha": "b2a92a12003e629770b960c83caf4c4106f688ee",
+      "size": 9227
+    },
+    {
+      "path": "assets/images/怪物掉落素材/嵌合种.png",
+      "sha": "5e3d2858e25d52e58c66685675e21b37ee6b1b89",
+      "size": 9206
+    },
+    {
+      "path": "assets/images/怪物掉落素材/并生嵌合胞.png",
+      "sha": "61aa597076877d31fd9354093ff2cd8e1b049939",
+      "size": 9947
+    },
+    {
+      "path": "assets/images/怪物掉落素材/幻造晶鳞石.png",
+      "sha": "28d6c6f365ee818a92ff80d7d8eae2565041b25b",
+      "size": 8650
+    },
+    {
+      "path": "assets/images/怪物掉落素材/幻造萤屑.png",
+      "sha": "2d6742965c78db7a03323ba959c4d48dc0e114e7",
+      "size": 8397
+    },
+    {
+      "path": "assets/images/怪物掉落素材/幻造裂晶.png",
+      "sha": "7797d49b68ecead76720966e10151c1b46191456",
+      "size": 9263
+    },
+    {
+      "path": "assets/images/怪物掉落素材/幽邃刻像.png",
+      "sha": "b589a999603efa7e9b2c363f2bda971ebf4eaa37",
+      "size": 8529
+    },
+    {
+      "path": "assets/images/怪物掉落素材/幽雾兜盔.png",
+      "sha": "6f806a91b5d83f81a89435a02302ead10ceb0639",
+      "size": 9934
+    },
+    {
+      "path": "assets/images/怪物掉落素材/幽雾化形.png",
+      "sha": "0cc9cc3d41dcd06d796768e5ac8a9d0ac4def8ea",
+      "size": 7263
+    },
+    {
+      "path": "assets/images/怪物掉落素材/幽雾片甲.png",
+      "sha": "abaff8cc88edf351dd7b1af52cdb7c5e51fc205e",
+      "size": 9240
+    },
+    {
+      "path": "assets/images/怪物掉落素材/异海之块.png",
+      "sha": "91afac995cde66bd465a03942cea303377188372",
+      "size": 7931
+    },
+    {
+      "path": "assets/images/怪物掉落素材/异海凝珠.png",
+      "sha": "f85fb5f9fc4328c0e021af6e3c26edd1beecbe2d",
+      "size": 8120
+    },
+    {
+      "path": "assets/images/怪物掉落素材/异界生命核.png",
+      "sha": "f0d7041c2475eec13ccd147a59e9275f93baa68f",
+      "size": 8628
+    },
+    {
+      "path": "assets/images/怪物掉落素材/异色结晶石.png",
+      "sha": "87b8a0717827261c8741f29b6aeb1a7109e0b196",
+      "size": 7235
+    },
+    {
+      "path": "assets/images/怪物掉落素材/影打刀镡.png",
+      "sha": "e96183a2b9c2d0742cb78bc35bd0cec47ee1839b",
+      "size": 9573
+    },
+    {
+      "path": "assets/images/怪物掉落素材/役人的制式怀表.png",
+      "sha": "e80ea120be84966147492776cb41fd7bde9a8e08",
+      "size": 9819
+    },
+    {
+      "path": "assets/images/怪物掉落素材/役人的时时刻刻.png",
+      "sha": "e5c02ee8bb909d44897fee1d3788eb3b4845ce15",
+      "size": 9569
+    },
+    {
+      "path": "assets/images/怪物掉落素材/微光花蜜.png",
+      "sha": "1c9d9ff300a79ab267d43d3cce27514ceb5d490e",
+      "size": 9839
+    },
+    {
+      "path": "assets/images/怪物掉落素材/惑光的阔叶.png",
+      "sha": "2b4ddef0280edf04f10f647de12eda17ffa981b5",
+      "size": 8535
+    },
+    {
+      "path": "assets/images/怪物掉落素材/意志巡游的符像.png",
+      "sha": "ea228e75997f973b5c6f1eb17a55f7f87470f474",
+      "size": 8905
+    },
+    {
+      "path": "assets/images/怪物掉落素材/意志明晰的寄偶.png",
+      "sha": "83a5d312aac28748bc608cb6a9a6851c950bb7c5",
+      "size": 8987
+    },
+    {
+      "path": "assets/images/怪物掉落素材/意志破碎的残片.png",
+      "sha": "05718f8946816c362b7525863201759198fd8beb",
+      "size": 9235
+    },
+    {
+      "path": "assets/images/怪物掉落素材/战士的铁哨.png",
+      "sha": "0d73d62b4fca967f775ca743dd48d5778c7b7ef9",
+      "size": 7893
+    },
+    {
+      "path": "assets/images/怪物掉落素材/折光的胚芽.png",
+      "sha": "973814c1174c866918a0960100652c03481ca378",
+      "size": 8245
+    },
+    {
+      "path": "assets/images/怪物掉落素材/攫金鸦印.png",
+      "sha": "53b651af99367e6c85c1d81f1d866e928ba5aaf8",
+      "size": 8776
+    },
+    {
+      "path": "assets/images/怪物掉落素材/新兵的徽记.png",
+      "sha": "c0a2509c9e9ee1cf3bd7a80934d126ff078d97fa",
+      "size": 9162
+    },
+    {
+      "path": "assets/images/怪物掉落素材/无秽的月铁.png",
+      "sha": "16fae806abcc8e4efdfe2391e5c04351074198bc",
+      "size": 9987
+    },
+    {
+      "path": "assets/images/怪物掉落素材/明燃的棱状壳.png",
+      "sha": "21096f67082a96f71faded458a02cdade3c77b55",
+      "size": 8532
+    },
+    {
+      "path": "assets/images/怪物掉落素材/晦暗刻像.png",
+      "sha": "e9c8d38a281cd8189104c4ca304c19718c037078",
+      "size": 8158
+    },
+    {
+      "path": "assets/images/怪物掉落素材/月色鳍翅.png",
+      "sha": "4b1be3493226d133702f0ae69a4473006cb65d52",
+      "size": 7136
+    },
+    {
+      "path": "assets/images/怪物掉落素材/未熄的剑柄.png",
+      "sha": "f268177aa2f81af6d77861a0c88e0bdda16e6c71",
+      "size": 8855
+    },
+    {
+      "path": "assets/images/怪物掉落素材/机关正齿轮.png",
+      "sha": "785c86628da0c26fdcb57618dcb212e15cadab26",
+      "size": 9134
+    },
+    {
+      "path": "assets/images/怪物掉落素材/来自何处的待放之花.png",
+      "sha": "5a525d880848061e425da11be405fd8daf4e74de",
+      "size": 9120
+    },
+    {
+      "path": "assets/images/怪物掉落素材/横行霸者的利齿.png",
+      "sha": "19d9063a91ba4e558267490fec0e7524445f270a",
+      "size": 8535
+    },
+    {
+      "path": "assets/images/怪物掉落素材/残失的焰剑.png",
+      "sha": "26100928c8caf1909b62c42aa7dbf11d05bfbb8b",
+      "size": 10305
+    },
+    {
+      "path": "assets/images/怪物掉落素材/残损的月铁.png",
+      "sha": "7d48e9a2fd7328cac30b5511e8750045c27366e3",
+      "size": 8685
+    },
+    {
+      "path": "assets/images/怪物掉落素材/残毁的剑柄.png",
+      "sha": "1b138e7fe3b399d100a9e4aaf40ca34526f11b09",
+      "size": 8606
+    },
+    {
+      "path": "assets/images/怪物掉落素材/残毁的横脊.png",
+      "sha": "1d1a03c60b58385f12d398a56988dd62b995a877",
+      "size": 8889
+    },
+    {
+      "path": "assets/images/怪物掉落素材/毁损机轴.png",
+      "sha": "988c949b21b2fceeb9c7efa7c0afa06e9a74c858",
+      "size": 8972
+    },
+    {
+      "path": "assets/images/怪物掉落素材/水晶棱镜.png",
+      "sha": "af39152a600b45f27852313ec2f96e68a4768f6b",
+      "size": 7997
+    },
+    {
+      "path": "assets/images/怪物掉落素材/污秽的面具.png",
+      "sha": "4f1c8cc829216b7026677499474ea3985afa7276",
+      "size": 9170
+    },
+    {
+      "path": "assets/images/怪物掉落素材/沉积增生物.png",
+      "sha": "50609f45853e9b9d7627f06334811e403262f000",
+      "size": 9380
+    },
+    {
+      "path": "assets/images/怪物掉落素材/沉积残片.png",
+      "sha": "d09c1a71a667170d54646c712e0432e9bf48744e",
+      "size": 8591
+    },
+    {
+      "path": "assets/images/怪物掉落素材/沉积结块.png",
+      "sha": "12765b83def37cff6e3f135a8ce0736ef62d4ab8",
+      "size": 8273
+    },
+    {
+      "path": "assets/images/怪物掉落素材/沉重号角.png",
+      "sha": "6f49f2c73bcc71b5f04b3f94203b45ef38e0a9ea",
+      "size": 7934
+    },
+    {
+      "path": "assets/images/怪物掉落素材/流浪者的经验.png",
+      "sha": "c9c7fd931f3726d34ec2c04ac023950eff80b98c",
+      "size": 8564
+    },
+    {
+      "path": "assets/images/怪物掉落素材/浊水的一掬.png",
+      "sha": "16b873c436dda622c988e9dc1bf7fb0ae0bd79f2",
+      "size": 9732
+    },
+    {
+      "path": "assets/images/怪物掉落素材/浊水的一滴.png",
+      "sha": "6b9a84fed379aea240b7a376decdc1f6b0ddbc8c",
+      "size": 9377
+    },
+    {
+      "path": "assets/images/怪物掉落素材/浮游干核.png",
+      "sha": "c1377868c862d82e47653d110d462ff5e9d57357",
+      "size": 9783
+    },
+    {
+      "path": "assets/images/怪物掉落素材/浮游幽核.png",
+      "sha": "bc176e1ebf50e6b96f8cbc38194987e56aa6c86b",
+      "size": 10077
+    },
+    {
+      "path": "assets/images/怪物掉落素材/浮游晶化核.png",
+      "sha": "88a356bce9beb55b3f0dcd0603486c6da8b09a0d",
+      "size": 10940
+    },
+    {
+      "path": "assets/images/怪物掉落素材/深黯的怪核.png",
+      "sha": "bdd7195e48edd9e0d9d4407a4a3290373ee5c811",
+      "size": 8116
+    },
+    {
+      "path": "assets/images/怪物掉落素材/深黯的裂眼.png",
+      "sha": "e86cd791470b01886838a4b4d517a0dea7db06b8",
+      "size": 7625
+    },
+    {
+      "path": "assets/images/怪物掉落素材/深黯的钩喙.png",
+      "sha": "e6ebe6848b33349826380699f56be5d3163c2cbe",
+      "size": 8271
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌回路.png",
+      "sha": "76cc8310e795588437b2797be949123f6af27b40",
+      "size": 8164
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌容器.png",
+      "sha": "403d832c0ea399e7f05dcabe8f873d69add55447",
+      "size": 7132
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌机关.png",
+      "sha": "45c8aedd6944fa2d60d21b591192890709953b01",
+      "size": 8361
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌枢纽.png",
+      "sha": "9d3305bbc7a1eee171f23e71dc73987333e5b427",
+      "size": 8092
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌模块.png",
+      "sha": "b1e99774a5caa966604e86d06cd53048dbb941f2",
+      "size": 7246
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌炉心.png",
+      "sha": "7a1b2a81ded90da2ba5ea0c94673b957d4a6e5fb",
+      "size": 8613
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌真眼.png",
+      "sha": "3956c3dc07e22b5b771aded3d3ecbe2245670af1",
+      "size": 8993
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌装置.png",
+      "sha": "b64220452adb5beb207ebc931fdbfe36627315a1",
+      "size": 7819
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混沌锚栓.png",
+      "sha": "8b758498d3d0b92d4677788c56b33ac384e68657",
+      "size": 7937
+    },
+    {
+      "path": "assets/images/怪物掉落素材/混浊棱晶.png",
+      "sha": "94721796952cfb92ee8522c7085e5853e6519adc",
+      "size": 8035
+    },
+    {
+      "path": "assets/images/怪物掉落素材/渊光鳍翅.png",
+      "sha": "4ca5477b9459df0424c0ad7f423c13433cbf21a4",
+      "size": 7469
+    },
+    {
+      "path": "assets/images/怪物掉落素材/源生嵌合体.png",
+      "sha": "38fe28f97fda3ee9d6a239aa0bf5a2362006b3b5",
+      "size": 10381
+    },
+    {
+      "path": "assets/images/怪物掉落素材/漫游者的盛放之花.png",
+      "sha": "8e0a7dfdc8a56a3b05329629a7818a2e7c5759bd",
+      "size": 8808
+    },
+    {
+      "path": "assets/images/怪物掉落素材/灵生分蘖节.png",
+      "sha": "e6f2601e8c501ea07d967a5dfb417c13982692d4",
+      "size": 9309
+    },
+    {
+      "path": "assets/images/怪物掉落素材/灵生盘枝心.png",
+      "sha": "cd7aa2da5f918726e5affca84c9d62e4c5e36258",
+      "size": 9950
+    },
+    {
+      "path": "assets/images/怪物掉落素材/灵生空根.png",
+      "sha": "a14198d308dcdaabf9102023491ae118fa41e833",
+      "size": 8796
+    },
+    {
+      "path": "assets/images/怪物掉落素材/牢固的箭簇.png",
+      "sha": "4a7b082eb1bafb03c5c7851b1c70ace6ae6b9b53",
+      "size": 8484
+    },
+    {
+      "path": "assets/images/怪物掉落素材/特工祭刀.png",
+      "sha": "fbf8902a12bd42a351e9c387f4b21f10e3dbfe2b",
+      "size": 8046
+    },
+    {
+      "path": "assets/images/怪物掉落素材/猎兵祭刀.png",
+      "sha": "cbe516298f27b8f815853a4f78e03f313032204d",
+      "size": 8246
+    },
+    {
+      "path": "assets/images/怪物掉落素材/督察长祭刀.png",
+      "sha": "353e7f20f25e65b39f206e767889b89bf02a1be4",
+      "size": 8160
+    },
+    {
+      "path": "assets/images/怪物掉落素材/石化的骨片.png",
+      "sha": "e7f8bcf59e90c20515b196f4dc30c3c7419f14ef",
+      "size": 8052
+    },
+    {
+      "path": "assets/images/怪物掉落素材/破损的面具.png",
+      "sha": "a831c12d6114504bd8efdd322410e9294700a13f",
+      "size": 9294
+    },
+    {
+      "path": "assets/images/怪物掉落素材/破旧的刀镡.png",
+      "sha": "d2ca8a4fecc93b246892c2484078b3f50e597b04",
+      "size": 9636
+    },
+    {
+      "path": "assets/images/怪物掉落素材/破缺棱晶.png",
+      "sha": "21c5924e59c2bb3be6d163dfe06b4d2a67545738",
+      "size": 8113
+    },
+    {
+      "path": "assets/images/怪物掉落素材/磨损的执凭.png",
+      "sha": "2d2ee67ed077509e6da58600034277e020da0fda",
+      "size": 9198
+    },
+    {
+      "path": "assets/images/怪物掉落素材/禁咒绘卷.png",
+      "sha": "0f06b3f11f45280aa0edbd3f152d6b5f32e061a4",
+      "size": 9548
+    },
+    {
+      "path": "assets/images/怪物掉落素材/秘源机鞘.png",
+      "sha": "2047d4fa635652814b261f7f750cdba8ad40a566",
+      "size": 9177
+    },
+    {
+      "path": "assets/images/怪物掉落素材/秘源真芯.png",
+      "sha": "7d07d96c5356b931ad12f7530a68790137620b8d",
+      "size": 9039
+    },
+    {
+      "path": "assets/images/怪物掉落素材/秘源轴.png",
+      "sha": "2cfeb215e2cebbeda94ac257559b664c7ab6ae00",
+      "size": 9233
+    },
+    {
+      "path": "assets/images/怪物掉落素材/稀光遗骼.png",
+      "sha": "f2569c942469bb03dd9fbbb6d05c38778c2513a9",
+      "size": 8310
+    },
+    {
+      "path": "assets/images/怪物掉落素材/稚嫩的尖齿.png",
+      "sha": "8af78ea6ec6924b9444980db12236a8811833c79",
+      "size": 8645
+    },
+    {
+      "path": "assets/images/怪物掉落素材/空竭的月铁.png",
+      "sha": "7057087af401764058308fc56cc2fd942931a716",
+      "size": 9605
+    },
+    {
+      "path": "assets/images/怪物掉落素材/精制机轴.png",
+      "sha": "178feab1f72de57f676d570ab624ab6cea9c8b54",
+      "size": 9154
+    },
+    {
+      "path": "assets/images/怪物掉落素材/精致的执凭.png",
+      "sha": "2b80c3e946007f9e0f3621d63d2c8a4dea72c6f0",
+      "size": 9674
+    },
+    {
+      "path": "assets/images/怪物掉落素材/繁光躯外骸.png",
+      "sha": "a72cff292aac6c1ca67791319f89f56017a33d3d",
+      "size": 9521
+    },
+    {
+      "path": "assets/images/怪物掉落素材/织金红绸.png",
+      "sha": "9c63155c35749a9a0aea001e62e84a85cda96348",
+      "size": 7414
+    },
+    {
+      "path": "assets/images/怪物掉落素材/结实的骨片.png",
+      "sha": "aa7019b91571516f4c18e3e5e03e4c99cce5fd94",
+      "size": 8109
+    },
+    {
+      "path": "assets/images/怪物掉落素材/羽状鳍翅.png",
+      "sha": "26a96bf58531bb6fcea3268d3376bbb961e49df0",
+      "size": 7641
+    },
+    {
+      "path": "assets/images/怪物掉落素材/老旧的役人怀表.png",
+      "sha": "1b62fea789027f948746fe3fcc1791a963fc79e1",
+      "size": 10206
+    },
+    {
+      "path": "assets/images/怪物掉落素材/老练的坚齿.png",
+      "sha": "31230f1ac808a17d7e50d258c25f4fa5a991580d",
+      "size": 8653
+    },
+    {
+      "path": "assets/images/怪物掉落素材/聚燃的命种.png",
+      "sha": "2c24cc40109ce82ed9a54928903b5ac74a157899",
+      "size": 8771
+    },
+    {
+      "path": "assets/images/怪物掉落素材/聚燃的游像眼.png",
+      "sha": "b8fbd0cd3b47f145d3e3b91c71f6f46c99b6e901",
+      "size": 9116
+    },
+    {
+      "path": "assets/images/怪物掉落素材/聚燃的石块.png",
+      "sha": "d783bb0c7d6e48cfa268ca1d5fb2781c8a1b3217",
+      "size": 7519
+    },
+    {
+      "path": "assets/images/怪物掉落素材/脆弱的骨片.png",
+      "sha": "863290bb7d100494c6840d71e0a13f4ec38e2489",
+      "size": 8175
+    },
+    {
+      "path": "assets/images/怪物掉落素材/茁壮菌核.png",
+      "sha": "3377fd5d6a965006f540b2295cea8a14d1e20b57",
+      "size": 8372
+    },
+    {
+      "path": "assets/images/怪物掉落素材/荧光孢粉.png",
+      "sha": "b317776c1a19a2a03848f087f4561d505f2f3345",
+      "size": 8680
+    },
+    {
+      "path": "assets/images/怪物掉落素材/蕈兽孢子.png",
+      "sha": "0256fc62218c6cb0a9cb8eb8368c275520c4b2c2",
+      "size": 7819
+    },
+    {
+      "path": "assets/images/怪物掉落素材/蕴热的背壳.png",
+      "sha": "54d2b791a89b5642d38fdc8fe56dbb89e8dda774",
+      "size": 7930
+    },
+    {
+      "path": "assets/images/怪物掉落素材/藏银鸦印.png",
+      "sha": "29573a50aa1dd94d5a418d4679a92d788ad5fd18",
+      "size": 8834
+    },
+    {
+      "path": "assets/images/怪物掉落素材/裂断的剑柄.png",
+      "sha": "6fca395849a1494bc8f581839785d84c45086bfc",
+      "size": 8552
+    },
+    {
+      "path": "assets/images/怪物掉落素材/褪色红绸.png",
+      "sha": "b0f16df68e579ead3d84cb302f6d640a6ef91a85",
+      "size": 7652
+    },
+    {
+      "path": "assets/images/怪物掉落素材/辉光棱晶.png",
+      "sha": "ed51e0bf4370977c0b4e6d00da6318cf74ea2d02",
+      "size": 8568
+    },
+    {
+      "path": "assets/images/怪物掉落素材/迷光的蜷叶之心.png",
+      "sha": "a0a87a62ffc0cd1f46f3dbd76f1b089c99384992",
+      "size": 8325
+    },
+    {
+      "path": "assets/images/怪物掉落素材/锐利的箭簇.png",
+      "sha": "5513e619b56bec9668eebd3890c93fc3212abff6",
+      "size": 8301
+    },
+    {
+      "path": "assets/images/怪物掉落素材/锲纹的横脊.png",
+      "sha": "9bf4bd948d4181b16a58151945d844427e14b525",
+      "size": 8657
+    },
+    {
+      "path": "assets/images/怪物掉落素材/镶边红绸.png",
+      "sha": "61f6569ae900d852dfc574ed88992d972674832d",
+      "size": 7128
+    },
+    {
+      "path": "assets/images/怪物掉落素材/隐兽利爪.png",
+      "sha": "277df3cf3cb8370df04754dde77f048fbb344e71",
+      "size": 8055
+    },
+    {
+      "path": "assets/images/怪物掉落素材/隐兽指爪.png",
+      "sha": "aa17a85bca4cff73cbea5fee87edfd048fa67381",
+      "size": 7288
+    },
+    {
+      "path": "assets/images/怪物掉落素材/隐兽鬼爪.png",
+      "sha": "586a8ad278215eff1988c8bfacb9904388872134",
+      "size": 8340
+    },
+    {
+      "path": "assets/images/怪物掉落素材/隙间之核.png",
+      "sha": "dc4e8269bb795c9d05d4e572a854a8b2ccf00e8f",
+      "size": 8139
+    },
+    {
+      "path": "assets/images/怪物掉落素材/雪结无明心.png",
+      "sha": "e93899d16fc3c25edbe5aed5babe0d6fe66351e2",
+      "size": 9213
+    },
+    {
+      "path": "assets/images/怪物掉落素材/雪结片心.png",
+      "sha": "4e43ca5d59861015fc5242e607f800f7529af03c",
+      "size": 7575
+    },
+    {
+      "path": "assets/images/怪物掉落素材/雪结镜心.png",
+      "sha": "ebcb005ad2927c58a199534e203712d67520ce13",
+      "size": 9072
+    },
+    {
+      "path": "assets/images/怪物掉落素材/雾虚灯芯.png",
+      "sha": "1eebcbd2355a6fbad04d4a34cdb20916587ad798",
+      "size": 9114
+    },
+    {
+      "path": "assets/images/怪物掉落素材/雾虚花粉.png",
+      "sha": "27ce2b2ce48af85b0194f7574490336e29fb751a",
+      "size": 9159
+    },
+    {
+      "path": "assets/images/怪物掉落素材/雾虚草囊.png",
+      "sha": "5d929a9987f63263ded1bbfb0d1ed76445cddc30",
+      "size": 8460
+    },
+    {
+      "path": "assets/images/怪物掉落素材/霜夜的柔辉.png",
+      "sha": "d109ec00d204336945b9e7dc4f3b2407f2d4b4ae",
+      "size": 8719
+    },
+    {
+      "path": "assets/images/怪物掉落素材/霜夜的残照.png",
+      "sha": "ac56eb49a086db1d16733299a6c28b49aa0174ca",
+      "size": 7681
+    },
+    {
+      "path": "assets/images/怪物掉落素材/霜夜的煌荣.png",
+      "sha": "da6710ad1e5cb613caa1d52113c0a6b5bbcc8b6b",
+      "size": 8740
+    },
+    {
+      "path": "assets/images/怪物掉落素材/霜镌的执凭.png",
+      "sha": "8f26864ea2ffe65e048a8740be9b4fded2a6d72e",
+      "size": 10448
+    },
+    {
+      "path": "assets/images/怪物掉落素材/骗骗花蜜.png",
+      "sha": "409dc08dcff27b5bf65f460cc5c6c5fc75e253b4",
+      "size": 9607
+    },
+    {
+      "path": "assets/images/怪物掉落素材/黑晶号角.png",
+      "sha": "7d099b4b38a31dd3dfbf2071890c35a995918359",
+      "size": 8420
+    },
+    {
+      "path": "assets/images/怪物掉落素材/黑铜号角.png",
+      "sha": "7b52adde9788e76954549b9585aaf7178a6e198e",
+      "size": 8284
+    },
+    {
+      "path": "assets/images/怪物掉落素材/黯淡棱镜.png",
+      "sha": "f032be84c9c90f4c9390ff904b5ea9dbe8a78768",
+      "size": 8137
+    },
+    {
+      "path": "assets/images/怪物掉落素材/龙冠武士的金哨.png",
+      "sha": "3db6e1c439ba82706a30baf17f08fe7a9d42505a",
+      "size": 8680
+    },
+    {
+      "path": "assets/images/料理/美味的宝石闪闪.png",
+      "sha": "ca344f8bb40f747cf388b7d0046ecc6537360f88",
+      "size": 9689
+    },
+    {
+      "path": "assets/images/木材/业果木.png",
+      "sha": "5697f3e6596a2f1909844bda763f3993de8008e5",
+      "size": 8239
+    },
+    {
+      "path": "assets/images/木材/刺葵木.png",
+      "sha": "0c53e0ccf6ede9dc857e129294a87c63dc02cec3",
+      "size": 8577
+    },
+    {
+      "path": "assets/images/木材/却砂木.png",
+      "sha": "670fd7406281134fecb7d71461033d55dae22c88",
+      "size": 10146
+    },
+    {
+      "path": "assets/images/木材/垂香木.png",
+      "sha": "f520c363b4d9332beb42c4875a9944a3f08126d3",
+      "size": 8964
+    },
+    {
+      "path": "assets/images/木材/夏栎木.png",
+      "sha": "8e509db431261364b553eaa91ade4f4d9064ac85",
+      "size": 10175
+    },
+    {
+      "path": "assets/images/木材/孔雀木.png",
+      "sha": "58fb05ada10d50e3e7a2878de20c7d8972861cc8",
+      "size": 10140
+    },
+    {
+      "path": "assets/images/木材/布匹.png",
+      "sha": "73f8aba7b7e7c408e8ac9f1b2dcc30f9f61272a0",
+      "size": 8396
+    },
+    {
+      "path": "assets/images/木材/御伽木.png",
+      "sha": "0892aa88c30d083c376a567a9cf9904881e6e78b",
+      "size": 9678
+    },
+    {
+      "path": "assets/images/木材/悬铃木.png",
+      "sha": "4c61139708b4f1d13a46610f07509522728c55d3",
+      "size": 8393
+    },
+    {
+      "path": "assets/images/木材/杉木.png",
+      "sha": "0782cba2cee8c3c890f50c8075f15f04ec6bf89d",
+      "size": 9512
+    },
+    {
+      "path": "assets/images/木材/松木.png",
+      "sha": "859d7ea0b8ecfee0b7da3212b15d1240aa322294",
+      "size": 9545
+    },
+    {
+      "path": "assets/images/木材/枫木.png",
+      "sha": "fc64978a28b35489103e25412152aae130f3c68b",
+      "size": 9646
+    },
+    {
+      "path": "assets/images/木材/柽木.png",
+      "sha": "f44a7bd3a4cb2ecf46ca4a801636e2a4b7e4d21d",
+      "size": 9399
+    },
+    {
+      "path": "assets/images/木材/桃椰子木.png",
+      "sha": "7d7bd5bcdef4d523c1c34d4a12a6decad2adb465",
+      "size": 9640
+    },
+    {
+      "path": "assets/images/木材/桤木.png",
+      "sha": "7b1ad835f51543c815f4b42ee22e89bd0ba82838",
+      "size": 10536
+    },
+    {
+      "path": "assets/images/木材/桦木.png",
+      "sha": "c6fd21079c48db8e27de25507d1442f57b912191",
+      "size": 9362
+    },
+    {
+      "path": "assets/images/木材/梦见木.png",
+      "sha": "663adebcdc8a1b27de0c5330388fe895335614b9",
+      "size": 9766
+    },
+    {
+      "path": "assets/images/木材/椴木.png",
+      "sha": "9cd78b6033c0fab7f589b31e8deae4599f0a357b",
+      "size": 9318
+    },
+    {
+      "path": "assets/images/木材/榛木.png",
+      "sha": "1c3a4fc6394d82cf7efbe0db16bb06d9136a22d9",
+      "size": 9986
+    },
+    {
+      "path": "assets/images/木材/灰灰楼林木.png",
+      "sha": "b10fc8d6558d4436f2d4274f170ac03e1d2de232",
+      "size": 9210
+    },
+    {
+      "path": "assets/images/木材/炬木.png",
+      "sha": "b9552490769f37fb998718970ab2616e433685bb",
+      "size": 8903
+    },
+    {
+      "path": "assets/images/木材/燃爆木.png",
+      "sha": "e0e8c3ea144188c56d7e3cdd156b3ca262006a29",
+      "size": 9645
+    },
+    {
+      "path": "assets/images/木材/白栗栎木.png",
+      "sha": "c283e18bcd6e6e42176d2fc1b09d2740e8ab9647",
+      "size": 9070
+    },
+    {
+      "path": "assets/images/木材/白梣木.png",
+      "sha": "5f77ed43ae7d3cb76b194c59033ac3e973c959f3",
+      "size": 9777
+    },
+    {
+      "path": "assets/images/木材/竹节.png",
+      "sha": "c23ae213a436176ceacd111d9ba45f95b156536f",
+      "size": 8177
+    },
+    {
+      "path": "assets/images/木材/红色染料.png",
+      "sha": "2cc2ce4e955e4aaabf4364b68dd44974f1e80c2f",
+      "size": 9511
+    },
+    {
+      "path": "assets/images/木材/萃华木.png",
+      "sha": "bf399d552b4e237e7cf564802bb5b88d890c80b0",
+      "size": 9353
+    },
+    {
+      "path": "assets/images/木材/蓝色染料.png",
+      "sha": "96c6ca328948f6260c06db70af4193510e20c9f0",
+      "size": 9600
+    },
+    {
+      "path": "assets/images/木材/证悟木.png",
+      "sha": "97cf3a24860ce880e4c60ce8412cb0b287f658b3",
+      "size": 8926
+    },
+    {
+      "path": "assets/images/木材/辉木.png",
+      "sha": "d0a977f259cdcc2fcfcd71c9f1ee32f24c0c5211",
+      "size": 8260
+    },
+    {
+      "path": "assets/images/木材/银冷杉木.png",
+      "sha": "8a0030c58b912157590c8716fd77bdcd99fda450",
+      "size": 9766
+    },
+    {
+      "path": "assets/images/木材/香柏木.png",
+      "sha": "5c3ef63dc7f039da5edf597936a9d23dbb6eb703",
+      "size": 9298
+    },
+    {
+      "path": "assets/images/木材/黄色染料.png",
+      "sha": "1416967c5ceae10dd63385ac6f37d9f0d27ab923",
+      "size": 9889
+    },
+    {
+      "path": "assets/images/武器突破素材/今昔剧画之一角.png",
+      "sha": "6c9439f80dec8e12e921401d53081acc260fe699",
+      "size": 8245
+    },
+    {
+      "path": "assets/images/武器突破素材/今昔剧画之恶尉.png",
+      "sha": "495e1836afffeee003679d65f6dd7bbc3ea60285",
+      "size": 7818
+    },
+    {
+      "path": "assets/images/武器突破素材/今昔剧画之虎啮.png",
+      "sha": "480d0d6089b10173ec74662d89cc54909c289cda",
+      "size": 7629
+    },
+    {
+      "path": "assets/images/武器突破素材/今昔剧画之鬼人.png",
+      "sha": "2d139540b4ff273d9ac36ac38ef3ae6a7d454cdd",
+      "size": 9163
+    },
+    {
+      "path": "assets/images/武器突破素材/凛雪帝皇的复生.png",
+      "sha": "646c0063994e275d2dcb1f7d6c99701d3856358c",
+      "size": 9597
+    },
+    {
+      "path": "assets/images/武器突破素材/凛雪帝皇的庆仪.png",
+      "sha": "77a8f33d149b9c9a131b5eba83383f425c8ccd35",
+      "size": 9566
+    },
+    {
+      "path": "assets/images/武器突破素材/凛雪帝皇的悲恤.png",
+      "sha": "96cfdeb07c0720e016b96502ed5f1233ff6c5b27",
+      "size": 10213
+    },
+    {
+      "path": "assets/images/武器突破素材/凛雪帝皇的辞决.png",
+      "sha": "36ad66aab60a9a5fd9ad86709aad27db6137c8ea",
+      "size": 9961
+    },
+    {
+      "path": "assets/images/武器突破素材/凛风奔狼的始龀.png",
+      "sha": "c19efc568a1abd53b1cf91ddc8e706a28440a338",
+      "size": 8223
+    },
+    {
+      "path": "assets/images/武器突破素材/凛风奔狼的怀乡.png",
+      "sha": "bfdc0d8ae65f68de4950fcb57cf093e627a9544f",
+      "size": 8311
+    },
+    {
+      "path": "assets/images/武器突破素材/凛风奔狼的断牙.png",
+      "sha": "575f9b66e78f1cc5c4379bc390b59e97fa89239c",
+      "size": 8235
+    },
+    {
+      "path": "assets/images/武器突破素材/凛风奔狼的裂齿.png",
+      "sha": "a8efcd4f854656316b93e1fc694acbc6574b28cd",
+      "size": 7872
+    },
+    {
+      "path": "assets/images/武器突破素材/奇巧秘器的模本.png",
+      "sha": "dff49236b8f9636ce259c2e92a1c3ecc0ab32fc1",
+      "size": 10460
+    },
+    {
+      "path": "assets/images/武器突破素材/奇巧秘器的残件.png",
+      "sha": "c8921d7ed4f6110d4847ba7129e01ad8ac596d78",
+      "size": 10088
+    },
+    {
+      "path": "assets/images/武器突破素材/奇巧秘器的真愿.png",
+      "sha": "67eb366f7d0061af391cae9061d9bf371cc94793",
+      "size": 10668
+    },
+    {
+      "path": "assets/images/武器突破素材/奇巧秘器的继业.png",
+      "sha": "80eee35e94337c88c11405d52dc443efe59b4f06",
+      "size": 10789
+    },
+    {
+      "path": "assets/images/武器突破素材/孤云寒林的光砂.png",
+      "sha": "9ea49643cb5ddb967e934cad7565b43320eba0fa",
+      "size": 8521
+    },
+    {
+      "path": "assets/images/武器突破素材/孤云寒林的圣骸.png",
+      "sha": "6b42177f7f001ffafe578dfd6b364ef8dd8fde31",
+      "size": 8513
+    },
+    {
+      "path": "assets/images/武器突破素材/孤云寒林的神体.png",
+      "sha": "697d6c308aaf125671049421abad363b350bde89",
+      "size": 9930
+    },
+    {
+      "path": "assets/images/武器突破素材/孤云寒林的辉岩.png",
+      "sha": "e0fe54bcbd12898500e299c0edf4cd18bb4c4ee6",
+      "size": 7329
+    },
+    {
+      "path": "assets/images/武器突破素材/悠古弦音的乐章.png",
+      "sha": "446ec515baf157d744f777cbe4aa2ee44c83a724",
+      "size": 9581
+    },
+    {
+      "path": "assets/images/武器突破素材/悠古弦音的回响.png",
+      "sha": "e79abe4423fd1dc2b2e4306d1e5eb272cca7aeaa",
+      "size": 11088
+    },
+    {
+      "path": "assets/images/武器突破素材/悠古弦音的断章.png",
+      "sha": "0465fc0b0147f0ae723859e0e58d3ab3554d787b",
+      "size": 8961
+    },
+    {
+      "path": "assets/images/武器突破素材/悠古弦音的残章.png",
+      "sha": "574de7ffc262ef4773749d827cdf45de47eb1fb4",
+      "size": 9459
+    },
+    {
+      "path": "assets/images/武器突破素材/无垢之海的苦盏.png",
+      "sha": "3e41100ce2380eb7a6ceeacb064181a996911291",
+      "size": 8149
+    },
+    {
+      "path": "assets/images/武器突破素材/无垢之海的酒盏.png",
+      "sha": "3ad982e7557fba5522284e13f76d8869e6ff8f67",
+      "size": 8008
+    },
+    {
+      "path": "assets/images/武器突破素材/无垢之海的金杯.png",
+      "sha": "95e0180c35951f095c6bae3de75f58aec701c583",
+      "size": 9306
+    },
+    {
+      "path": "assets/images/武器突破素材/无垢之海的银杯.png",
+      "sha": "90e80625304caa4ae6c04a5f15275e8b4bc5d2bf",
+      "size": 8829
+    },
+    {
+      "path": "assets/images/武器突破素材/漆黑陨铁的一块.png",
+      "sha": "b6a75dc440f177274bc9a1f680079225489728ed",
+      "size": 10346
+    },
+    {
+      "path": "assets/images/武器突破素材/漆黑陨铁的一片.png",
+      "sha": "3eb2554452c0ee75055130d6f804d5acc9140192",
+      "size": 7379
+    },
+    {
+      "path": "assets/images/武器突破素材/漆黑陨铁的一粒.png",
+      "sha": "92814bb5347c62f8ae9c382db5409e4ef316c1ff",
+      "size": 7848
+    },
+    {
+      "path": "assets/images/武器突破素材/漆黑陨铁的一角.png",
+      "sha": "0bf61bff6c5ebd52f36346b1432b78157e2fbf86",
+      "size": 9056
+    },
+    {
+      "path": "assets/images/武器突破素材/烈日威权的余光.png",
+      "sha": "5e07ebc074b7225b1528a1000449fad2aef7e358",
+      "size": 8991
+    },
+    {
+      "path": "assets/images/武器突破素材/烈日威权的旧日.png",
+      "sha": "7867646884f6040d8f48b2a9d238fc5bc87b6725",
+      "size": 10777
+    },
+    {
+      "path": "assets/images/武器突破素材/烈日威权的梦想.png",
+      "sha": "8f72e77ec111fdc5148ef808eff6558c86a419f8",
+      "size": 10537
+    },
+    {
+      "path": "assets/images/武器突破素材/烈日威权的残响.png",
+      "sha": "482e72b63df28c0611c684e214f290c018f16e32",
+      "size": 9893
+    },
+    {
+      "path": "assets/images/武器突破素材/狮牙斗士的枷锁.png",
+      "sha": "8f2f4ea9ddacdd9240400e4c1a77543fa1e29120",
+      "size": 8194
+    },
+    {
+      "path": "assets/images/武器突破素材/狮牙斗士的理想.png",
+      "sha": "5b72a64727952e5ba894453d092c6343494ed2c8",
+      "size": 8717
+    },
+    {
+      "path": "assets/images/武器突破素材/狮牙斗士的铁链.png",
+      "sha": "f47535e3d003ab20118443dacd5d641ad773513f",
+      "size": 8745
+    },
+    {
+      "path": "assets/images/武器突破素材/狮牙斗士的镣铐.png",
+      "sha": "f195f49cb611206764173c222301033883a85151",
+      "size": 8108
+    },
+    {
+      "path": "assets/images/武器突破素材/神合秘烟的启示.png",
+      "sha": "b0c8c8b1357ee94cab8e552215154de4a390f2c4",
+      "size": 9235
+    },
+    {
+      "path": "assets/images/武器突破素材/神合秘烟的征兆.png",
+      "sha": "a67733c5d4c23c408c47bdbfa80ffdacaa199aec",
+      "size": 8016
+    },
+    {
+      "path": "assets/images/武器突破素材/神合秘烟的思绪.png",
+      "sha": "cc21c1a47b5867f54deda15c04520202198b48cd",
+      "size": 8297
+    },
+    {
+      "path": "assets/images/武器突破素材/神合秘烟的预感.png",
+      "sha": "eed4db8966b1edde479f3e556e07c20d41d71fd6",
+      "size": 6894
+    },
+    {
+      "path": "assets/images/武器突破素材/纯圣露滴的凝华.png",
+      "sha": "26fc929bcd0f70c5345cfd8bcd2521739942dba2",
+      "size": 8289
+    },
+    {
+      "path": "assets/images/武器突破素材/纯圣露滴的滤渣.png",
+      "sha": "837a5413bee5c8b77569de9a76a127c7e0742073",
+      "size": 8062
+    },
+    {
+      "path": "assets/images/武器突破素材/纯圣露滴的真粹.png",
+      "sha": "e8f9b0088c658cd73f41e57cdbf52b6fcc7dc1b6",
+      "size": 9092
+    },
+    {
+      "path": "assets/images/武器突破素材/纯圣露滴的醴泉.png",
+      "sha": "4817ecb6d72fa783f98df532be0809abe78d95e2",
+      "size": 8908
+    },
+    {
+      "path": "assets/images/武器突破素材/终北遗嗣的哀荣.png",
+      "sha": "4e273ef773e64a0142feffeb7ac07328a594a690",
+      "size": 8531
+    },
+    {
+      "path": "assets/images/武器突破素材/终北遗嗣的煌熠.png",
+      "sha": "7b5a7eb849a696c666829e9e485a3b63530209bb",
+      "size": 9157
+    },
+    {
+      "path": "assets/images/武器突破素材/终北遗嗣的祷献.png",
+      "sha": "1f10a8c64b8067783b7be04c2e973ae8d7f89f96",
+      "size": 9327
+    },
+    {
+      "path": "assets/images/武器突破素材/终北遗嗣的迷顽.png",
+      "sha": "be3e7b6521084e43dcf0c1037f99176875166ebc",
+      "size": 8837
+    },
+    {
+      "path": "assets/images/武器突破素材/绿洲花园的哀思.png",
+      "sha": "6109cffa1d4f6d4803fcec638f2750bc578fdea9",
+      "size": 10381
+    },
+    {
+      "path": "assets/images/武器突破素材/绿洲花园的恩惠.png",
+      "sha": "f7e28367076564f8507fd93f9c4cb1789a9c1c93",
+      "size": 8580
+    },
+    {
+      "path": "assets/images/武器突破素材/绿洲花园的真谛.png",
+      "sha": "ce98dfbee6fe216294bb63e4d9ac7699b3c1bb4f",
+      "size": 11215
+    },
+    {
+      "path": "assets/images/武器突破素材/绿洲花园的追忆.png",
+      "sha": "d273dcf9c6d84fb7e27a10f18163e2ac22be5d47",
+      "size": 9253
+    },
+    {
+      "path": "assets/images/武器突破素材/苍星军势的始动.png",
+      "sha": "9012f2ecf736df3e693d60fe86cc17974d7b76f3",
+      "size": 9001
+    },
+    {
+      "path": "assets/images/武器突破素材/苍星军势的征服.png",
+      "sha": "5f234a2d78d06c8d8d5dd10a1273c46369f43801",
+      "size": 10727
+    },
+    {
+      "path": "assets/images/武器突破素材/苍星军势的集结.png",
+      "sha": "1dca1a4d7fd6cc0bb8e52ac7bf4b2fc728eaca70",
+      "size": 9132
+    },
+    {
+      "path": "assets/images/武器突破素材/苍星军势的鸣令.png",
+      "sha": "535aa5a44e6ffb480617f1905d91a4f44d5c4827",
+      "size": 10170
+    },
+    {
+      "path": "assets/images/武器突破素材/藏窖灵浆的恣意.png",
+      "sha": "a05a2d74296f5559fb25c10d08334ca1898e83f4",
+      "size": 10302
+    },
+    {
+      "path": "assets/images/武器突破素材/藏窖灵浆的斟酌.png",
+      "sha": "f7e3f40e21dbe0f96647ebe7415220f918ab691e",
+      "size": 9199
+    },
+    {
+      "path": "assets/images/武器突破素材/藏窖灵浆的酣畅.png",
+      "sha": "7d083069207c3bee5d1274662b50069859df5e40",
+      "size": 10254
+    },
+    {
+      "path": "assets/images/武器突破素材/藏窖灵浆的酩酊.png",
+      "sha": "3044444459279708b82de4fe311173e4df7b3ab1",
+      "size": 9381
+    },
+    {
+      "path": "assets/images/武器突破素材/谧林涓露的金符.png",
+      "sha": "d7f305c9b5de4bf13d49626952cc44a27edda89d",
+      "size": 10351
+    },
+    {
+      "path": "assets/images/武器突破素材/谧林涓露的铁符.png",
+      "sha": "3bb60238c90fac7afe582582d835024d7811aa02",
+      "size": 8560
+    },
+    {
+      "path": "assets/images/武器突破素材/谧林涓露的铜符.png",
+      "sha": "ef222f2c8cb46601d9fcbb578327f708f02a303f",
+      "size": 8643
+    },
+    {
+      "path": "assets/images/武器突破素材/谧林涓露的银符.png",
+      "sha": "2f0f8d08388a0afc0dceeefbf49637ab783ab4e7",
+      "size": 9400
+    },
+    {
+      "path": "assets/images/武器突破素材/谵妄圣主的余哀.png",
+      "sha": "985c1c759e14b5dfdcc9d464f7d9690bbffc4b6b",
+      "size": 7464
+    },
+    {
+      "path": "assets/images/武器突破素材/谵妄圣主的容光.png",
+      "sha": "6054356053f327a3f0c64556cac2e0a1ab916427",
+      "size": 9205
+    },
+    {
+      "path": "assets/images/武器突破素材/谵妄圣主的朽败.png",
+      "sha": "d67c18f8bdf5ddbf521c387d070a0a9fd9c26eee",
+      "size": 8080
+    },
+    {
+      "path": "assets/images/武器突破素材/谵妄圣主的神面.png",
+      "sha": "afea6647a4909fff791b52317fda219262a0e29e",
+      "size": 10377
+    },
+    {
+      "path": "assets/images/武器突破素材/贡祭炽心的决绝.png",
+      "sha": "65336e19308c06878dedb1bd7cb535b1bcd94d82",
+      "size": 8285
+    },
+    {
+      "path": "assets/images/武器突破素材/贡祭炽心的惶恐.png",
+      "sha": "c42936ee2029831934057bdaa84203d1a12138a3",
+      "size": 8492
+    },
+    {
+      "path": "assets/images/武器突破素材/贡祭炽心的荣膺.png",
+      "sha": "2fdc35f0816e05e60fca2313bc9776eeea8c1b9c",
+      "size": 8929
+    },
+    {
+      "path": "assets/images/武器突破素材/贡祭炽心的踌躇.png",
+      "sha": "747e70a2061fb4488051cf525356c45e8252038b",
+      "size": 8169
+    },
+    {
+      "path": "assets/images/武器突破素材/远海夷地的玉枝.png",
+      "sha": "f2c6b11215a2a3c6153e70b2bc421a0808394c78",
+      "size": 8508
+    },
+    {
+      "path": "assets/images/武器突破素材/远海夷地的琼枝.png",
+      "sha": "fa5bbec313ef4509208520629ac50b6692d5da9a",
+      "size": 9730
+    },
+    {
+      "path": "assets/images/武器突破素材/远海夷地的瑚枝.png",
+      "sha": "ca74814a1b8b29e32933db4371914a11c624189e",
+      "size": 9301
+    },
+    {
+      "path": "assets/images/武器突破素材/远海夷地的金枝.png",
+      "sha": "21c21f78fb3b4ed1fa1e4ebfb13cdafbe2647120",
+      "size": 10645
+    },
+    {
+      "path": "assets/images/武器突破素材/长夜燧火的余烬.png",
+      "sha": "effbf557c5ca7b3a795d9b609e1a39519dc7354c",
+      "size": 9261
+    },
+    {
+      "path": "assets/images/武器突破素材/长夜燧火的明焰.png",
+      "sha": "801df242ec8d0f6bdb61e5afd5eded03f0555bde",
+      "size": 10249
+    },
+    {
+      "path": "assets/images/武器突破素材/长夜燧火的残照.png",
+      "sha": "b2a43e9b04c5f247ef119d430b6205a01d8e95e7",
+      "size": 9584
+    },
+    {
+      "path": "assets/images/武器突破素材/长夜燧火的烈辉.png",
+      "sha": "78d930b94c2f49d388fef5a00bf7e7f5a972ccf3",
+      "size": 10078
+    },
+    {
+      "path": "assets/images/武器突破素材/雾海云间的汞丹.png",
+      "sha": "9f72c66eb59c93fa9592aeb42ac75cbfee84a222",
+      "size": 6568
+    },
+    {
+      "path": "assets/images/武器突破素材/雾海云间的转还.png",
+      "sha": "25e5f637923359ef9264ad49a8a398c4faea910f",
+      "size": 8416
+    },
+    {
+      "path": "assets/images/武器突破素材/雾海云间的金丹.png",
+      "sha": "a0dbe26ec8cfc69666e72f91118cf044be71006c",
+      "size": 6372
+    },
+    {
+      "path": "assets/images/武器突破素材/雾海云间的铅丹.png",
+      "sha": "280ef92fa8b2be5dce32387d607d50e2a411afd0",
+      "size": 7382
+    },
+    {
+      "path": "assets/images/武器突破素材/高塔孤王的断片.png",
+      "sha": "6986d8d0a2d0b37f054d7b00cfead6cbf5a10614",
+      "size": 9558
+    },
+    {
+      "path": "assets/images/武器突破素材/高塔孤王的残垣.png",
+      "sha": "9481b9688860bb3a12779dbdc0c8420f5beff4a2",
+      "size": 7741
+    },
+    {
+      "path": "assets/images/武器突破素材/高塔孤王的破瓦.png",
+      "sha": "e83f806294c9d608fe92cb7cf181f04a7e70330c",
+      "size": 8529
+    },
+    {
+      "path": "assets/images/武器突破素材/高塔孤王的碎梦.png",
+      "sha": "b98122574ac724c0635a2189162c406c92cee376",
+      "size": 9885
+    },
+    {
+      "path": "assets/images/武器突破素材/鸣神御灵的亲爱.png",
+      "sha": "c81a10c0e167c8e4b2f0998e21b894f072158366",
+      "size": 8371
+    },
+    {
+      "path": "assets/images/武器突破素材/鸣神御灵的勇武.png",
+      "sha": "1c43ce70f96d4d07c3b387115ef8c8318be61651",
+      "size": 8628
+    },
+    {
+      "path": "assets/images/武器突破素材/鸣神御灵的明惠.png",
+      "sha": "832d0a462c52725538761c89953d7aa0e25494a7",
+      "size": 7347
+    },
+    {
+      "path": "assets/images/武器突破素材/鸣神御灵的欢喜.png",
+      "sha": "e25f660d80e245567e34e3fba12bfa3033763ed7",
+      "size": 7677
+    },
+    {
+      "path": "assets/images/烹饪食材/「冷鲜肉」.png",
+      "sha": "e15028f31bb15015c192e90f6eab9cb8c8fd4cea",
+      "size": 8498
+    },
+    {
+      "path": "assets/images/烹饪食材/兽肉.png",
+      "sha": "954e98cb83cd742d3f16bbb7251128e212ab3759",
+      "size": 8348
+    },
+    {
+      "path": "assets/images/烹饪食材/冰星果.png",
+      "sha": "f4e685412a2ffb3628573e5a013829e2225c208c",
+      "size": 9025
+    },
+    {
+      "path": "assets/images/烹饪食材/冰醋栗.png",
+      "sha": "f8a6d53db9323ceaf137db55ccd343cac82414a9",
+      "size": 10146
+    },
+    {
+      "path": "assets/images/烹饪食材/卷心菜.png",
+      "sha": "3fcbf2009d0f40fc82bef8e85841b84f4c36fd9d",
+      "size": 9098
+    },
+    {
+      "path": "assets/images/烹饪食材/发酵果实汁.png",
+      "sha": "e8574075c708ea2dcb63ef6ac73a983eb22a2c34",
+      "size": 9171
+    },
+    {
+      "path": "assets/images/烹饪食材/咖啡豆.png",
+      "sha": "fb4ead09e8bdc85b491ede741459ac260a8c82b9",
+      "size": 8608
+    },
+    {
+      "path": "assets/images/烹饪食材/土豆.png",
+      "sha": "8613dff0a9c4e1314793e4b49b85219e10473629",
+      "size": 8447
+    },
+    {
+      "path": "assets/images/烹饪食材/培根.png",
+      "sha": "4a3c7c53b25bea223444a8777a1b0e4aaef90e6e",
+      "size": 8625
+    },
+    {
+      "path": "assets/images/烹饪食材/堇瓜.png",
+      "sha": "f620282d20f03db971ddd3914322487bfff8db60",
+      "size": 7890
+    },
+    {
+      "path": "assets/images/烹饪食材/墩墩桃.png",
+      "sha": "33e7a674184583e6858d7540aafae290fb5bda63",
+      "size": 8252
+    },
+    {
+      "path": "assets/images/烹饪食材/夏槲果.png",
+      "sha": "e880c6023466e1b4812a9b3c759d49445cc5b13e",
+      "size": 9462
+    },
+    {
+      "path": "assets/images/烹饪食材/奶油.png",
+      "sha": "93ce2682363aff0aff4058f70959eb6dd2aeeb8f",
+      "size": 8776
+    },
+    {
+      "path": "assets/images/烹饪食材/奶酪.png",
+      "sha": "d85f137a554a05e2d4cbdeaba6cd0543b0276d70",
+      "size": 7882
+    },
+    {
+      "path": "assets/images/烹饪食材/小麦.png",
+      "sha": "b6b6d75843e37191646c8c44d3efa3627cf3ab7e",
+      "size": 9083
+    },
+    {
+      "path": "assets/images/烹饪食材/杏仁.png",
+      "sha": "9eb944d53e0df840b1677c653ad6223f5b31baa8",
+      "size": 8623
+    },
+    {
+      "path": "assets/images/烹饪食材/松果.png",
+      "sha": "89eadbebcae474a0cda4b40d57508c3da86534ff",
+      "size": 9024
+    },
+    {
+      "path": "assets/images/烹饪食材/松茸.png",
+      "sha": "33db394d8dc08f1f14ff82b574f0d71eadbe7f16",
+      "size": 9098
+    },
+    {
+      "path": "assets/images/烹饪食材/果酱.png",
+      "sha": "8b1ebe3faecba25d458a6757c23e91fb57d1bb1e",
+      "size": 9604
+    },
+    {
+      "path": "assets/images/烹饪食材/枣椰.png",
+      "sha": "07eb9ee1717e8839451f189caa28ffa54b2c8db6",
+      "size": 9418
+    },
+    {
+      "path": "assets/images/烹饪食材/树莓.png",
+      "sha": "c8d57eab92b70c1a4ce9b350a64e4b4170a74f95",
+      "size": 8740
+    },
+    {
+      "path": "assets/images/烹饪食材/汐藻.png",
+      "sha": "feb00a64bb249677c0275afc863c1a2db6d5a5eb",
+      "size": 8346
+    },
+    {
+      "path": "assets/images/烹饪食材/沉玉仙茗.png",
+      "sha": "2338cdc2fb4354aa13f4f66daaf78a378394aef7",
+      "size": 9663
+    },
+    {
+      "path": "assets/images/烹饪食材/洋葱.png",
+      "sha": "b233e7887c257f14d1f76f6b98ba6979bd2c22e4",
+      "size": 8509
+    },
+    {
+      "path": "assets/images/烹饪食材/海草.png",
+      "sha": "d67acc3f2ee296d03b850d354278dd95e7a2eeb8",
+      "size": 9401
+    },
+    {
+      "path": "assets/images/烹饪食材/澄晶实.png",
+      "sha": "f002345bfd3ce96e64130f4896467ae5aaa3fb33",
+      "size": 8967
+    },
+    {
+      "path": "assets/images/烹饪食材/火腿.png",
+      "sha": "39d2cf58de7ac3269dc7ef06e149d3f50c895db6",
+      "size": 9346
+    },
+    {
+      "path": "assets/images/烹饪食材/熏禽肉.png",
+      "sha": "7be1bd93536909f9603b7bc9ab64e5d6b42f7f20",
+      "size": 8743
+    },
+    {
+      "path": "assets/images/烹饪食材/牛奶.png",
+      "sha": "a9eab19a4d6665407565d5240065d10e30be7077",
+      "size": 8903
+    },
+    {
+      "path": "assets/images/烹饪食材/甜甜花.png",
+      "sha": "c03bd7027ade5bd875d6b2e2d6a4d46488b7b66a",
+      "size": 8919
+    },
+    {
+      "path": "assets/images/烹饪食材/番茄.png",
+      "sha": "2afc4fa2e73934c73fbf29bb15a652275dc3388e",
+      "size": 7537
+    },
+    {
+      "path": "assets/images/烹饪食材/白灵果.png",
+      "sha": "9754e1bf7c6cc66dfb6861e6f6862564eeb3ca33",
+      "size": 9186
+    },
+    {
+      "path": "assets/images/烹饪食材/白萝卜.png",
+      "sha": "f8ef27fd27d78c7d65c67414afd192d8ba041173",
+      "size": 8182
+    },
+    {
+      "path": "assets/images/烹饪食材/盐.png",
+      "sha": "385168ed5fb997fd5ec932742f7bedc820c439d0",
+      "size": 8982
+    },
+    {
+      "path": "assets/images/烹饪食材/神秘的肉.png",
+      "sha": "dc2ebf3d30724cf72c6794beab92c026231f2a91",
+      "size": 9229
+    },
+    {
+      "path": "assets/images/烹饪食材/禽肉.png",
+      "sha": "0d3f4079045cb24cb463cfd7b8973a7519509c03",
+      "size": 8456
+    },
+    {
+      "path": "assets/images/烹饪食材/秃秃豆.png",
+      "sha": "87eb8a88dee92efa8182f60fb7bf51ec8bf895cb",
+      "size": 8988
+    },
+    {
+      "path": "assets/images/烹饪食材/稻米.png",
+      "sha": "3e5b6374f5f97f5f54fdda5a1ce43648cd8f623e",
+      "size": 8762
+    },
+    {
+      "path": "assets/images/烹饪食材/竹笋.png",
+      "sha": "b6d68e7fe0a141aa36d168a9a582a7a0d09856a0",
+      "size": 8154
+    },
+    {
+      "path": "assets/images/烹饪食材/笼酸浆.png",
+      "sha": "31f66defb1568dccceb4b24e765070aef5659874",
+      "size": 8810
+    },
+    {
+      "path": "assets/images/烹饪食材/糖.png",
+      "sha": "2546ced263569c63ae8359bd3ffcc74bf3289fe3",
+      "size": 9828
+    },
+    {
+      "path": "assets/images/烹饪食材/红果果菇.png",
+      "sha": "4f77054c94bb368c111520e3ec3591e2f05eff76",
+      "size": 9172
+    },
+    {
+      "path": "assets/images/烹饪食材/红甜菜.png",
+      "sha": "c7a585220f01fb8ee3da468144ff81ba8f15a567",
+      "size": 9527
+    },
+    {
+      "path": "assets/images/烹饪食材/胡椒.png",
+      "sha": "eee9b3f9fc7a94f44cca84c73ea6b6e665416e23",
+      "size": 8946
+    },
+    {
+      "path": "assets/images/烹饪食材/胡萝卜.png",
+      "sha": "58d4ae889faba29edfbdd20cdd6780396105135a",
+      "size": 8477
+    },
+    {
+      "path": "assets/images/烹饪食材/茉洁草.png",
+      "sha": "8a92df4c53705e3bab907f6e42505a9e82f3a38b",
+      "size": 9141
+    },
+    {
+      "path": "assets/images/烹饪食材/莲蓬.png",
+      "sha": "a64dbf58a75f799caaa6060ca2262d8af244ec4c",
+      "size": 8346
+    },
+    {
+      "path": "assets/images/烹饪食材/薄荷.png",
+      "sha": "8aa4c75d020fec9a5be0ecdb619da6e98594e32b",
+      "size": 9869
+    },
+    {
+      "path": "assets/images/烹饪食材/蘑菇.png",
+      "sha": "431ff51c8ebeb9baa9bc57aa4f05a9391cc2f05b",
+      "size": 8514
+    },
+    {
+      "path": "assets/images/烹饪食材/虾仁.png",
+      "sha": "a065a1250bf5e0befb714d542914da437b5323e6",
+      "size": 8888
+    },
+    {
+      "path": "assets/images/烹饪食材/蜂蜜.png",
+      "sha": "e2338c63f983fea88b38fc993f8014e3dc9beae9",
+      "size": 10196
+    },
+    {
+      "path": "assets/images/烹饪食材/螃蟹.png",
+      "sha": "bd80ac8952490b794766741bd3d584fbf47a7430",
+      "size": 9209
+    },
+    {
+      "path": "assets/images/烹饪食材/蟹黄.png",
+      "sha": "2c7e77daefd0972be9aa06ff301db7fcea7fc8ca",
+      "size": 9494
+    },
+    {
+      "path": "assets/images/烹饪食材/豆腐.png",
+      "sha": "e6e5135b4ebe37aca0b89369b29a02e4a2ea4ada",
+      "size": 8174
+    },
+    {
+      "path": "assets/images/烹饪食材/酸奶油.png",
+      "sha": "fe84394066ca89fa9bf6a86b8f12b594eef5af8b",
+      "size": 8313
+    },
+    {
+      "path": "assets/images/烹饪食材/金鱼草.png",
+      "sha": "cc32d9f3c557501237c451b79c79171a65bd49e8",
+      "size": 8939
+    },
+    {
+      "path": "assets/images/烹饪食材/雪球花.png",
+      "sha": "9b5b57ad8758778d46032cdeab6b68ee22e51b74",
+      "size": 9785
+    },
+    {
+      "path": "assets/images/烹饪食材/面粉.png",
+      "sha": "3c894004131c6aca6bb976114e84e8eec373090d",
+      "size": 8536
+    },
+    {
+      "path": "assets/images/烹饪食材/须弥蔷薇.png",
+      "sha": "ecf29f0985a45044d72d01cea8841dbe0657d96b",
+      "size": 9261
+    },
+    {
+      "path": "assets/images/烹饪食材/颗粒果.png",
+      "sha": "89f10fa764a89d334a369c3b4bcf83898324b691",
+      "size": 10056
+    },
+    {
+      "path": "assets/images/烹饪食材/风息花.png",
+      "sha": "7de4119c0db30e7ded29d9287334a0ec01ab7423",
+      "size": 9481
+    },
+    {
+      "path": "assets/images/烹饪食材/香肠.png",
+      "sha": "54b7132133ece0d26a17554a57081073061378f7",
+      "size": 8591
+    },
+    {
+      "path": "assets/images/烹饪食材/香辛料.png",
+      "sha": "2a708ed2580fdce92f480efb2c43e7e7695f37ee",
+      "size": 9303
+    },
+    {
+      "path": "assets/images/烹饪食材/香辛果.png",
+      "sha": "318585a5eacb4679bf65490ffac1bbcbee1f0770",
+      "size": 8225
+    },
+    {
+      "path": "assets/images/烹饪食材/鱼肉.png",
+      "sha": "83cc8ef483eaab25544b6172c8a98ec81eaf7577",
+      "size": 8797
+    },
+    {
+      "path": "assets/images/烹饪食材/鳗肉.png",
+      "sha": "0cb72089009b1411880f39c213487374f4dbcf33",
+      "size": 9567
+    },
+    {
+      "path": "assets/images/烹饪食材/鸟蛋.png",
+      "sha": "8a763ff1859508601100796f54f5312c64eaaef6",
+      "size": 8342
+    },
+    {
+      "path": "assets/images/烹饪食材/黄油.png",
+      "sha": "26d65636cf45f8f3dc9a7ba81f73e39948ddacf7",
+      "size": 8562
+    },
+    {
+      "path": "assets/images/烹饪食材/黑麦.png",
+      "sha": "6f39a279b356b1c6b47883bf62bc35911c38839e",
+      "size": 8781
+    },
+    {
+      "path": "assets/images/烹饪食材/黑麦粉.png",
+      "sha": "d51f1fe536c87a2fde17057d89477c5661361534",
+      "size": 8952
+    },
+    {
+      "path": "assets/images/角色天赋素材/「乐园」的哲学.png",
+      "sha": "ff9b73f16a00fa0399d3d09b10255e6ced00102e",
+      "size": 10489
+    },
+    {
+      "path": "assets/images/角色天赋素材/「乐园」的指引.png",
+      "sha": "ac226091879f8ed9b0e4b9dbfb5063cb46de6661",
+      "size": 10728
+    },
+    {
+      "path": "assets/images/角色天赋素材/「乐园」的教导.png",
+      "sha": "fdb218f718c61721089f8bdbf8e6203c79eb7d41",
+      "size": 10260
+    },
+    {
+      "path": "assets/images/角色天赋素材/「公平」的哲学.png",
+      "sha": "3c84cdacb56148b2ebfc53bffe12926a739d5a05",
+      "size": 9691
+    },
+    {
+      "path": "assets/images/角色天赋素材/「公平」的指引.png",
+      "sha": "b03d35c4da07cb109a5eae5f970fb916ee6890b2",
+      "size": 10016
+    },
+    {
+      "path": "assets/images/角色天赋素材/「公平」的教导.png",
+      "sha": "9aa73ce7b2cd4a20b5841cd9deafd68cd2e10306",
+      "size": 8572
+    },
+    {
+      "path": "assets/images/角色天赋素材/「勤劳」的哲学.png",
+      "sha": "56a791ef68d025247e3cd248ed3b71311d93bf5c",
+      "size": 10088
+    },
+    {
+      "path": "assets/images/角色天赋素材/「勤劳」的指引.png",
+      "sha": "b10a4f6433637d519d52fd2d819a150317ee86e3",
+      "size": 9134
+    },
+    {
+      "path": "assets/images/角色天赋素材/「勤劳」的教导.png",
+      "sha": "84c36ddaccc90a592590b79c5bc6cb109763b5bb",
+      "size": 8629
+    },
+    {
+      "path": "assets/images/角色天赋素材/「坚忍」的哲学.png",
+      "sha": "135fa8940516233d202a2df94708435d84c8568b",
+      "size": 10946
+    },
+    {
+      "path": "assets/images/角色天赋素材/「坚忍」的指引.png",
+      "sha": "cddcfe7f97857519a591b9330bfb749a97895650",
+      "size": 10968
+    },
+    {
+      "path": "assets/images/角色天赋素材/「坚忍」的教导.png",
+      "sha": "7c45e7f98d62c37f7a6baf9cb3ff209caa82ab22",
+      "size": 10219
+    },
+    {
+      "path": "assets/images/角色天赋素材/「天光」的哲学.png",
+      "sha": "ea3d585c914858e9dce2181d907c19f24e6c5d47",
+      "size": 9245
+    },
+    {
+      "path": "assets/images/角色天赋素材/「天光」的指引.png",
+      "sha": "ab260ef8c6bea4d19909fdeee8033c70920972c9",
+      "size": 9251
+    },
+    {
+      "path": "assets/images/角色天赋素材/「天光」的教导.png",
+      "sha": "2b1098ca8ff569473c5e8bb8213d959832c2b80f",
+      "size": 7872
+    },
+    {
+      "path": "assets/images/角色天赋素材/「巧思」的哲学.png",
+      "sha": "30b4d71a86c5e92dba250d5f701d73c7f1b92872",
+      "size": 9314
+    },
+    {
+      "path": "assets/images/角色天赋素材/「巧思」的指引.png",
+      "sha": "5cd728d5ec1bc01d14c196eef4a14144f6f09b2d",
+      "size": 9636
+    },
+    {
+      "path": "assets/images/角色天赋素材/「巧思」的教导.png",
+      "sha": "d16365ad8366ff6d3b967e5a95aa936b0f10b78f",
+      "size": 9055
+    },
+    {
+      "path": "assets/images/角色天赋素材/「慈爱」的哲学.png",
+      "sha": "96f9f45a07bbcfeded191b01a47e356d9819afc4",
+      "size": 10947
+    },
+    {
+      "path": "assets/images/角色天赋素材/「慈爱」的指引.png",
+      "sha": "a64a5f0adfc086b6b4a86c5e7c4461b31978ded9",
+      "size": 11038
+    },
+    {
+      "path": "assets/images/角色天赋素材/「慈爱」的教导.png",
+      "sha": "0abc488e076681208f00b353593cabe5c1e7f813",
+      "size": 10402
+    },
+    {
+      "path": "assets/images/角色天赋素材/「抗争」的哲学.png",
+      "sha": "43ae8fee3d4584bf2c6530c76d18b7bf83cffa8f",
+      "size": 9415
+    },
+    {
+      "path": "assets/images/角色天赋素材/「抗争」的指引.png",
+      "sha": "0909a6eb512f5492ea9f9fa3eefd41292042a606",
+      "size": 9246
+    },
+    {
+      "path": "assets/images/角色天赋素材/「抗争」的教导.png",
+      "sha": "bf7791100bb4e1795be49f83955c4e782082683c",
+      "size": 8099
+    },
+    {
+      "path": "assets/images/角色天赋素材/「月光」的哲学.png",
+      "sha": "841b9e0c59610eb790e4736c365c0170d915a667",
+      "size": 10416
+    },
+    {
+      "path": "assets/images/角色天赋素材/「月光」的指引.png",
+      "sha": "b4f7e35b2cc2186d8e4d07d6c367d9d0b8a35098",
+      "size": 10665
+    },
+    {
+      "path": "assets/images/角色天赋素材/「月光」的教导.png",
+      "sha": "6a91122fd5f60f798d967430518b6beab72e58c6",
+      "size": 10307
+    },
+    {
+      "path": "assets/images/角色天赋素材/「正义」的哲学.png",
+      "sha": "5689695d27a415088facb6454bf2e5a889530a23",
+      "size": 9496
+    },
+    {
+      "path": "assets/images/角色天赋素材/「正义」的指引.png",
+      "sha": "1d4f408fc30b7267df411ea700a22c75a9e44327",
+      "size": 9639
+    },
+    {
+      "path": "assets/images/角色天赋素材/「正义」的教导.png",
+      "sha": "8a58c1a9be17557be47e6d85e57e97dd5dee2076",
+      "size": 8685
+    },
+    {
+      "path": "assets/images/角色天赋素材/「浪迹」的哲学.png",
+      "sha": "d2f8fc0a1a6af440207841f568930fccda310e94",
+      "size": 10179
+    },
+    {
+      "path": "assets/images/角色天赋素材/「浪迹」的指引.png",
+      "sha": "91c7251ee74ded525186d9179793ce63beb21aaf",
+      "size": 10502
+    },
+    {
+      "path": "assets/images/角色天赋素材/「浪迹」的教导.png",
+      "sha": "cf154d2e5d3301528029a60aa2e654199b63b1c0",
+      "size": 9972
+    },
+    {
+      "path": "assets/images/角色天赋素材/「浮世」的哲学.png",
+      "sha": "45106553b2a3e5835d8ec71ae6db7907148ece74",
+      "size": 9296
+    },
+    {
+      "path": "assets/images/角色天赋素材/「浮世」的指引.png",
+      "sha": "684e07002e0dd4a520f0003cc78d97a335522f9a",
+      "size": 9381
+    },
+    {
+      "path": "assets/images/角色天赋素材/「浮世」的教导.png",
+      "sha": "6e641c8c9247316c8842320538a951b48d95fc08",
+      "size": 7796
+    },
+    {
+      "path": "assets/images/角色天赋素材/「焚燔」的哲学.png",
+      "sha": "c6cacdd841b21bc30ce719ffbba7b77333c02855",
+      "size": 9835
+    },
+    {
+      "path": "assets/images/角色天赋素材/「焚燔」的指引.png",
+      "sha": "61eac16cc5c397cfb8924e7b545b6d0a0fe0a3dd",
+      "size": 10028
+    },
+    {
+      "path": "assets/images/角色天赋素材/「焚燔」的教导.png",
+      "sha": "6541c7dcfb36caec77bef5438181cb92201b9239",
+      "size": 9000
+    },
+    {
+      "path": "assets/images/角色天赋素材/「秩序」的哲学.png",
+      "sha": "b625aaed36014132077ca04acd6178bfaa6c11ef",
+      "size": 9454
+    },
+    {
+      "path": "assets/images/角色天赋素材/「秩序」的指引.png",
+      "sha": "6bcc5e588a66c4fa418d6cc8510ee3ce09b94052",
+      "size": 9562
+    },
+    {
+      "path": "assets/images/角色天赋素材/「秩序」的教导.png",
+      "sha": "62753bfc1ec5c450d89b8057731f5b4f32dcd2a8",
+      "size": 8692
+    },
+    {
+      "path": "assets/images/角色天赋素材/「笃行」的哲学.png",
+      "sha": "8103a3a06082d7fd04c120523ec43427fad9c797",
+      "size": 9328
+    },
+    {
+      "path": "assets/images/角色天赋素材/「笃行」的指引.png",
+      "sha": "7b371e6eaaff2dcce9f3c8fda240fb7393df1651",
+      "size": 9571
+    },
+    {
+      "path": "assets/images/角色天赋素材/「笃行」的教导.png",
+      "sha": "ab93c6583f8597d99bca9a7c3a3b31c01a6c182f",
+      "size": 9242
+    },
+    {
+      "path": "assets/images/角色天赋素材/「繁荣」的哲学.png",
+      "sha": "ea1b1f654997ab33bb11aa43c4caba8813486806",
+      "size": 9753
+    },
+    {
+      "path": "assets/images/角色天赋素材/「繁荣」的指引.png",
+      "sha": "4237b0d21012e097a3c8da177f690a2ce7f01c44",
+      "size": 8982
+    },
+    {
+      "path": "assets/images/角色天赋素材/「繁荣」的教导.png",
+      "sha": "9d596f26527999a8725e0e2e4c0235c39e7a7ae7",
+      "size": 8637
+    },
+    {
+      "path": "assets/images/角色天赋素材/「纷争」的哲学.png",
+      "sha": "619643d3e39acbf3f0f66f3c60320aa6506c40e4",
+      "size": 9867
+    },
+    {
+      "path": "assets/images/角色天赋素材/「纷争」的指引.png",
+      "sha": "88b7d06375342b0bb138e943e5b30b446d209f3e",
+      "size": 9996
+    },
+    {
+      "path": "assets/images/角色天赋素材/「纷争」的教导.png",
+      "sha": "4ddd3fb4feb3e30dc6d305ff652fd49853cebccc",
+      "size": 9048
+    },
+    {
+      "path": "assets/images/角色天赋素材/「自由」的哲学.png",
+      "sha": "bcb2293a4433f7e298aec85b16b46923e01c5910",
+      "size": 9154
+    },
+    {
+      "path": "assets/images/角色天赋素材/「自由」的指引.png",
+      "sha": "bae3490947837000acaa56eb83c0848c16709548",
+      "size": 9104
+    },
+    {
+      "path": "assets/images/角色天赋素材/「自由」的教导.png",
+      "sha": "5ad934bd2e2e2468189e8f8852193b8ab8bc9fc0",
+      "size": 8133
+    },
+    {
+      "path": "assets/images/角色天赋素材/「荣光」的哲学.png",
+      "sha": "5d3b8be2f510efc93a2aa0da0e0c10afe610e24b",
+      "size": 10990
+    },
+    {
+      "path": "assets/images/角色天赋素材/「荣光」的指引.png",
+      "sha": "16cf293e0ccda7d599eb2162b17938f616ec9910",
+      "size": 10992
+    },
+    {
+      "path": "assets/images/角色天赋素材/「荣光」的教导.png",
+      "sha": "aab7cceeff599ba70b1002c715d58c27a7128313",
+      "size": 10379
+    },
+    {
+      "path": "assets/images/角色天赋素材/「角逐」的哲学.png",
+      "sha": "2bff1118977dbc5f04d4245bd2051347c39c2a00",
+      "size": 9753
+    },
+    {
+      "path": "assets/images/角色天赋素材/「角逐」的指引.png",
+      "sha": "d42c64e838333bc4cad21d0eabba53696c373417",
+      "size": 10047
+    },
+    {
+      "path": "assets/images/角色天赋素材/「角逐」的教导.png",
+      "sha": "fb4ca0e25fc2c7390bea979b4edc437fd384975d",
+      "size": 9113
+    },
+    {
+      "path": "assets/images/角色天赋素材/「诗文」的哲学.png",
+      "sha": "0828415b6423bcdae6a384f651d2c4e851bdc1ff",
+      "size": 9404
+    },
+    {
+      "path": "assets/images/角色天赋素材/「诗文」的指引.png",
+      "sha": "26117efbd5c24f6c4e5ba42cd0c492b8aa55bae0",
+      "size": 9579
+    },
+    {
+      "path": "assets/images/角色天赋素材/「诗文」的教导.png",
+      "sha": "f57a84c36ef20ded2ad098bfe8d16b0555175179",
+      "size": 8415
+    },
+    {
+      "path": "assets/images/角色天赋素材/「诤言」的哲学.png",
+      "sha": "7c91c20cb41f65193df72d41bbb8fd8e7e833115",
+      "size": 9579
+    },
+    {
+      "path": "assets/images/角色天赋素材/「诤言」的指引.png",
+      "sha": "b0fc7eeeb38b7564bac32394de1932c6026ff29d",
+      "size": 9790
+    },
+    {
+      "path": "assets/images/角色天赋素材/「诤言」的教导.png",
+      "sha": "ab68881244a912b55b2617b39da2af6f56de3920",
+      "size": 9326
+    },
+    {
+      "path": "assets/images/角色天赋素材/「风雅」的哲学.png",
+      "sha": "d5495c999e803ad86a0ea746bdc2d978bd8957a8",
+      "size": 9495
+    },
+    {
+      "path": "assets/images/角色天赋素材/「风雅」的指引.png",
+      "sha": "ed672636c4ac559d905365ffdd07b3b558f11a92",
+      "size": 9160
+    },
+    {
+      "path": "assets/images/角色天赋素材/「风雅」的教导.png",
+      "sha": "a977069902433278874030c8e0b6f3183dd5dc67",
+      "size": 8026
+    },
+    {
+      "path": "assets/images/角色天赋素材/「黄金」的哲学.png",
+      "sha": "790b4259c63d62c71fa78f6c2cb8b0c36395b943",
+      "size": 9931
+    },
+    {
+      "path": "assets/images/角色天赋素材/「黄金」的指引.png",
+      "sha": "3e40176e054621885daadd02656a03deee80f481",
+      "size": 8764
+    },
+    {
+      "path": "assets/images/角色天赋素材/「黄金」的教导.png",
+      "sha": "cb567792555ad6665fcd22f183e7cf3a7be15cf9",
+      "size": 7879
+    },
+    {
+      "path": "assets/images/角色天赋素材/智识之冕.png",
+      "sha": "159174610ded77b6c600c7c25fd37f79b45dc9e4",
+      "size": 9809
+    },
+    {
+      "path": "assets/images/角色突破素材/「图比昂装置」.png",
+      "sha": "d8752897f019d456fde56aeb4b35b02cb68665fa",
+      "size": 8926
+    },
+    {
+      "path": "assets/images/角色突破素材/兽境王器.png",
+      "sha": "b553066112a6bca09dc1a69ac6e9ce60e97c3b3b",
+      "size": 8783
+    },
+    {
+      "path": "assets/images/角色突破素材/净水之心.png",
+      "sha": "3fbb58e074ac3fffee93abe551de4c693897d09b",
+      "size": 7980
+    },
+    {
+      "path": "assets/images/角色突破素材/凝云鳞甲.png",
+      "sha": "190096b60e1245dbc2ebbd17da0304127717b8b9",
+      "size": 8456
+    },
+    {
+      "path": "assets/images/角色突破素材/原海麟角.png",
+      "sha": "6a03a53d0d19a84eb7d71178a34b2725262574cf",
+      "size": 8862
+    },
+    {
+      "path": "assets/images/角色突破素材/受祝所缚之印.png",
+      "sha": "e37770920d6f3b5e72934e493e63b07ce024adea",
+      "size": 7880
+    },
+    {
+      "path": "assets/images/角色突破素材/堕天的落羽.png",
+      "sha": "0688e3e8c8aac152d269c6cf39c822f0b6dd4cff",
+      "size": 9683
+    },
+    {
+      "path": "assets/images/角色突破素材/奇械发条备件·歌裴莉娅.png",
+      "sha": "bae078d63b92ebea41d6f00d1edf8d6a4b6b17f8",
+      "size": 8424
+    },
+    {
+      "path": "assets/images/角色突破素材/奇械发条备件·科培琉司.png",
+      "sha": "fa326f3887d8d2a1adac2ae0327da0412e5f1990",
+      "size": 9532
+    },
+    {
+      "path": "assets/images/角色突破素材/导光四面体.png",
+      "sha": "37d2f77d9d6735257f2a72f6445278e9bc7254e2",
+      "size": 8533
+    },
+    {
+      "path": "assets/images/角色突破素材/帝皇的决断.png",
+      "sha": "46517255b4bd46616f72f2d89ed31f37f6a325f8",
+      "size": 8748
+    },
+    {
+      "path": "assets/images/角色突破素材/常暗圆环.png",
+      "sha": "e283be74bb67b203ea765a45834b49f397937f16",
+      "size": 9038
+    },
+    {
+      "path": "assets/images/角色突破素材/常燃火种.png",
+      "sha": "c26594d65b10c21c46edebccac601aa76b492490",
+      "size": 8539
+    },
+    {
+      "path": "assets/images/角色突破素材/循环式军用月矩核心.png",
+      "sha": "d924de45db60e6dcfa2690ae584fc738587e5086",
+      "size": 9854
+    },
+    {
+      "path": "assets/images/角色突破素材/恒常机关之心.png",
+      "sha": "5103baab8617a2ddc39f0c61c8f97cd44a473896",
+      "size": 9135
+    },
+    {
+      "path": "assets/images/角色突破素材/承光的鳞羽.png",
+      "sha": "95b00965d2175d6365a494f27ba688490be1f525",
+      "size": 9932
+    },
+    {
+      "path": "assets/images/角色突破素材/排异之露.png",
+      "sha": "86d6d8670ef6c3791920b9a868899f7733a096f1",
+      "size": 8432
+    },
+    {
+      "path": "assets/images/角色突破素材/晶凝之华.png",
+      "sha": "aa43a4896c67b14a0516a3675a7f8fba4cf10629",
+      "size": 9333
+    },
+    {
+      "path": "assets/images/角色突破素材/未熟之玉.png",
+      "sha": "4b3f7c7926e2577a367f3e96b88ae9cb7847d8f6",
+      "size": 9023
+    },
+    {
+      "path": "assets/images/角色突破素材/未能达成超越之水.png",
+      "sha": "293ad1e40cf04905b9696e951983fca86e81eaae",
+      "size": 8424
+    },
+    {
+      "path": "assets/images/角色突破素材/极寒之核.png",
+      "sha": "9a5b704bd9674100dc3a5b4576722fb87b48b480",
+      "size": 9407
+    },
+    {
+      "path": "assets/images/角色突破素材/棱光的断尾.png",
+      "sha": "7c1b9bc54c85aa9029ef977ee54eda7bf569dbe4",
+      "size": 9977
+    },
+    {
+      "path": "assets/images/角色突破素材/永续机芯.png",
+      "sha": "a75d4cf47d88df1acae379490eb14437a7476f9e",
+      "size": 9208
+    },
+    {
+      "path": "assets/images/角色突破素材/深邃纠缠的凝视.png",
+      "sha": "362573c9cf21df27af2b21de470ea9b3f1ce5dcd",
+      "size": 8986
+    },
+    {
+      "path": "assets/images/角色突破素材/游离者的裂甲.png",
+      "sha": "bd8c39080fc8dfd3ccbbde2fc38f79bcbcc4bff5",
+      "size": 9941
+    },
+    {
+      "path": "assets/images/角色突破素材/游空之物的断尾.png",
+      "sha": "a075593c122ffa6759b04b38690f1b61a9338a99",
+      "size": 9205
+    },
+    {
+      "path": "assets/images/角色突破素材/灭诤草蔓.png",
+      "sha": "83184261dca8d7939b2aca5cc97cbed3861ccb9b",
+      "size": 9297
+    },
+    {
+      "path": "assets/images/角色突破素材/焰中不灭花枝.png",
+      "sha": "d1f048755a466206d0c625dc3b37bbb7ce95ec7e",
+      "size": 9411
+    },
+    {
+      "path": "assets/images/角色突破素材/玄岩之塔.png",
+      "sha": "b19d37d5fcd4444f1d23cee7cc6661432f146c9b",
+      "size": 8867
+    },
+    {
+      "path": "assets/images/角色突破素材/破碎的稳定锚.png",
+      "sha": "a79a150c7592d7834afa83c0f11f322f69660582",
+      "size": 10350
+    },
+    {
+      "path": "assets/images/角色突破素材/秘刻金纹的源核.png",
+      "sha": "93bd088fd20b7cfd04f9de00ec77db00b937a61a",
+      "size": 9328
+    },
+    {
+      "path": "assets/images/角色突破素材/秘源积气喉.png",
+      "sha": "5822def7da41f39f8fe72a2f6f3fa02783cac58e",
+      "size": 9873
+    },
+    {
+      "path": "assets/images/角色突破素材/符纹之齿.png",
+      "sha": "6fd3cc7670dc997e62e49d9fa956b394b0b749af",
+      "size": 8297
+    },
+    {
+      "path": "assets/images/角色突破素材/精密型月矩力冲鸭模具.png",
+      "sha": "a0e09801344ed2ec26fff85535d892601fc4e769",
+      "size": 9603
+    },
+    {
+      "path": "assets/images/角色突破素材/苍砾蕊羽.png",
+      "sha": "ae1fa288733815160134c1e1ee6cd199c62a5cf5",
+      "size": 9436
+    },
+    {
+      "path": "assets/images/角色突破素材/蕈王钩喙.png",
+      "sha": "8733d3ae4540dbae06ec757fae045fd15cfb5d26",
+      "size": 7258
+    },
+    {
+      "path": "assets/images/角色突破素材/藏雷野实.png",
+      "sha": "0ff799627d4ee79eceaeb25492fe4be221407cac",
+      "size": 9122
+    },
+    {
+      "path": "assets/images/角色突破素材/谜土的护符.png",
+      "sha": "3dba858537c35809659679a1eae045781b582555",
+      "size": 8356
+    },
+    {
+      "path": "assets/images/角色突破素材/过熟的火榴果.png",
+      "sha": "1dacc2494e08654ece6b67d3f04318097df50df9",
+      "size": 8158
+    },
+    {
+      "path": "assets/images/角色突破素材/金色旋律的断章.png",
+      "sha": "d9d08b99774a82809bc29a78e1e47a7e3f68f8a3",
+      "size": 8917
+    },
+    {
+      "path": "assets/images/角色突破素材/阴燃之珠.png",
+      "sha": "2e106102e064ffd58093629741dde3c85222f7ba",
+      "size": 8910
+    },
+    {
+      "path": "assets/images/角色突破素材/雷光棱镜.png",
+      "sha": "d3b8e4a039f9e8ba1e95bc91ec777eda97b2198b",
+      "size": 8083
+    },
+    {
+      "path": "assets/images/角色突破素材/雷霆数珠.png",
+      "sha": "b5942e80c6b037802b40bb330d71878d57641509",
+      "size": 9580
+    },
+    {
+      "path": "assets/images/角色突破素材/飓风之种.png",
+      "sha": "7003ebbee8fb1a25066c177e56d6344f992e4279",
+      "size": 8819
+    },
+    {
+      "path": "assets/images/角色突破素材/魇翼枯骸.png",
+      "sha": "4df30ec97c066266b093d6ebd9d687c30a559ab9",
+      "size": 9400
+    },
+    {
+      "path": "assets/images/角色突破素材/魔偶机心.png",
+      "sha": "a253226d2b818d2e445635df0990f21e206a8f39",
+      "size": 8026
+    },
+    {
+      "path": "assets/images/角色突破素材/龙像的无智核.png",
+      "sha": "07ab5f921ba76748dff06bb261037fbc28555dd5",
+      "size": 8550
+    },
+    {
+      "path": "assets/images/角色突破素材/龙嗣伪鳍.png",
+      "sha": "9976745dd7e5e1929d53af36f7fce6f5da8f6ccb",
+      "size": 8373
+    },
+    {
+      "path": "assets/images/采集食物/日落果.png",
+      "sha": "d31d521878f5a890bf55422031d8883702c51624",
+      "size": 7704
+    },
+    {
+      "path": "assets/images/采集食物/星蕈.png",
+      "sha": "a795f4aac141d91f55be6fd9b09a33ca9545ca0b",
+      "size": 8980
+    },
+    {
+      "path": "assets/images/采集食物/枯焦的星蕈.png",
+      "sha": "d6344f4774baf13dde9ee6255adcd1fbf83b9177",
+      "size": 9669
+    },
+    {
+      "path": "assets/images/采集食物/泡泡桔.png",
+      "sha": "6c6623156b4fb3935a1b94bd08d3120eec8a9947",
+      "size": 8414
+    },
+    {
+      "path": "assets/images/采集食物/活化的星蕈.png",
+      "sha": "329dfa199cfa82166421f6cf780412d0c2325a9e",
+      "size": 9046
+    },
+    {
+      "path": "assets/images/采集食物/烛伞蘑菇.png",
+      "sha": "7a3a21d5dede1c5aa1478f440245a6bfc20f5a94",
+      "size": 9060
+    },
+    {
+      "path": "assets/images/采集食物/苹果.png",
+      "sha": "b37a41bf4731c70ae73105156e82175e43eb60ea",
+      "size": 7658
+    },
+    {
+      "path": "assets/images/锻造素材/北陆单手剑原胚.png",
+      "sha": "497b0c9852a81f791e0ad1e72ff4314556c0a5e7",
+      "size": 8124
+    },
+    {
+      "path": "assets/images/锻造素材/北陆双手剑原胚.png",
+      "sha": "91412dec0ff9102de959c85521990a5ef9bae890",
+      "size": 7857
+    },
+    {
+      "path": "assets/images/锻造素材/北陆弓原胚.png",
+      "sha": "6e0dfbb44272286687b24c05911a08be2ece6b2f",
+      "size": 7872
+    },
+    {
+      "path": "assets/images/锻造素材/北陆法器原胚.png",
+      "sha": "387ac6defc809661da5edfcfdaa1044fb6017dff",
+      "size": 8994
+    },
+    {
+      "path": "assets/images/锻造素材/北陆长柄武器原胚.png",
+      "sha": "170cb9698a5e5e72e4dd6a904047098eee9d51f6",
+      "size": 8144
+    },
+    {
+      "path": "assets/images/锻造素材/垠土单手剑原胚.png",
+      "sha": "6a94507a301a6c5f53f0a17e243697258ae40c56",
+      "size": 8183
+    },
+    {
+      "path": "assets/images/锻造素材/垠土双手剑原胚.png",
+      "sha": "b34b5edc2a00fca4ac4593b95bd5788224c5471c",
+      "size": 8358
+    },
+    {
+      "path": "assets/images/锻造素材/垠土弓原胚.png",
+      "sha": "f0916994129841e35312301bab84d145e4236b88",
+      "size": 9145
+    },
+    {
+      "path": "assets/images/锻造素材/垠土法器原胚.png",
+      "sha": "4bec6e8aa94eb5a5038a4c90b7daa6606c40148a",
+      "size": 11263
+    },
+    {
+      "path": "assets/images/锻造素材/垠土长柄武器原胚.png",
+      "sha": "6aece61897d0e1809814d20331d9e4991919461c",
+      "size": 8322
+    },
+    {
+      "path": "assets/images/锻造素材/央陆单手剑原胚.png",
+      "sha": "a3fc262d8a88bae6405842575dfa5e0f64299a7a",
+      "size": 7929
+    },
+    {
+      "path": "assets/images/锻造素材/央陆双手剑原胚.png",
+      "sha": "02e4e6024b6852ee108d3bfe53f7ebf256cf72eb",
+      "size": 7733
+    },
+    {
+      "path": "assets/images/锻造素材/央陆弓原胚.png",
+      "sha": "9e54a21f23072ff767db4a6613f44cb98a77b278",
+      "size": 7791
+    },
+    {
+      "path": "assets/images/锻造素材/央陆法器原胚.png",
+      "sha": "6c435df612f0bead54cca5cb7c36ee1f4b5689eb",
+      "size": 8503
+    },
+    {
+      "path": "assets/images/锻造素材/央陆长柄武器原胚.png",
+      "sha": "24007548324a8aea55e6f3d52345c49be6c8ba39",
+      "size": 7760
+    },
+    {
+      "path": "assets/images/锻造素材/奇异的「牙齿」.png",
+      "sha": "6b0e68d55a601c8434cb17103a8de318210060a5",
+      "size": 8267
+    },
+    {
+      "path": "assets/images/锻造素材/星银矿石.png",
+      "sha": "5669652ec53ec407056d83cd9e41dc0347e14fd6",
+      "size": 9198
+    },
+    {
+      "path": "assets/images/锻造素材/水晶块.png",
+      "sha": "178fc530e52846005c972d09b8bf96780ec39e8c",
+      "size": 9075
+    },
+    {
+      "path": "assets/images/锻造素材/白铁块.png",
+      "sha": "ef4d69610171b378429427fe7c71675f50bc4a51",
+      "size": 9105
+    },
+    {
+      "path": "assets/images/锻造素材/紫晶块.png",
+      "sha": "77fb22879b42effde2922fb3bd7f43b9990f01d9",
+      "size": 7982
+    },
+    {
+      "path": "assets/images/锻造素材/萃凝晶.png",
+      "sha": "65cab4201c8a96eb62fbfba69d10d404f745a740",
+      "size": 8946
+    },
+    {
+      "path": "assets/images/锻造素材/虹滴晶.png",
+      "sha": "c74aa10ec3857689d49a51e074cbac48ca9223f2",
+      "size": 7519
+    },
+    {
+      "path": "assets/images/锻造素材/铁块.png",
+      "sha": "5c8969b6c5861c14bdbf0a52f95289e08228a334",
+      "size": 7867
+    },
+    {
+      "path": "assets/images/锻造素材/魔晶块.png",
+      "sha": "75cad3f1512e2e983d47ea768487a7f556d71b8e",
+      "size": 9470
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/伪装鲨鲨独角鱼.png",
+      "sha": "ba99732ffd2f504b44b69d94d83666b03dc10d67",
+      "size": 8737
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/佛玛洛鳐.png",
+      "sha": "33e49650f68a1e831a094939a14d414973d6b668",
+      "size": 7093
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/吹沙角鲀.png",
+      "sha": "d0673669d73228b0fcf1d3cff20d41f1c3b658d8",
+      "size": 6253
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/拟似燃素独角鱼.png",
+      "sha": "633effc90fb6a7b9ebd8b57088d0c8e46cecd694",
+      "size": 7332
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/擒霞客.png",
+      "sha": "983c77b0a0d5dce0c06b22d4a7452586279131ac",
+      "size": 8735
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/斗棘鱼.png",
+      "sha": "072140ed3c341e2263bf4ebcd6b88ad6ecee08c1",
+      "size": 7965
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/暮云角鲀.png",
+      "sha": "53204bf749a7d271ec4da349337ddc866cc466f7",
+      "size": 6465
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/果酿饵.png",
+      "sha": "cbffe64dcd5e69f7e34767dca9e81aab208dd11c",
+      "size": 9127
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/水晶宴.png",
+      "sha": "15f7336224291e5a538e01e13c8787bf2adaf656",
+      "size": 8305
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/沉波蜜桃.png",
+      "sha": "584af1cd1db59b60a64d232e062c4253fa7ca07c",
+      "size": 6525
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/波波心羽鲈.png",
+      "sha": "6b3eac2391c3c2002959a3464115e50efb6def8a",
+      "size": 7449
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/流纹京紫蝶鱼.png",
+      "sha": "df4f8e851a0781d575f68f9b746977ab229dabb5",
+      "size": 8126
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/流纹茶蝶鱼.png",
+      "sha": "7b1f7fea57dd247b23e33aec68723c7e4768c55d",
+      "size": 7243
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/流纹褐蝶鱼.png",
+      "sha": "1f0c247b7196c31cd667a1bc39cb341ce40650b5",
+      "size": 7618
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/海涛斧枪鱼.png",
+      "sha": "d0acabab1500a607f607f74cd7d0e934959ea1b1",
+      "size": 7673
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/深潜斗士急流鱼.png",
+      "sha": "9834d394973b8cfa7f59eefc57636f868a78e753",
+      "size": 6304
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/温火饵.png",
+      "sha": "b483392aaf6fdc3b844b21210227ee72b38096c8",
+      "size": 8420
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/澄晶果粒饵.png",
+      "sha": "3eaa78e082f5155c1fc9de705af77591eba8cf86",
+      "size": 8755
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/炮鲀.png",
+      "sha": "935639597a17983f242e335ed06651e67b6717f1",
+      "size": 7073
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/炽岩斗士急流鱼.png",
+      "sha": "fbffc48c19d763ef36bf645c3ed6727afa926dbc",
+      "size": 7016
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/烘烘心羽鲈.png",
+      "sha": "353b406527da5c965af36e31bf580a271b0e80e0",
+      "size": 7349
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/玉玉心羽鲈.png",
+      "sha": "ca5208fcb8541d35413ca359cc94b45257113631",
+      "size": 7371
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/琉璃花鳉.png",
+      "sha": "d0bca74952f98253caea9de1b3e03fc0746d20e4",
+      "size": 8237
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/甘露饵.png",
+      "sha": "13fa5673c04b55acd76ec571565a6971a4abe4f1",
+      "size": 9133
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/甜甜花鳉.png",
+      "sha": "989422a53d07818c0d656b7ecbc1fcf347a64d61",
+      "size": 8098
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/繁花斗士急流鱼.png",
+      "sha": "60d3d4922fb38dbc3cac7a5afe19c4f7463aecdb",
+      "size": 6254
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/维护机关·初始能力型.png",
+      "sha": "c50712f1ee459868605df6e2e8928016a06b61b1",
+      "size": 8379
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/维护机关·态势控制者.png",
+      "sha": "a0675106a9f51703b9b2e4ed3ff85064dbfc5c32",
+      "size": 9257
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/维护机关·水域清理者.png",
+      "sha": "504db310408fb36198d1653dbdd562b9bd90bc51",
+      "size": 8234
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/维护机关·澄金领队型.png",
+      "sha": "1b9ef17b2d49be837f44ba9f71467e56d3f528ea",
+      "size": 8485
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/维护机关·白金典藏型.png",
+      "sha": "e3253d43097e48f71c9137dee67d7d0c7955933c",
+      "size": 8982
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/维护机关频闪诱饵.png",
+      "sha": "e1fd32c723e620cb33880adb4e68e0045eeb918d",
+      "size": 8398
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/翡玉斧枪鱼.png",
+      "sha": "f46c3c8a727743ab8dee1df2e7e2175e7833ab77",
+      "size": 7581
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/肺棘鱼.png",
+      "sha": "db9f6cf6923a3755afdfd6b3582ded7be534c296",
+      "size": 7942
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/花鳉.png",
+      "sha": "dd7435502ef61422aae0b71015dd9a8fce716a96",
+      "size": 8684
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/苦炮鲀.png",
+      "sha": "ea47fe3c8471df82255cad082d406f671ec8c1bf",
+      "size": 6842
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/蓝染花鳉.png",
+      "sha": "c4a266dd6125d242aa91724da8c5e7ffb1e24795",
+      "size": 8147
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/蠕虫假饵.png",
+      "sha": "cfdda9a0b21815237a3df80202edde54ba5057e1",
+      "size": 8253
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/赤糜饵.png",
+      "sha": "0d02338d8691018aff0bc2fd4275e5efddfe72e3",
+      "size": 9105
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/赤魔王.png",
+      "sha": "2ef72885f27f671f2a0820f63ee6ccecf7bededf",
+      "size": 7821
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/迪芙妲鳐.png",
+      "sha": "5301dd8640c585bb5f93bd0e3a81c6f7c0122cd6",
+      "size": 6655
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/酸桔饵.png",
+      "sha": "d7582403f804381990cb05ee6de24a0a6f48dae6",
+      "size": 8663
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/金赤假龙.png",
+      "sha": "ba07d875bdcc35d0d61cf87ba624570cbfff4ba2",
+      "size": 8063
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/锖假龙.png",
+      "sha": "85f597258de10c8884f9746c6a3a52e2a5ed7868",
+      "size": 8104
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/长生仙.png",
+      "sha": "638db282e323fb9e17a0110a99a5bdb3207d253e",
+      "size": 7081
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/雪中君.png",
+      "sha": "f380fe814c8c4e32b175fd72f8a9262b286ed733",
+      "size": 7522
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/雷鸣仙.png",
+      "sha": "c0430db1c42a57cecc699150b603adcb3463dfa7",
+      "size": 8156
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/青浪翻车鲀.png",
+      "sha": "ab789f9de011c6af0107239e9a674020bb7e0988",
+      "size": 5752
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/青金斧枪鱼.png",
+      "sha": "a1e2db6082834c8fe713086d921f101ecb3a3583",
+      "size": 8023
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/飞蝇假饵.png",
+      "sha": "f2b3b016488877e815165b6faed3d7ec51363eae",
+      "size": 8859
+    },
+    {
+      "path": "assets/images/鱼饵鱼类/鸩棘鱼.png",
+      "sha": "54aabe0825a256dd8ac2fe4a8b951c35c6f39a93",
+      "size": 7841
+    },
+    {
+      "path": "assets/regions/1.png",
+      "sha": "f2b09924d8f253528126519d486d161a2da14a45",
+      "size": 1263
+    },
+    {
+      "path": "assets/regions/10.png",
+      "sha": "9b45f3660cd37fb808e2cf77f4399495d5099f98",
+      "size": 768
+    },
+    {
+      "path": "assets/regions/11.png",
+      "sha": "c1657cdc424531f35930b282eaaa9aaa76da986f",
+      "size": 1329
+    },
+    {
+      "path": "assets/regions/111.png",
+      "sha": "7aa9dec9de26f9d6d5157d62669f244dc9956d85",
+      "size": 1513
+    },
+    {
+      "path": "assets/regions/1111.png",
+      "sha": "8fa7aec8f82d5cb2ce2d870f994389345913aa44",
+      "size": 341
+    },
+    {
+      "path": "assets/regions/12.png",
+      "sha": "0b5cfdd4bdf3d5195fa3020ca9899f2acded7fb9",
+      "size": 782
+    },
+    {
+      "path": "assets/regions/13.png",
+      "sha": "d47fd5109cb64e1163a97ed53c329d885395079c",
+      "size": 805
+    },
+    {
+      "path": "assets/regions/17.png",
+      "sha": "ab2e6eb80aded5c5e28775fe9b542eb921819323",
+      "size": 1713
+    },
+    {
+      "path": "assets/regions/177.png",
+      "sha": "d73633c19eab075920acf35607a86f41264b7e88",
+      "size": 722
+    },
+    {
+      "path": "assets/regions/2.png",
+      "sha": "36e4d919d7ea054985697f97104b16b76ef93af4",
+      "size": 1671
+    },
+    {
+      "path": "assets/regions/2227.png",
+      "sha": "e76b05f899cd033821d25557aeb40318d63642ae",
+      "size": 1003
+    },
+    {
+      "path": "assets/regions/227.png",
+      "sha": "a4dc727f43ab6ed465fb7a3f00af817e037bc1f4",
+      "size": 1040
+    },
+    {
+      "path": "assets/regions/27.png",
+      "sha": "66e74d25884cea894a468bf98c1c8abcc66a8d22",
+      "size": 930
+    },
+    {
+      "path": "assets/regions/2717.png",
+      "sha": "9e82f420b6345711f76700780f1bc447d46738e8",
+      "size": 1178
+    },
+    {
+      "path": "assets/regions/4.png",
+      "sha": "f2dcd2c3f9070b1771e1a6d307d18c078d778646",
+      "size": 1598
+    },
+    {
+      "path": "assets/regions/41.png",
+      "sha": "083f6e33d01c2875db8622658c2c405906d4a446",
+      "size": 717
+    },
+    {
+      "path": "assets/regions/5.png",
+      "sha": "67403be4d9a8b9f9f0679343473920074a1b89bf",
+      "size": 1606
+    },
+    {
+      "path": "assets/regions/52.png",
+      "sha": "f6993353f55de60c5516e107ff652d6f83fbe316",
+      "size": 1071
+    },
+    {
+      "path": "assets/regions/6.png",
+      "sha": "7def2a40015cfe310aefcd3df7208e4b2a5b9008",
+      "size": 1603
+    },
+    {
+      "path": "assets/regions/62.png",
+      "sha": "4fa5e34603a549b27cf6bd1752132e2475b99f0b",
+      "size": 2324
+    },
+    {
+      "path": "assets/regions/67.png",
+      "sha": "12770a2839dc6f253c548a3135ffd381b5847939",
+      "size": 2297
+    },
+    {
+      "path": "assets/regions/7.png",
+      "sha": "dde911ea0119b171e3a3bb4ce664f01ede6842d5",
+      "size": 1625
+    },
+    {
+      "path": "assets/regions/71.png",
+      "sha": "ea2fb1aa15c8105bc66fe80db51add27b39b4bfa",
+      "size": 1945
+    },
+    {
+      "path": "assets/regions/7137.png",
+      "sha": "28aebf479375f422f5f99f3519ed4f724ca9afa8",
+      "size": 1245
+    },
+    {
+      "path": "assets/regions/74.png",
+      "sha": "e46a34b29b1f08c5c6b2baef7e24b8718b60971f",
+      "size": 942
+    },
+    {
+      "path": "assets/regions/77.png",
+      "sha": "ab60a115791770d8054184cdd5db8627f751ef48",
+      "size": 1864
+    },
+    {
+      "path": "assets/regions/777.png",
+      "sha": "7863fee3927104e5cf7a406d80c53d22cecfb39a",
+      "size": 510
+    },
+    {
+      "path": "assets/regions/79.png",
+      "sha": "fec7cd1c56b4096cdc67147c1d32397ccdae9b12",
+      "size": 935
+    },
+    {
+      "path": "assets/regions/9.png",
+      "sha": "6875e0ea5c1998e78d1c572de6f2d841c8d5e3d9",
+      "size": 578
+    },
+    {
+      "path": "assets/regions/97.png",
+      "sha": "d0000aedde624f27b0261c127da27d31168f0d47",
+      "size": 2278
+    },
+    {
+      "path": "assets/养成道具.txt",
+      "sha": "637ed937a5666a4248edd94a2cc02d16daaa9705",
+      "size": 9163
+    },
+    {
+      "path": "assets/材料.txt",
+      "sha": "d07d753f0f27cc3fe6552f0d7bc9b8c2bcaf5e66",
+      "size": 3724
+    },
+    {
+      "path": "lib/backStats.js",
+      "sha": "d3cd38679301d3199f3d1d8d03ce24341cd1fb17",
+      "size": 69420
+    },
+    {
+      "path": "lib/colorDetection.js",
+      "sha": "1c6791e6156af7e0e4851c6f313f5fed591add16",
+      "size": 17528
+    },
+    {
+      "path": "lib/file.js",
+      "sha": "10f8bcd2649b17c65cbe373a229ac2d94b9e6fa8",
+      "size": 10534
+    },
+    {
+      "path": "lib/ocr.js",
+      "sha": "0f276544585007962188077f39ceb23eb377cbf9",
+      "size": 11078
+    },
+    {
+      "path": "lib/region.js",
+      "sha": "846c7695be32a0437869a97c57a6b841620f1486",
+      "size": 5308
+    },
+    {
+      "path": "main.js",
+      "sha": "cc91e620d73e52af0dc9c660458af05f31dac221",
+      "size": 87243
+    },
+    {
+      "path": "manifest.json",
+      "sha": "7c33d221cbad52d34cade79f830228c1f7567686",
+      "size": 1180
+    },
+    {
+      "path": "materialsCD/怪物.txt",
+      "sha": "73777b71576acadf80802a89a43f470bf2bfa03a",
+      "size": 912
+    },
+    {
+      "path": "materialsCD/掉落.txt",
+      "sha": "110699a3637ec4fb45f9617219187652f22a8fd8",
+      "size": 2790
+    },
+    {
+      "path": "materialsCD/采集.txt",
+      "sha": "b2e1570ebc96be7e9190207f75b5bc5061715e8c",
+      "size": 2297
+    }
+  ]
+}

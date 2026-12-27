@@ -87,12 +87,14 @@ if(!$built){
  & $node (Join-Path $src 'tools\sync-local.mjs') $dep
  if($LASTEXITCODE -ne 0){throw '官方依赖兼容检查失败；未安装增强版。'}
 }
+& (Join-Path $here 'Get-DanicaDependency.ps1') -SourceRoot $src -BGIRoot $BGIRoot
 $runtime=Join-Path $work 'runtime'
 & $node (Join-Path $src 'tools\build-production.mjs') $runtime | Out-Null
 if($LASTEXITCODE -ne 0){throw '组装失败'}
 & $node --check (Join-Path $runtime 'main.js');if($LASTEXITCODE -ne 0){throw '入口语法检查失败'}
 $manifest=Get-Content -LiteralPath (Join-Path $runtime 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
-if($manifest.name -ne '角色一键养成增强版（社区测试）' -or $manifest.version -ne '0.9.2'){throw '发行标识错误'}
+if($manifest.name -ne '角色一键养成增强版（社区测试）' -or $manifest.version -ne '0.9.3'){throw '发行标识错误'}
+& (Join-Path $here 'Update-BGIModels.ps1') -BGIRoot $BGIRoot -WorkRoot $work -DryRun:$DryRun
 if($DryRun){Write-Host '预检成功。未安装，构建目录：' $runtime;return}
 # Keep original scripts and any prior community version. Use a new folder, backup old version before replacement.
 if(Get-Process BetterGI,BetterGenshinImpact -ErrorAction SilentlyContinue){throw 'BGI 正在运行；请退出后重试。'}

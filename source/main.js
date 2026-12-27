@@ -1,3 +1,4 @@
+import { runDanicaCommunityBoss, isDanicaCommunityBoss } from './community-danica/adapter.js';
 import { createPlan } from './core/planner.js';
 import { createRouteCooldownTracker } from './core/route-cooldown.js';
 import { deriveRouteObjective, evaluateRouteObjective, estimateRouteBatch, measureYieldUnits, getHistoricalYields } from './core/route-batch.js';
@@ -91,7 +92,7 @@ async function main() {
   const bossCatalog = JSON.parse(file.readTextSync('data/bettergi-boss-catalog.json'));
   const bettergiVersion = typeof getVersion === 'undefined' ? '' : String(getVersion());
   const overlay = JSON.parse(file.readTextSync('data/character-overlay.json'));
-  const unsupported = applyCharacterOverlay(overlay, rulebook, materials, sourceCandidates, bossCatalog, bettergiVersion);
+  const unsupported = applyCharacterOverlay(overlay, rulebook, materials, sourceCandidates, bossCatalog, bettergiVersion, isDanicaCommunityBoss('嵌合海盘兽', bettergiVersion));
   let history = [];
   try {
     history = JSON.parse(file.readTextSync('record/history.json'));
@@ -1077,10 +1078,17 @@ async function executeBossTask(entry, partySwitchState) {
   const cleanupWarnings = [];
   const cleanup = {};
   let rawRewards;
+  let communityResult = null;
   try {
     rawRewards = await runBossTaskWithSafeExit({
       runTask: async () => {
         try {
+          if (isDanicaCommunityBoss(config.bossName, getVersion())) {
+            log.info('[Boss] 达妮卡备用：调用社区 AutoBoss 原版路线、战斗和领奖');
+            communityResult = await runDanicaCommunityBoss(config);
+            log.info('[Boss] 社区领奖确认次数：{count}，材料数量等待背包复核', communityResult.claimed);
+            return {};
+          }
           return await dispatcher.RunAutoBossTask(param);
         } catch (error) {
           if (isUnsupportedNativeTask(error, task)) {
@@ -1103,12 +1111,13 @@ async function executeBossTask(entry, partySwitchState) {
   }
   const taskRecognizedRewards = normalizeRewardMap(rawRewards);
   logTaskRecognizedRewards('Boss', taskRecognizedRewards);
-  log.info('[Boss] 任务调用结束；已启用 BetterGI 奖励识别，最终收益仍以全部任务结束后的背包复核为准');
-  const rewardConfirmed = Object.keys(taskRecognizedRewards).length > 0;
+  if (communityResult) log.info('[Boss] 社区领奖界面完成确认，实际材料仍由背包复核；不猜测掉落数量');
+  else log.info('[Boss] 任务调用结束；已启用 BetterGI 奖励识别，最终收益仍以全部任务结束后的背包复核为准');
+  const rewardConfirmed = Object.keys(taskRecognizedRewards).length > 0 || (communityResult?.claimed ?? 0) > 0;
   return createRunExecution({
     task,
     status: rewardConfirmed ? 'completed' : 'unconfirmed',
-    code: rewardConfirmed ? 'task_completed' : 'reward_unconfirmed',
+    code: communityResult?.insufficientResin ? 'no_resin' : rewardConfirmed ? 'task_completed' : 'reward_unconfirmed',
     stage: rewardConfirmed ? 'task' : 'reward',
     severity: rewardConfirmed ? 'info' : 'warning',
     message: rewardConfirmed
@@ -1116,7 +1125,7 @@ async function executeBossTask(entry, partySwitchState) {
       : `世界 Boss“${config.bossName}”未返回奖励识别结果`,
     rewards: taskRecognizedRewards, taskRecognizedRewards, warnings: cleanupWarnings,
     evidence: { taskRecognizedRewards, maxClaims: entry.maxClaims, maxResin: entry.maxResin,
-      resinBudget: entry.resinBudget, category: entry.category, cleanup },
+      resinBudget: entry.resinBudget, category: entry.category, cleanup, communityResult },
     startedAt, endedAt: new Date().toISOString(),
   });
 }

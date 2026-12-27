@@ -34,3 +34,7 @@ SOFTWARE.
 
 ## 本地依赖与修改说明
 本社区增强版由 X.Y.H RockyTeL GCT 在原 GPL-3.0 角色一键养成基础上借助 AI 修改（2026-12-25）。原项目：https://github.com/yunxi001/GenshinCultivationPlanner 。背包材料统计作者吉吉喵，来源：https://github.com/babalae/bettergi-scripts-list/tree/main/repo/js/背包材料统计 。本发行包不包含其原扫描器源码、识别图片、CD数据或怪物材料家族数据；安装时由本地已获得的相应原始文件生成，仅限本机使用。生成产物不要未经授权再分发。
+
+达妮卡首领备用依赖：DarkFlameMaster（https://github.com/1004452714/AutoBoss）的「批量讨伐角色养成材料BOSS」v0.8.5。安装器从 BGI 社区仓库或本机读取并逐文件校验，生成本地依赖目录，公开发行包不包含其 JS 源码、路线和识别素材；除本地资源路径改写以外复用原版逻辑。请勿未经授权重新分发生成产物。
+
+官方 BGI 模型资源：BetterGI.Assets.Model 1.0.42（https://www.nuget.org/packages/BetterGI.Assets.Model/1.0.42），一键安装时按需从官方来源下载完整模型包，并校验官方整包 SHA512 及全部45项模型文件，备份既有模型目录后整体更新。发行压缩包不附带模型资源。

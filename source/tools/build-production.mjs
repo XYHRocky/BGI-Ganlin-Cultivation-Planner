@@ -36,6 +36,10 @@ if (files.has('core/legacy-generated.js')) {
     files.add(path.relative(root, path.join(name.parentPath, name.name)).replaceAll('\\','/'));
   }
 }
+if (files.has('community-danica/adapter.js')) {
+  for (const relative of ['community-danica/assets/Pathing/嵌合海盘兽前往.json',
+    'community-danica/assets/RecognitionObject/box.png', 'community-danica/assets/RecognitionObject/mainUi.png']) files.add(relative);
+}
 for (const relative of [...files].sort()) {
   const source = path.join(root, relative);
   const target = path.join(destination, relative);

@@ -20,7 +20,7 @@ function readStages(raw, prefix, start, end, catalog, expected) {
 }
 
 // 只合并当前运行的内存数据。已有上游材料、角色、执行能力和来源均优先。
-export function applyCharacterOverlay(data, rulebook, materials, sources, bossCatalog, version) {
+export function applyCharacterOverlay(data, rulebook, materials, sources, bossCatalog, version, communityDanicaReady = false) {
   if (data?.schemaVersion !== 1 || !data.characters || !data.materialNames) throw Error('角色补充数据版本无效');
   const knownNames = new Set(Object.values(materials).map(item => item.name));
   for (const [id, entry] of Object.entries(data.materials)) {
@@ -37,6 +37,10 @@ export function applyCharacterOverlay(data, rulebook, materials, sources, bossCa
         if (!bossCatalog.bosses.includes(entry.bossName)) bossCatalog.bosses.push(entry.bossName);
         Object.assign(item, { status:'supported', executionType:'boss', bossName:entry.bossName,
           openDays:[0,1,2,3,4,5,6], limited:false, priority:150, reason:'已核对 BetterGI 0.68.0 支持表，未实机验证' });
+      } else if (communityDanicaReady && id === '113097' && entry.bossName === '嵌合海盘兽') {
+        if (!bossCatalog.bosses.includes(entry.bossName)) bossCatalog.bosses.push(entry.bossName);
+        Object.assign(item, { status:'supported', executionType:'boss', bossName:entry.bossName,
+          openDays:[0,1,2,3,4,5,6], limited:false, priority:150, reason:'社区 AutoBoss 0.8.5 备用首领，尚需实机验证' });
       } else item.reason += '。当前版本未核实自动首领支持，请手动获取';
     }
     if (entry.type === 'weeklyBoss') item.reason += '。未核实原生征讨领域支持，请手动获取';

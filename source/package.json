@@ -1,6 +1,6 @@
 {
   "name": "genshin-cultivation-planner",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "private": true,
   "type": "module",
   "description": "BetterGI 角色培养目标识别、材料规划、自动刷取与进度通知脚本",
