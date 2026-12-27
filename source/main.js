@@ -28,7 +28,7 @@ import { buildWeeklyStrategy } from './core/scheduler.js';
 import { appendRunHistory, buildRunRecord, findHistoricalInventoryConflicts } from './core/history.js';
 import { resolvePlanningWeekday } from './core/server-weekday.js';
 import { buildCompletionEstimate } from './core/estimate.js';
-import { applyFinalRouteInventoryGains, buildRouteExecutionPlan, runSubscribedRouteFile, prepareLegacyRouteEndpoint, resolveRouteCompletionEvidence } from './core/route-executor.js';
+import { applyFinalRouteInventoryGains, buildRouteExecutionPlan, runSubscribedRouteFile, prepareLegacyRouteMovement, resolveRouteCompletionEvidence } from './core/route-executor.js';
 import { appendArtifactFallbackTask, shouldReadRoleArtifactFallback } from './core/artifact-executor.js';
 import { buildRoleArtifactSummary, buildRoleArtifactTask, resolveArtifactGuideRecommendation } from './core/artifact-recommendation.js';
 import { switchPartyWithRecovery } from './core/party-switch.js';
@@ -132,7 +132,12 @@ async function main() {
       if (request.requiresProfile) {
         observedCharacters = loadObservedCharacters(observedPath);
         try {
-          profile = await readCharacterProfile(service, request);
+          const restoreProfileUi = typeof genshin !== 'undefined' && typeof genshin.returnMainUi === 'function'
+            ? () => genshin.returnMainUi()
+            : typeof genshin !== 'undefined' && typeof genshin.ReturnMainUi === 'function' ? () => genshin.ReturnMainUi() : null;
+          profile = await readCharacterProfile(service, request, new Date(), {
+            restoreMainUi: restoreProfileUi, wait: typeof sleep === 'function' ? sleep : null,
+          });
         } catch (error) {
           if (isCancellationError(error)) throw error;
           if (character?.traveler) throw error;
@@ -1235,15 +1240,16 @@ async function executeMatchedRoutes(routes, scriptSettings, materials, recipes, 
         routeRecord.attemptedPaths.push(routePath);
         let nativeRouteResult;
         // 只用公开的小地图定位接口；不读游戏进程内存，不改变路线、角色或材料。
-        const readRoutePosition = typeof genshin !== 'undefined' && typeof genshin.getPositionFromMap === 'function'
-          ? mapName => genshin.getPositionFromMap(mapName)
-          : typeof genshin !== 'undefined' && typeof genshin.GetPositionFromMap === 'function' ? mapName => genshin.GetPositionFromMap(mapName) : null;
+        const readRoutePosition = typeof genshin === 'undefined' ? null : (mapName, method) =>
+          method && typeof genshin.getPositionFromMapWithMatchingMethod === 'function' ? genshin.getPositionFromMapWithMatchingMethod(mapName, method)
+          : typeof genshin.getPositionFromMap === 'function' ? genshin.getPositionFromMap(mapName)
+          : typeof genshin.GetPositionFromMap === 'function' ? genshin.GetPositionFromMap(mapName) : null;
         const readRouteText = typeof pathingScript.readTextSync === 'function'
           ? () => pathingScript.readTextSync(routePath)
           : typeof pathingScript.ReadTextSync === 'function' ? () => pathingScript.ReadTextSync(routePath) : null;
-        const endpoint = cooldownEnabled && readRouteText && readRoutePosition
-          ? await prepareLegacyRouteEndpoint(readRouteText, readRoutePosition) : null;
-        if (cooldownEnabled && !endpoint) log.info('[路线CD] {path}：终点预检不可用（路线格式/歧义/起点定位或公开接口），仅接受原生明确结果', routePath);
+        const movement = cooldownEnabled && readRouteText
+          ? await prepareLegacyRouteMovement(readRouteText, readRoutePosition) : null;
+        const routeStartedAtMs = Date.now();
         try {
           nativeRouteResult = await runSubscribedRouteFile({
             isFile: (path) => pathingScript.IsFile(path),
@@ -1252,13 +1258,12 @@ async function executeMatchedRoutes(routes, scriptSettings, materials, recipes, 
         } catch (error) {
           throw withExecutionContext(error, { code: 'external_task_error', stage: 'task', startedAt });
         }
-        // 新版布尔值优先，旧版 void 只能依据保守的图像定位终点证据推定。
-        if (typeof sleep === 'function') await sleep(10); // Check cancellation even when newer native API returns true.
+        // 原版路线完成判断：位置变化，定位失败时按耗时兜底。
         const restoreRouteUi = typeof genshin !== 'undefined' && typeof genshin.returnMainUi === 'function'
           ? () => genshin.returnMainUi()
           : typeof genshin !== 'undefined' && typeof genshin.ReturnMainUi === 'function' ? () => genshin.ReturnMainUi() : null;
-        const completionEvidence = await resolveRouteCompletionEvidence(nativeRouteResult, endpoint, readRoutePosition, typeof sleep === 'function' ? sleep : null, {
-          restoreMainUi: restoreRouteUi,
+        const completionEvidence = await resolveRouteCompletionEvidence(nativeRouteResult, movement, readRoutePosition, typeof sleep === 'function' ? sleep : null, {
+          restoreMainUi: restoreRouteUi, cooldownEnabled, startedAtMs: routeStartedAtMs,
           allowOpaqueLegacyResult: /^v?0\.68\.0(?:\.0)?$/.test(String(batchContext.bettergiVersion ?? '')),
           diagnose: detail => { if (cooldownEnabled) log.info('[路线CD诊断] {path}：{detail}', routePath, JSON.stringify(detail)); },
         });
@@ -1266,7 +1271,7 @@ async function executeMatchedRoutes(routes, scriptSettings, materials, recipes, 
           const cdEntry = await cooldown.complete(route, routePath, Date.now(), completionEvidence);
           routeRecord.paths.push({ path: routePath, completionEvidence, ...(cdEntry ? { completedAt: cdEntry.completedAt, nextRefreshAt: cdEntry.nextRefreshAt } : {}) });
           if (cdEntry) log.info('[路线CD] 已记录 {path}；依据 {evidence}；预计下次刷新 {time}', routePath, completionEvidence.kind, new Date(cdEntry.nextRefreshAt).toLocaleString());
-          if (completionEvidence.kind === 'endpoint-inferred') log.info('[路线执行] “{name}”旧版终点推定通过；并非原生明确完成', route.name);
+          if (completionEvidence.kind.startsWith('legacy-')) log.info('[路线执行] “{name}”按原版移动/耗时规则记录；并非原生明确完成', route.name);
           else log.info('[路线执行] “{name}”路线文件执行完成；收益将在全部任务结束后统一复核', route.name);
         } else {
           const reason = nativeRouteResult === false ? '原生报告路线未成功' : '原生未提供明确成功结果';

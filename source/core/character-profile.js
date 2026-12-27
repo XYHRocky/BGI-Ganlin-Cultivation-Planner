@@ -26,6 +26,7 @@ export function prepareAutomaticProfileRequest(settings, rulebook) {
   const usesManualWeapon = cultivationMode === '培养角色和指定武器'
     || cultivationMode === '仅培养指定武器';
   let characterName = null;
+  let includesTalents = false;
   if (includesCharacter) {
     characterName = requireConfiguredName(settings.selectedCharacter, '角色名称');
     if (!characterName || characterName === NO_CHARACTER_SELECTION) throw new Error('当前培养内容必须选择角色');
@@ -35,7 +36,7 @@ export function prepareAutomaticProfileRequest(settings, rulebook) {
       ['autoNormalAttackTargetLevel', '普通攻击目标等级'],
       ['autoElementalSkillTargetLevel', '元素战技目标等级'],
       ['autoElementalBurstTargetLevel', '元素爆发目标等级'],
-    ]) parseTalentTarget(settings[field], label);
+    ]) { if (parseTalentTarget(settings[field], label) !== null) includesTalents = true; }
   }
   if (usesAutomaticWeapon) {
     parseTargetLevel(settings.autoWeaponTargetLevel, '武器目标等级');
@@ -44,7 +45,7 @@ export function prepareAutomaticProfileRequest(settings, rulebook) {
 
   return {
     characterName,
-    categories: usesAutomaticWeapon ? '属性;武器;天赋' : includesCharacter ? '属性;天赋' : null,
+    categories: includesCharacter ? ['属性', ...(usesAutomaticWeapon ? ['武器'] : []), ...(includesTalents ? ['天赋'] : [])].join(';') : null,
     requiresProfile: includesCharacter,
     previewOnly: settings.targetInputMode === '自动档案仅预览',
     cultivationMode,
@@ -52,15 +53,31 @@ export function prepareAutomaticProfileRequest(settings, rulebook) {
 }
 
 /** 调用 BetterGI 档案接口，并转换为可安全序列化的普通对象。 */
-export async function readCharacterProfile(service, request, now = new Date()) {
+export async function readCharacterProfile(service, request, now = new Date(), recovery = {}) {
   if (!service || typeof service.GetCharacter !== 'function') {
     throw new Error('当前 BetterGI 未提供 characterDevelopmentTask.GetCharacter()；本脚本仅支持 BetterGI 0.66.0 或更高版本，请升级后重试');
   }
   let raw;
   try {
     raw = await service.GetCharacter(request.characterName, request.categories);
-  } catch (error) {
-    if (isCancellationError(error)) throw error;
+  } catch (firstError) {
+    if (isCancellationError(firstError)) throw firstError;
+    let error = firstError;
+    // BGI may retain the character filter UI after a timed-out selection. Return to
+    // the normal game UI once, then retry only this read-only native profile request.
+    if (/Select(?:Weapon|Element)Filter.*(?:超时|timeout)/i.test(firstError?.message ?? String(firstError))
+        && typeof recovery.restoreMainUi === 'function') {
+      try {
+        await recovery.restoreMainUi();
+        if (typeof recovery.wait === 'function') await recovery.wait(300);
+        raw = await service.GetCharacter(request.characterName, request.categories);
+        if (raw) return normalizeCharacterProfile(raw, request.characterName, now);
+        error = new Error('BetterGI 未返回角色档案');
+      } catch (retryError) {
+        if (isCancellationError(retryError)) throw retryError;
+        error = retryError;
+      }
+    }
     const message = error?.message ?? String(error);
     const hint = /当前获取焦点的窗口不是原神|无法获取原神窗口焦点|未能获取原神窗口焦点|锁屏/.test(message)
       ? '请解锁电脑并将原神切到前台后重试'

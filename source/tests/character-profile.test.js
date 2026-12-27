@@ -394,3 +394,28 @@ test('自动档案仅预览在背包扫描和任务调度前直接结束', () =>
   assert.match(source, /else if \(!suppressExecution\)\s*\{\s*appendArtifactFallbackTask/);
   assert.match(source, /if \(request\.requiresProfile\)/);
 });
+
+test('仅培养等级时只请求属性，不读取无关天赋或武器', async () => {
+  const settings = {...baseSettings, autoWeaponMode:'仅培养角色', autoNormalAttackTargetLevel:'不培养', autoElementalSkillTargetLevel:'不培养', autoElementalBurstTargetLevel:'不培养'};
+  const request = prepareAutomaticProfileRequest(settings, rulebook);
+  assert.equal(request.categories,'属性');
+  const calls=[];
+  const profile=await readCharacterProfile({GetCharacter:async (...args)=>{calls.push(args);return {CharacterName:'申鹤',Level:70,LevelLimit:70};}}, request);
+  assert.deepEqual(calls,[['申鹤','属性']]);
+  assert.equal(profile.character.level,70);
+  assert.equal(prepareAutomaticProfileRequest({...settings,autoWeaponMode:'培养角色和当前佩戴武器'},rulebook).categories,'属性;武器');
+});
+test('筛选超时仅回主界面后重试一次，不吞其他错误', async () => {
+  let calls=0, resets=0;
+  const request=prepareAutomaticProfileRequest(baseSettings,rulebook);
+  const opts={restoreMainUi:async()=>{resets++},wait:async()=>{}};
+  const service={GetCharacter:async()=>{calls++;if(calls===1)throw new Error('状态 SelectWeaponFilter 重试超时达到上限 12000 ms');return rawProfile();}};
+  await readCharacterProfile(service,request,new Date(),opts);
+  assert.equal(calls,2);assert.equal(resets,1);
+  calls=0;resets=0;
+  await assert.rejects(readCharacterProfile({GetCharacter:async()=>{calls++;throw new Error('状态 SelectWeaponFilter 重试超时达到上限 12000 ms')}},request,new Date(),opts),/SelectWeaponFilter/);
+  assert.equal(calls,2);assert.equal(resets,1);
+  calls=0;resets=0;
+  await assert.rejects(readCharacterProfile({GetCharacter:async()=>{calls++;throw new Error('天赋 OCR 失败')}},request,new Date(),opts),/OCR/);
+  assert.equal(calls,1);assert.equal(resets,0);
+});

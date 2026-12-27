@@ -81,81 +81,60 @@ export async function runSubscribedRouteFile(pathing, routePath) {
   return await pathing.runFileFromUser(routePath);
 }
 
-/** 旧版原生接口不返回成败：仅用公开小地图定位接口及订阅路线文本进行保守终点复核。 */
-const LEGACY_END_RADIUS = 12;
-const movementTypes = new Set(['path','target','teleport']);
+/** 旧版采集逻辑：原生路线正常返回后，按前后位置变化记录冷却。
+ * 与成熟采集脚本一致：无法定位且运行超过 10 秒时，使用耗时兜底。
+ * 明确失败或用户取消不写入 CD；不再检查路线几何形状、唯一终点或双坐标。
+ */
 function point(value) {
   const x = value?.x ?? value?.X, y = value?.y ?? value?.Y;
   return typeof x === 'number' && typeof y === 'number' && Number.isFinite(x) && Number.isFinite(y) ? {x,y} : null;
 }
-function distance(a,b) { return Math.hypot(a.x-b.x,a.y-b.y); }
-async function readMapPosition(readPosition,map) {
-  try { return point(await readPosition(map)); }
+async function readMapPosition(readPosition,map,method) {
+  try { return point(await readPosition(map,method)); }
   catch (error) { if (isCancellationError(error)) throw error; return null; }
 }
-export async function prepareLegacyRouteEndpoint(readText,readPosition) {
-  if(typeof readText !== 'function' || typeof readPosition !== 'function') return null;
+export async function prepareLegacyRouteMovement(readText,readPosition) {
+  if(typeof readText !== 'function') return null;
   let route;
   try { route=JSON.parse(await readText()); }
   catch(error) { if(isCancellationError(error))throw error; return null; }
   const mapField=route?.info?.map_name ?? route?.info?.mapName;
-  // BGI 路线文档：未声明地图默认 Teyvat；显式非法值不猜测。
   if(mapField != null && typeof mapField !== 'string')return null;
-  const map=mapField?.trim() || 'Teyvat';
-  const points=route?.positions;
-  if(typeof map !== 'string' || !map.trim() || !Array.isArray(points) || points.length<2)return null;
-  const end=point(points.at(-1)),start=point(points[0]);
-  // 最后一个点必须确实要求到达，而非朝向、原地动作等；回环路线不能用终点推断。
-  if(!end||!start||!movementTypes.has(points.at(-1).type)||distance(start,end)<=LEGACY_END_RADIUS*3)return null;
-  const coords=points.map(point);
-  if(coords.some(x=>!x))return null;
-  // 连续末段的相邻点可以靠近终点，但之前任何另一次到达都使推断有歧义。
-  let cluster=coords.length-1;
-  while(cluster>0&&distance(coords[cluster-1],end)<=LEGACY_END_RADIUS*2)cluster--;
-  if(cluster<1||coords.slice(0,cluster).some(p=>distance(p,end)<=LEGACY_END_RADIUS*2))return null;
-  const before=await readMapPosition(readPosition,map);
-  if(!before||distance(before,end)<=LEGACY_END_RADIUS*2)return null;
-  return {mapName:map,end,before,radius:LEGACY_END_RADIUS};
+  const mapName=mapField?.trim() || 'Teyvat';
+  const method=route?.info?.map_match_method || '';
+  const before=typeof readPosition==='function' ? await readMapPosition(readPosition,mapName,method) : null;
+  return {mapName,method,before};
 }
-/** 明确 false 不可被推定覆盖；无结果且两次新鲜定位都靠近终点，才按推定方式记CD。 */
-export async function resolveRouteCompletionEvidence(nativeResult,prepared,readPosition,pause,{restoreMainUi,diagnose,allowOpaqueLegacyResult=false}={}) {
-  const report = (code, detail={}) => { if(typeof diagnose==='function')diagnose({code,...detail}); };
-  const nativeType=nativeResult===null?'null':typeof nativeResult;
+export async function resolveRouteCompletionEvidence(nativeResult,prepared,readPosition,pause,{
+  restoreMainUi,diagnose,allowOpaqueLegacyResult=false,cooldownEnabled=true,startedAtMs,now=Date.now
+}={}) {
+  const report=(code,detail={})=>{if(typeof diagnose==='function')diagnose({code,...detail});};
+  if(typeof pause==='function')await pause(10); // propagate cancellation
+  if(nativeResult===false){report('native-false');return null;}
   if(nativeResult===true)return {kind:'native'};
-  if(nativeResult===false){report('native-false',{nativeType});return null;}
   if(nativeResult!==undefined&&nativeResult!==null){
-    // 已实机核对0.68.0的RunFileFromUser是Task(void)，JS返回不透明对象，不是失败或成功布尔值。
-    // 只在调用方明确识别该旧版时允许不透明对象走后续两次终点定位，不直接承认成功。
-    if(!allowOpaqueLegacyResult || nativeType!=='object'){report('native-unknown-type',{nativeType});return null;}
+    if(typeof nativeResult!=='object'||!allowOpaqueLegacyResult){report('native-unknown-type',{nativeType:typeof nativeResult});return null;}
     for(const key of ['success','Success','completed','Completed','isSuccess','IsSuccess']){
-      try{if(nativeResult[key]===false){report('native-object-false',{nativeType,key});return null;}}catch(error){if(isCancellationError(error))throw error;}
+      try{if(nativeResult[key]===false){report('native-object-false',{key});return null;}}catch(error){if(isCancellationError(error))throw error;}
     }
-    report('legacy-opaque-void',{nativeType});
   }
-  if(!prepared||typeof readPosition!=='function'||typeof pause!=='function'){report('endpoint-unavailable',{nativeType});return null;}
-  // 旧版原生任务返回 void。检查调度器取消状态，回到主界面，等待小地图默认900ms缓存过期。
-  // 保留明确失败和取消；绝不按耗时或拾取量来判断路线已完成。
-  await pause(10);
+  // CD disabled: retain upstream route behavior; a normally returned call is logged, not CD.
+  if(!cooldownEnabled)return {kind:'native-returned'};
+  if(!prepared)return null;
   if(typeof restoreMainUi==='function'){
-    try{await restoreMainUi();}catch(error){if(isCancellationError(error))throw error;report('main-ui-unavailable',{message:String(error?.message??error)});return null;}
+    try{await restoreMainUi();}catch(error){if(isCancellationError(error))throw error;report('main-ui-unavailable');return null;}
   }
-  await pause(1100);
-  let previous=null;
-  for(let attempt=1;attempt<=3;attempt++){
-    const observed=await readMapPosition(readPosition,prepared.mapName);
-    const dist=observed?Math.round(distance(observed,prepared.end)*10)/10:null;
-    report('position-sample',{nativeType,map:prepared.mapName,attempt,before:prepared.before,end:prepared.end,observed,distance:dist});
-    if(observed&&distance(observed,prepared.end)<=prepared.radius){
-      if(previous&&distance(previous,observed)<=prepared.radius){
-        await pause(10); // 在写CD前再次传播取消。
-        return {kind:'endpoint-inferred',mapName:prepared.mapName,end:prepared.end,observed,distance:dist};
-      }
-      previous=observed;
-    }else previous=null;
-    if(attempt<3)await pause(1100);
+  const after=typeof readPosition==='function'?await readMapPosition(readPosition,prepared.mapName,prepared.method):null;
+  const before=prepared.before;
+  if(typeof pause==='function')await pause(10);
+  if(before&&after){
+    const distance=Math.hypot(before.x-after.x,before.y-after.y);
+    report('legacy-moved',{distance});
+    return distance>=5?{kind:'legacy-movement',mapName:prepared.mapName,distance}:null;
   }
-  report('endpoint-unconfirmed',{nativeType,map:prepared.mapName,end:prepared.end});
-  return null;
+  const elapsedMs=Number.isFinite(startedAtMs)?now()-startedAtMs:0;
+  report('legacy-position-unavailable',{elapsedMs});
+  return elapsedMs>10000?{kind:'legacy-duration-fallback',elapsedMs}:null;
 }
 
 /** 将整次运行结束时的背包总差值回填到路线记录。 */

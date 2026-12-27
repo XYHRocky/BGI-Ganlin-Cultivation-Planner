@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {deriveRouteObjective,evaluateRouteObjective,estimateRouteBatch,measureYieldUnits,getHistoricalYields} from '../core/route-batch.js';
 import {createRouteCooldownTracker} from '../core/route-cooldown.js';
 import {createExecutionOutcome} from '../core/execution-outcome.js';
-import {prepareLegacyRouteEndpoint,resolveRouteCompletionEvidence} from '../core/route-executor.js';
+import {prepareLegacyRouteMovement,resolveRouteCompletionEvidence} from '../core/route-executor.js';
 const get=x=>JSON.parse(readFileSync(new URL(`../data/${x}.json`,import.meta.url),'utf8'));
 const materials=get('materials'),recipes=get('crafting-recipes'),rules=get('route-cooldown-rules');
 const code=readFileSync(new URL('../main.js',import.meta.url),'utf8');
@@ -17,7 +17,7 @@ function harness({count=7,requireHigh=10,gainHigh=1,seedHistory=true,failAt=0,fa
   const obj=deriveRouteObjective(route,goal,recipes), history=seedHistory?[{execution:{routes:[{batchObjectiveKey:obj.key,batchScans:[{trusted:true,paths:2,yieldUnits:18}]}]}}]:[];
   const store=new Map(), run=[], scans=[], messages=[];
   const deps={
-    buildRouteExecutionPlan:()=>[route],createRouteCooldownTracker,prepareLegacyRouteEndpoint,resolveRouteCompletionEvidence,
+    buildRouteExecutionPlan:()=>[route],createRouteCooldownTracker,prepareLegacyRouteMovement,resolveRouteCompletionEvidence,
     deriveRouteObjective,evaluateRouteObjective,estimateRouteBatch,measureYieldUnits,getHistoricalYields,
     createExecutionOutcome,ServerTime:{GetServerTimeZoneOffset:()=>8*3600000},
     file:{IsFile:p=>store.has(p),readTextSync:p=>p==='data/route-cooldown-rules.json'?JSON.stringify(rules):store.get(p),writeText:async(p,s)=>store.set(p,s)},
