@@ -44,7 +44,7 @@ if($Remove){
 if(!(Test-Path -LiteralPath $open -PathType Leaf)){throw '请先安装 R4 完整包。'}
 if(!(Test-Path -LiteralPath "$root\User\ScriptGroup\角色一键养成增强版.json" -PathType Leaf)){throw '缺少默认主组。请先用 BGI 右键编辑对应组。'}
 if(Test-Path -LiteralPath $link){
- if(Test-OwnedShortcut){Write-Host '本项目的配置入口已存在。';return}
+ if(Test-OwnedShortcut){& "$PSScriptRoot\Get-DesktopSDK.ps1" -Parent $dir;Write-Host '本项目的配置入口已存在，组件已校验。';return}
  throw '桌面已有同名入口，保留原文件，未覆盖。'
 }
 if(Test-Path -LiteralPath $receipt){throw '已有入口记录，请先确认旧入口归属。'}

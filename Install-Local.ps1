@@ -68,6 +68,7 @@ $dest=Join-Path $root 'GenshinCultivationPlanner-Community'
 $work=Join-Path ([IO.Path]::GetTempPath()) ('BGI-Community-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work|Out-Null
 $src=Join-Path $work 'source';Copy-Item -LiteralPath (Join-Path $here 'source') -Destination $src -Recurse
+Write-Host '步骤 1/4：检查运行组件和原版脚本（如缺失会自动下载）。' -ForegroundColor Cyan
 $node=Find-Node $work
 $sources=@();if($LocalDependency){$sources+=@($LocalDependency)}
 $sources+=@(Join-Path $root '背包材料统计')
@@ -87,9 +88,11 @@ if(!$built){
  & $node (Join-Path $src 'tools\sync-local.mjs') $dep
  if($LASTEXITCODE -ne 0){throw '官方依赖兼容检查失败；未安装增强版。'}
 }
+Write-Host '步骤 2/4：检查路线和兼容组件。' -ForegroundColor Cyan
 & (Join-Path $here 'Get-DanicaDependency.ps1') -SourceRoot $src -BGIRoot $BGIRoot -LocalDependency $LocalDanicaDependency
 & $node (Join-Path $src 'tools\route-index.mjs') $BGIRoot $src
 if($LASTEXITCODE -ne 0){throw '无法生成本地路线索引，请更新官方仓库或检查索引格式'}
+Write-Host '步骤 3/4：组装并校验甘霖插件。' -ForegroundColor Cyan
 $runtime=Join-Path $work 'runtime'
 & $node (Join-Path $src 'tools\build-production.mjs') $runtime | Out-Null
  if($LASTEXITCODE -ne 0){throw '构建失败'}
@@ -147,6 +150,7 @@ try{Copy-Item -LiteralPath $runtime -Destination $dest -Recurse -ErrorAction Sto
  if($backup -and !(Test-Path -LiteralPath $dest)){Move-Item -LiteralPath $backup -Destination $dest}
  throw
 }
+Write-Host '步骤 4/4：创建配置组和可选依赖。' -ForegroundColor Cyan
 Write-Host '甘霖养成规划助手安装成功！原版插件未被更改。请按提示完成安装选项，再进入调度器选择「角色一键养成增强版」。'
 Write-Host '首次请选单次测试；先配置自己的队伍和已订阅路线。'
 try { & (Join-Path $here 'Ensure-AutoCommission.ps1') -BGIRoot $BGIRoot -NodePath $node -WorkRoot $work }
