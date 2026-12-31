@@ -150,7 +150,7 @@ function Invoke-InstallStep([ValidateSet('Install-Local.ps1','Desktop.ps1')][str
  $bar.Location=New-Object Drawing.Point(25,66);$bar.Size=New-Object Drawing.Size(500,18);$bar.Style='Marquee';$bar.MarqueeAnimationSpeed=35
  $body=New-Object Windows.Forms.Label
  $body.Location=New-Object Drawing.Point(25,99);$body.Size=New-Object Drawing.Size(500,49)
- $body.Text='请保持联网，首次安装可能需要几分钟。完成后自动打开甘霖。'
+ $body.Text='请保持联网。网络较慢时下载可能需要较长时间，完成后自动打开甘霖。'
  $form.Controls.AddRange(@($heading,$bar,$body))
  $timer=New-Object Windows.Forms.Timer;$timer.Interval=250
  $timer.Add_Tick({if($task.IsCompleted){$timer.Stop();$form.Close()}})
@@ -159,7 +159,7 @@ function Invoke-InstallStep([ValidateSet('Install-Local.ps1','Desktop.ps1')][str
  try{
   if(!$task.IsCompleted){$timer.Start();[void]$form.ShowDialog()}
   try{$output=@($ps.EndInvoke($task))}catch{$failure=$_.Exception.GetBaseException().Message}
-  if(!$failure -and $ps.HadErrors){$failure=(@($ps.Streams.Error|ForEach-Object {$_.Exception.GetBaseException().Message}) -join '; ')}
+  # Terminating errors are caught above; handled dependency retries and optional warnings do not mean failure. The caller verifies installed files and main group.
   $lines=@($ps.Streams.Information|ForEach-Object {$_.MessageData.ToString()})+@($output|ForEach-Object {$_.ToString()})+@($ps.Streams.Warning|ForEach-Object {$_.Message})+@($ps.Streams.Error|ForEach-Object {$_.ToString()})
   try{[IO.File]::WriteAllLines($logFile,[string[]]$lines,[Text.UTF8Encoding]::new($false))}catch{}
   if($failure){throw $failure}

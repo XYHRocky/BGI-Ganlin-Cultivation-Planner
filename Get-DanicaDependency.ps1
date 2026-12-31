@@ -16,7 +16,7 @@ foreach($key in $map.Keys){
  foreach($r in $roots){$local=Join-Path $r $key;if(Test-Path -LiteralPath $local -PathType Leaf){$candidate=[IO.File]::ReadAllBytes($local);if((Get-BlobHash $candidate) -eq $map[$key]){$bytes=$candidate;break}}}
  if($null -eq $bytes){
   $uri='https://api.github.com/repos/babalae/bettergi-scripts-list/git/blobs/'+$map[$key]
-  $resp=Invoke-RestMethod -Uri $uri -Headers @{'User-Agent'='BGI-Community-Danica-Dependency'} -TimeoutSec 30
+  $resp=Invoke-RestMethod -Uri $uri -Headers @{'User-Agent'='BGI-Community-Danica-Dependency'} -TimeoutSec 120
   $bytes=[Convert]::FromBase64String($resp.content)
  }
  if((Get-BlobHash $bytes) -ne $map[$key]){throw "社区首领依赖校验失败：$key。未安装。"}

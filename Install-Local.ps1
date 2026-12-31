@@ -4,6 +4,7 @@ $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $here=$PSScriptRoot
+. (Join-Path $here 'Invoke-InstallerNode.ps1')
 function Is-BGI([string]$p){return ($p -and (Test-Path -LiteralPath (Join-Path $p 'BetterGI.exe') -PathType Leaf) -and (Test-Path -LiteralPath (Join-Path $p 'User\JsScript') -PathType Container))}
 function Detect-BGI {
  $options=@($here,(Split-Path $here -Parent),"$HOME\Desktop\BetterGI","$HOME\Desktop\原神\BetterGI","$HOME\Downloads\BetterGI","$env:ProgramFiles\BetterGI","$env:LOCALAPPDATA\Programs\BetterGI")
@@ -58,9 +59,9 @@ function Find-Node([string]$scratch){
    Write-Host "从 $url 尝试获取 Node，按固定官方 SHA256 进行校验。"
    $curl=Get-Command curl.exe -ErrorAction SilentlyContinue
    if($curl){
-    $proc=Start-Process -FilePath $curl.Source -ArgumentList @('--fail','--location','--silent','--show-error','--connect-timeout','15','--max-time','180','--output',('"' + $zip + '"'),('"' + $url + '"')) -WindowStyle Hidden -Wait -PassThru -RedirectStandardError (Join-Path $scratch 'node-download-error.txt')
+    $proc=Start-Process -FilePath $curl.Source -ArgumentList @('--fail','--location','--silent','--show-error','--connect-timeout','30','--max-time','900','--speed-time','120','--speed-limit','1','--output',('"' + $zip + '"'),('"' + $url + '"')) -WindowStyle Hidden -Wait -PassThru -RedirectStandardError (Join-Path $scratch 'node-download-error.txt')
     if($proc.ExitCode -ne 0){$detail=Get-Content -LiteralPath (Join-Path $scratch 'node-download-error.txt') -Raw -ErrorAction SilentlyContinue;throw "curl exit $($proc.ExitCode): $detail"}
-   }else{Invoke-WebRequest -UseBasicParsing -TimeoutSec 180 -Uri $url -OutFile $zip}
+   }else{Invoke-WebRequest -UseBasicParsing -TimeoutSec 900 -Uri $url -OutFile $zip}
    if((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $zipHash){throw 'ZIP SHA256 校验不匹配'}
    $valid=$true;break
   }catch{Write-Host "此下载源失败：$($_.Exception.Message)"}
@@ -95,27 +96,27 @@ foreach($repo in @('bettergi-scripts-list','bettergi-scripts-list-git')){$source
 $built=$false
 foreach($s in $sources|Select-Object -Unique){if(!(Test-Path -LiteralPath (Join-Path $s 'manifest.json'))){continue}
  Write-Host '检查已有原脚本（不会覆盖）：' $s
- & $node (Join-Path $src 'tools\sync-local.mjs') ((Resolve-Path -LiteralPath $s).Path)
- if($LASTEXITCODE -eq 0){$built=$true;break}
+ $code=Invoke-InstallerNode $node @((Join-Path $src 'tools\sync-local.mjs'),((Resolve-Path -LiteralPath $s).Path))
+ if($code -eq 0){$built=$true;break}
  Write-Host '该版本未通过核验，尝试其他来源。'
 }
 if(!$built){
  Write-Host '未找到兼容本地版本，从官方脚本仓库获取已验证 2.77 文件至临时目录。原插件不降级、不覆盖。'
  $dep=Join-Path $work 'official-dependency'
- & $node (Join-Path $src 'tools\download-legacy.mjs') $dep
- if($LASTEXITCODE -ne 0){throw '官方仓库下载失败；请检查网络或在 BGI 订阅背包材料统计 2.77 后重试。未安装增强版。'}
- & $node (Join-Path $src 'tools\sync-local.mjs') $dep
- if($LASTEXITCODE -ne 0){throw '官方依赖兼容检查失败；未安装增强版。'}
+ $code=Invoke-InstallerNode $node @((Join-Path $src 'tools\download-legacy.mjs'),$dep)
+ if($code -ne 0){throw '官方仓库下载失败；请检查网络或在 BGI 订阅背包材料统计 2.77 后重试。未安装增强版。'}
+ $code=Invoke-InstallerNode $node @((Join-Path $src 'tools\sync-local.mjs'),$dep)
+ if($code -ne 0){throw '官方依赖兼容检查失败；未安装增强版。'}
 }
 Write-Host '步骤 2/4：检查路线和兼容组件。' -ForegroundColor Cyan
 if(!$LocalDanicaDependency){$offlineBoss=Join-Path $here 'dependencies\offline\批量讨伐角色养成材料BOSS';if(Test-Path -LiteralPath $offlineBoss -PathType Container){$LocalDanicaDependency=$offlineBoss}}
 & (Join-Path $here 'Get-DanicaDependency.ps1') -SourceRoot $src -BGIRoot $BGIRoot -LocalDependency $LocalDanicaDependency
-& $node (Join-Path $src 'tools\route-index.mjs') $BGIRoot $src
-if($LASTEXITCODE -ne 0){throw '无法生成本地路线索引，请更新官方仓库或检查索引格式'}
+$code=Invoke-InstallerNode $node @((Join-Path $src 'tools\route-index.mjs'),$BGIRoot,$src)
+if($code -ne 0){throw '无法生成本地路线索引，请更新官方仓库或检查索引格式'}
 Write-Host '步骤 3/4：组装并校验甘霖插件。' -ForegroundColor Cyan
 $runtime=Join-Path $work 'runtime'
-& $node (Join-Path $src 'tools\build-production.mjs') $runtime | Out-Null
- if($LASTEXITCODE -ne 0){throw '构建失败'}
+$code=Invoke-InstallerNode $node @((Join-Path $src 'tools\build-production.mjs'),$runtime)
+ if($code -ne 0){throw '构建失败'}
  # Reuse the installed BetterGI image templates only, never modify the host. Missing templates disable boss refill.
  $resinAssets=Join-Path $BGIRoot 'GameTask\AutoBoss\Assets\1920x1080'
  $destAssets=Join-Path $runtime 'resin-assets'
@@ -132,8 +133,8 @@ if((Test-Path (Join-Path $ley 'LeyLineOutcropData.json')) -and (Test-Path (Join-
     if(Test-Path -LiteralPath $from){Copy-Item -LiteralPath $from -Destination (Join-Path $leyDest $rel) -Recurse}
   }
 }
-if($LASTEXITCODE -ne 0){throw '组装失败'}
-& $node --check (Join-Path $runtime 'main.js');if($LASTEXITCODE -ne 0){throw '入口语法检查失败'}
+if($code -ne 0){throw '组装失败'}
+$code=Invoke-InstallerNode $node @('--check',(Join-Path $runtime 'main.js'));if($code -ne 0){throw '入口语法检查失败'}
 $manifest=Get-Content -LiteralPath (Join-Path $runtime 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
 if($manifest.name -ne '甘霖养成规划助手' -or $manifest.version -ne '1.0.0'){throw '发行标识错误'}
 & (Join-Path $here 'Update-BGIModels.ps1') -BGIRoot $BGIRoot -WorkRoot $work -DryRun:$DryRun
@@ -149,8 +150,8 @@ if(Test-Path -LiteralPath $dest){
   if(Test-Path -LiteralPath $from -PathType Container){foreach($f in Get-ChildItem -LiteralPath $from -File -Filter '*.json'){Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to $f.Name)}}
   elseif(Test-Path -LiteralPath $from -PathType Leaf){Copy-Item -LiteralPath $from -Destination $to -Force}
  }
- & $node (Join-Path $src 'tools\restore-views.mjs') $runtime
- if($LASTEXITCODE -ne 0){throw '未能核验旧长期计划，保留原目录'}
+ $code=Invoke-InstallerNode $node @((Join-Path $src 'tools\restore-views.mjs'),$runtime)
+ if($code -ne 0){throw '未能核验旧长期计划，保留原目录'}
  $backupRoot=Join-Path $BGIRoot 'User\BGICommunityBackups'
  New-Item -ItemType Directory -Path $backupRoot -Force|Out-Null
  $backup=Join-Path $backupRoot ('GenshinCultivationPlanner-Community-'+(Get-Date -Format yyyyMMdd-HHmmss)+'-'+[guid]::NewGuid().ToString('N').Substring(0,6))

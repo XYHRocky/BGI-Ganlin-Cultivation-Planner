@@ -1,4 +1,4 @@
-# 甘霖养成规划助手 | Ganlin Cultivation Planner
+﻿# 甘霖养成规划助手 | Ganlin Cultivation Planner
 
 **角色你来选，材料自动刷！**
 
@@ -6,10 +6,9 @@
 
 ## 下载与使用
 
-- **[下载 RC2.3 联网安装包（推荐，2.84 MB）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.3/Ganlin-Cultivation-Planner-v1.0.0-rc2.3-online.zip)**
-- [完整内置 Node 备用安装包（64 MiB）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.3/Ganlin-Cultivation-Planner-v1.0.0-rc2.3.zip)
-- 若自动下载 Node 失败：[官方 Windows x64 Node 安装程序](https://nodejs.org/dist/v22.24.0/node-v22.24.0-x64.msi) · [ARM64](https://nodejs.org/dist/v22.24.0/node-v22.24.0-arm64.msi)。安装后重试，国内无法下载可使用反馈群文件。
-- [1.0 发布说明与 SHA-256](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/tag/v1.0.0-rc2.3)
+- **[下载 RC2.4 联网安装包（推荐）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.4/Ganlin-Cultivation-Planner-v1.0.0-rc2.4-online.zip)**
+- [完整内置 Node 备用包](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.4/Ganlin-Cultivation-Planner-v1.0.0-rc2.4.zip)
+- [1.0 发布说明与 SHA-256](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/tag/v1.0.0-rc2.4)
 - [完整使用说明](使用说明.md) · [AI 配置指南](source/settings/AI-guide.md) · [功能验收](发布候选验收.md) · [安装专项验收](安装体验验收.md)
 - [历史 v0.9.6 及更早版本](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/installers) · [独立材料折算补丁](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/material-fold)
 
@@ -30,7 +29,7 @@
 
 **反馈 QQ 群：1128338336** · [Issues](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/issues)
 
-1.0 RC2.3 为公开测试候选版；提供联网安装包和内置 Node 备用安装包、增加依赖多源和离线入口。RC2.2 已修复 RC2.1 改名后桌面入口仍要求旧 R4 描述的问题。升级时保留原配置，Windows 隔离安装、快捷方式及真实配置窗口已复验通过。RC1 的 504 项离线回归及部分实机验证为历史记录；本次不重复游戏测试。完整每日与部分额外树脂场景仍待验证。
+1.0 RC2.3 为公开测试候选版；提供联网版与内置 Node 备用版、增加依赖多源和离线入口。RC2.2 已修复 RC2.1 改名后桌面入口仍要求旧 R4 描述的问题。升级时保留原配置，Windows 隔离安装、快捷方式及真实配置窗口已复验通过。RC1 的 504 项离线回归及部分实机验证为历史记录；本次不重复游戏测试。完整每日与部分额外树脂场景仍待验证。
 
 感谢 yunxi、吉吉喵、冰城、DarkFlameMaster、LeiShi1313 和 BetterGI 社区开发者及路线作者。非 BGI 官方项目，相关许可与署名见 [第三方说明](source/THIRD_PARTY_NOTICES.md)；请自行评估游戏自动化风险。
 
@@ -53,4 +52,6 @@ Windows 公开测试候选 RC2.3。双击一键安装，自动建立桌面快捷
 
 </details>
 
-RC2.3：联网版优先使用已安装的 Node 22+，缺失时从多个镜像下载并校验；失败后可以先安装群文件或官网下载的官方 Node 22.24.0 安装程序再重试。完整备用包包含 x64/ARM64 官方 Node 运行时和原许可证。其他缺失 BGI 资源可能仍需联网。请勿下载 GitHub 自动生成的源码 ZIP 作为安装包。
+RC2.4 提供两种安装包：推荐联网版（*-online.zip），自动检测已安装的 Node.js 22+，缺失时从多个镜像下载并按官方 SHA256 校验。若下载失败，从 QQ 反馈群 1128338336 获取官方 Node.js 22.24.0 Windows 安装程序（通常选 x64，Windows ARM64 则选 ARM64），安装完成后重新双击一键安装.cmd。也可改用包含 x64/ARM64 Node 的完整备用包（Ganlin-Cultivation-Planner-v1.0.0-rc2.4.zip）。其他缺失 BGI 依赖仍可能需要联网。不要下载 GitHub 自动生成的 Source code 源码 ZIP。
+
+RC2.4 安装器热修：修复 curl 下载进度误判为 PowerShell 致命错误；将下载诊断与真正的退出状态区分，放宽慢速网络超时。游戏运行代码与 RC2.3 相同，已有用户无需迁移配置。

@@ -1,6 +1,7 @@
 ﻿[CmdletBinding()]
 param([Parameter(Mandatory=$true)][string]$BGIRoot,[Parameter(Mandatory=$true)][string]$NodePath,[Parameter(Mandatory=$true)][string]$WorkRoot,[switch]$DryRun)
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'Invoke-InstallerNode.ps1')
 $dest=Join-Path $BGIRoot 'User\JsScript\AutoCommissionNova'
 if(Test-Path -LiteralPath $dest){
  try{
@@ -10,8 +11,8 @@ if(Test-Path -LiteralPath $dest){
  Write-Warning '已有同名目录但无法识别，未覆盖或启用。';return
 }
 $download=Join-Path $WorkRoot 'official-commission'
-& $NodePath (Join-Path $PSScriptRoot 'source\tools\download-commission.mjs') $download
-if($LASTEXITCODE -ne 0){throw '官方委托依赖下载或校验失败；普通养成仍可使用。'}
+$code=Invoke-InstallerNode $NodePath @((Join-Path $PSScriptRoot 'source\tools\download-commission.mjs'),$download)
+if($code -ne 0){throw '官方委托依赖下载或校验失败；普通养成仍可使用。'}
 $m=Get-Content -LiteralPath (Join-Path $download 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
 if($m.name -ne '自动每日委托' -or $m.version -ne '1.0.5'){throw '委托版本不符，不安装。'}
 if($DryRun){Write-Host '委托脚本下载校验成功，预检未安装。';return}

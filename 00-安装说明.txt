@@ -1,4 +1,4 @@
-甘霖养成规划助手 1.0 RC2.3
+﻿甘霖养成规划助手 1.0 RC2.3
 
 已有 BetterGI 0.68/0.69 的玩家：
 1. 右键安装包，全部解压。
@@ -10,4 +10,6 @@
 首次建议仅生成计划。
 QQ 反馈群：1128338336
 
-RC2.3：推荐联网版（*-online.zip），自动检测本机 Node.js 22+，缺失时从多个镜像下载并校验。若下载失败，先安装官方 Node.js 22.24.0 Windows 安装程序（x64 或 ARM64；QQ 反馈群 1128338336 提供备用下载），再运行一键安装。完整备用包（Ganlin-Cultivation-Planner-v1.0.0-rc2.3.zip）内置 x64/ARM64 官方 Node 及许可证。其他缺失的 BGI 资源可能仍需联网。不要使用 GitHub 自动生成的 Source code 源码 ZIP。
+RC2.4 提供两种安装包：推荐联网版（*-online.zip），自动检测已安装的 Node.js 22+，缺失时从多个镜像下载并按官方 SHA256 校验。若下载失败，从 QQ 反馈群 1128338336 获取官方 Node.js 22.24.0 Windows 安装程序（通常选 x64，Windows ARM64 则选 ARM64），安装完成后重新双击一键安装.cmd。也可改用包含 x64/ARM64 Node 的完整备用包（Ganlin-Cultivation-Planner-v1.0.0-rc2.4.zip）。其他缺失 BGI 依赖仍可能需要联网。不要下载 GitHub 自动生成的 Source code 源码 ZIP。
+
+RC2.4 安装器热修：修复 curl 下载进度误判为 PowerShell 致命错误；将下载诊断与真正的退出状态区分，放宽慢速网络超时。游戏运行代码与 RC2.3 相同，已有用户无需迁移配置。

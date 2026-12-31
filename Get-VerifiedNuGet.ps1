@@ -5,7 +5,7 @@
  foreach($url in $urls){
   try{
    Write-Host "组件下载：$url"
-   $timeout=if($ExpectedSize -gt 100MB){420}else{90}
+   $timeout=if($ExpectedSize -gt 100MB){1800}else{900}
    Invoke-WebRequest -UseBasicParsing -TimeoutSec $timeout -Uri $url -OutFile $Target
    if($ExpectedSize -gt 0 -and (Get-Item -LiteralPath $Target).Length -ne $ExpectedSize){throw '文件长度不匹配'}
    if((Get-FileHash -LiteralPath $Target -Algorithm SHA512).Hash -ne $ExpectedHash){throw 'SHA512 不匹配'}

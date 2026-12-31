@@ -24,19 +24,19 @@ for(const url of urls){
  console.log('获取官方固定提交归档：'+url);
  try{
   if(process.platform==='win32'){
-   const call=spawnSync('curl.exe',['--fail','--location','--retry','2','--connect-timeout','15','--max-time','300','--output',archive,url],{stdio:'inherit',windowsHide:true});
+   const call=spawnSync('curl.exe',['--fail','--location','--silent','--show-error','--retry','1','--retry-delay','2','--connect-timeout','30','--max-time','1800','--speed-time','120','--speed-limit','1','--output',archive,url],{stdio:['ignore','pipe','pipe'],windowsHide:true});
    if(call.error?.code==='ENOENT'){
-    const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.6'},signal:AbortSignal.timeout(300000)});
+    const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.6'},signal:AbortSignal.timeout(1800000)});
     if(!r.ok)throw Error('HTTP '+r.status);
     await fs.writeFile(archive,Buffer.from(await r.arrayBuffer()));
-   }else if(call.status!==0)throw Error('curl failed '+call.status);
+   }else if(call.status!==0)throw Error('curl failed '+call.status+': '+String(call.stderr||call.error||'').trim());
   }else{
-   const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.6'},signal:AbortSignal.timeout(300000)});
+   const r=await fetch(url,{headers:{'User-Agent':'BGI-Community-Installer/0.9.6'},signal:AbortSignal.timeout(1800000)});
    if(!r.ok)throw Error('HTTP '+r.status);
    await fs.writeFile(archive,Buffer.from(await r.arrayBuffer()));
   }
   ready=true;break;
- }catch(e){lastError=e;}
+ }catch(e){lastError=e;console.log("当前下载源失败，尝试备用源："+e.message);}
 }
 if(!ready)throw lastError||Error('Download failed');
 const zip=await fs.readFile(archive);
