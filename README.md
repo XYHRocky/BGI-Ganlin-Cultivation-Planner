@@ -19,10 +19,10 @@
 
 ## 下载与反馈
 
-- [下载当前公开测试版 v0.9.6](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.6.zip)
-- [历史安装包与校验值](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/installers)
-- [独立材料折算补丁](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/material-fold)
-- [提交问题（Issues）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/issues)
+- [下载当前公开测试版 v0.9.6](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.6.zip)
+- [历史安装包与校验值](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/installers)
+- [独立材料折算补丁](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/material-fold)
+- [提交问题（Issues）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/issues)
 - **交流与反馈 QQ 群：1128338336**
 
 感谢 yunxi、吉吉喵、冰城、DarkFlameMaster、LeiShi1313 及 BetterGI 社区开发者和路线作者的贡献。本项目非 BGI 官方项目，请自行评估游戏自动化风险。
@@ -36,13 +36,13 @@
 
 ### 安装包与版本历史
 
-- [独立材料折算停刷补丁（v0.1.0–v0.2.0 历史归档）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/material-fold)：适用于原背包材料统计插件，最后验证基线 BGI 0.68.0 / 背包材料统计 v2.77；完整养成增强版无需额外安装。
+- [独立材料折算停刷补丁（v0.1.0–v0.2.0 历史归档）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/material-fold)：适用于原背包材料统计插件，最后验证基线 BGI 0.68.0 / 背包材料统计 v2.77；完整养成增强版无需额外安装。
 
 
-- [下载最新 v0.9.6 一键安装包（ZIP）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.6.zip)
-- [全部 v0.9.1–v0.9.6 安装包与 SHA-256 校验值](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/installers)
+- [下载最新 v0.9.6 一键安装包（ZIP）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.6.zip)
+- [全部 v0.9.1–v0.9.6 安装包与 SHA-256 校验值](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/installers)
 - 主分支保留六个已发布源码快照的提交历史；历史版本源码可在 `release/v0.9.x` 分支查看。当前公开测试版不代表 BGI 官方已收录。
-- 欢迎在 [Issues](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/issues) 提交问题。请写明 BGI 版本、游戏分辨率、功能、预期和实际结果，分享脱敏日志片段即可，不要公开 UID、账号或个人记录。
+- 欢迎在 [Issues](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/issues) 提交问题。请写明 BGI 版本、游戏分辨率、功能、预期和实际结果，分享脱敏日志片段即可，不要公开 UID、账号或个人记录。
 
 > **推荐识别设置：OCR V6。** 请在 BGI 本体的设置中选择 OCR V6；这是文字识别模型选项，不是脚本版本或另一个下载包。原作者亦推荐 V6，实测 V4 可能无法读取角色天赋。安装器不擅自更改玩家的全局 OCR 选择。
 
