@@ -49,7 +49,7 @@ public sealed class GroupSettings {
     var plugin=Safe(Path.Combine(Safe(Path.Combine(user,"JsScript")),Plugin));
     var manifest=json.DeserializeObject(File.ReadAllText(Safe(Path.Combine(plugin,"manifest.json")))) as Obj;
     if(Text(manifest,"version")!="1.0.0"||Text(manifest,"settings_html")!="settings/index.html"||
-       !Text(manifest,"description").Contains("R4"))throw new InvalidOperationException("未找到配套的甘霖养成规划助手 R4，请先检查安装。");
+       (!Text(manifest,"description").Contains("R4") && Text(manifest,"name")!="甘霖养成规划助手"))throw new InvalidOperationException("未找到配套的甘霖养成规划助手 1.0，请先检查安装。");
     assets=Safe(Path.Combine(plugin,"settings"));
     groupFile=Safe(Path.Combine(Safe(Path.Combine(user,"ScriptGroup")),Group+".json"));
     backups=Path.Combine(user,"BGICommunityBackups");

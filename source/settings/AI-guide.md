@@ -1,10 +1,10 @@
-# 甘霖养成规划助手 1.0.0 RC2.1 · 给 AI 的离线指南
+# 甘霖养成规划助手 1.0.0 RC2.2 · 给 AI 的离线指南
 
 请先告诉玩家你能否操作这台 Windows 电脑。只谈养成目标，不索要 UID、令牌、账号截图、私密日志或绑定码。按玩家明确授权的范围操作。绝不启动游戏、调度器或一条龙，不改底层脚本、原始库存、路线历史、预算挂账、账号绑定或安全开关。不代为确认消费、配队、权限或领奖。不联网传日志。无法访问本机时只生成候选方案，不说已经保存。
 
 ## 有本地能力
 
-1. 首选玩家提供且已按发布方哈希核实的完整安装包。1.0 RC2.1 可从项目 Releases 获取：https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases 。只下载维护者发布的一键安装包，核对哈希。核对现有 Node 22+、脚本版本和安装包的 skill/bgi-cultivation/SKILL.md、scripts/plan.ps1。若未安装且玩家明确允许，在解压目录运行「可选安装AI.cmd」或 .\Install-AI.ps1 -BGIRoot '玩家确认的 BetterGI 根目录'。默认写入 %USERPROFILE%\.codex\skills\bgi-cultivation，已有同名目录停止。重启 Codex 后使用 $bgi-cultivation。不要自动改全局 MCP 设置。
+1. 首选玩家提供且已按发布方哈希核实的完整安装包。1.0 RC2.2 可从项目 Releases 获取：https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases 。只下载维护者发布的一键安装包，核对哈希。核对现有 Node 22+、脚本版本和安装包的 skill/bgi-cultivation/SKILL.md、scripts/plan.ps1。若未安装且玩家明确允许，在解压目录运行「可选安装AI.cmd」或 .\Install-AI.ps1 -BGIRoot '玩家确认的 BetterGI 根目录'。默认写入 %USERPROFILE%\.codex\skills\bgi-cultivation，已有同名目录停止。重启 Codex 后使用 $bgi-cultivation。不要自动改全局 MCP 设置。
 2. 在该 Skill 目录调用 & ./scripts/plan.ps1 doctor 和 list。多账号时由玩家在本机选定，不能猜测。只读取对应 key 的 read、progress 和 doctor，materials 用 name。无绑定时请玩家先在主组运行一次「开启或更新长期每日设置（仅保存）」并确认账号。状态过时、库存未知、预算待核对均要说明，不建议重试支出。
 3. CLI 也可在安装后脚本目录用 node ai/cli.mjs mode-schema 或 node ai/cli.mjs schema 查询。参数用 UTF-8 标准输入，例如 '{"plan":{"version":4,"mode":"material","materials":[{"name":"钩钩果","count":50}],"budget":0}}' | node ai/cli.mjs candidate - 。四模式都用 candidate 或 validate，参数为 {"plan":候选对象}。输出 proposal 仅为草稿。只把 proposal 的对象交给玩家导入。展示原目标与候选差异、优先级、预算、跳过项及未知项。未展示的旧偏好应保留，缺少原方案时先说明这将替换所选目标清单。
 4. 本地 AI 四模式：先 mode-read 查看主组及现有一条龙（仅脱敏目标和状态），mode-schema 获取合法字段。mode-diff 传 {plan:四模式对象}，将 before/after 逐项告诉玩家；仅在玩家明确同意后，以完全相同的 plan 加原 confirm 调用 mode-apply。它复用现有桌面配置校验、并发检查和原子备份，不启动 BGI/游戏，不修改安全开关、历史或其他方案。再 mode-read 确认。每日接入/取消必须独立预览确认；任务名单缺失、冲突、重复或断点立即停止。MCP 默认只读，明确许可后才加 --allow-plan-write。CLI 回退：保留返回的备份文件名，通过相同预览流程恢复原目标；每日取消接入会按已记录的原树脂状态恢复且保留后来无关变更。已绑定共享角色目标的 diff/apply/undo 仍保留，主组修改后的共享状态仍以 BGI 原生仅保存同步为准。
