@@ -1,4 +1,36 @@
-# 角色一键养成增强版 v0.9.6
+# 甘霖养成规划助手 | Ganlin Cultivation Planner
+
+**角色你来选，材料自动刷！**
+
+原「角色一键养成增强版」，基于 BetterGI（BGI）的非官方社区养成规划工具。
+
+> **1.0 正在发布准备中。** 当前可下载的公开版本仍为 v0.9.6；新版已完成 504 项离线回归，以及 BGI 0.68 / 0.69 隔离安装、桌面配置和部分实机流程验证。首轮完整每日与部分额外树脂场景仍待确认。请勿把开发候选包当作正式发行版。
+
+## 1.0 功能预览
+
+| 模式 | 功能 |
+| --- | --- |
+| 角色养成 | 选择角色、等级、三个天赋和武器目标，盘点库存并规划材料 |
+| 材料库存 | 自定义材料及目标数量，支持经验书、摩拉、按地区刷取地脉花 |
+| 圣遗物 | 按套装选择，自动合并同一秘境的目标 |
+| 每日养成 | 将智能树脂与养成、智能补委托、智能材料采集接入已有 BGI 一条龙 |
+
+新版提供独立桌面配置界面、缺失路线检测与一键补订阅、分项树脂授权，并支持 AI 辅助配置。具体使用方法以 1.0 正式发布时的说明书为准。项目负责规划与刷取材料，不自动升级角色、合成材料或分解圣遗物。
+
+## 下载与反馈
+
+- [下载当前公开测试版 v0.9.6](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/raw/installers/BGI-Character-Cultivation-Enhanced-v0.9.6.zip)
+- [历史安装包与校验值](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/installers)
+- [独立材料折算补丁](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/tree/material-fold)
+- [提交问题（Issues）](https://github.com/XYHRocky/BGI-GenshinCultivationPlanner-Enhanced/issues)
+- **交流与反馈 QQ 群：1128338336**
+
+感谢 yunxi、吉吉喵、冰城、DarkFlameMaster、LeiShi1313 及 BetterGI 社区开发者和路线作者的贡献。本项目非 BGI 官方项目，请自行评估游戏自动化风险。
+
+<details>
+<summary>查看 v0.9.6 及更早版本的完整介绍与安装说明</summary>
+
+## 角色一键养成增强版 v0.9.6
 
 **角色你来选，材料自动刷！**
 
@@ -122,3 +154,5 @@
 - 原背包材料统计：https://github.com/babalae/bettergi-scripts-list/tree/main/repo/js/背包材料统计
 - BGI 官方 JS 文档：https://www.bettergi.com/dev/js/create.html
 - 源码与许可证：source/LICENSE、source/THIRD_PARTY_NOTICES.md。本整合增强项目按 GPL-3.0 分发自身及 GPL 上游的修改源码，不声称授予任何额外第三方素材许可。
+
+</details>
