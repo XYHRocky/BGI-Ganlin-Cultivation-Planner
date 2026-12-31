@@ -1,6 +1,39 @@
-# 甘霖养成规划助手 1.0.0 RC1
+# 甘霖养成规划助手 | Ganlin Cultivation Planner
 
 **角色你来选，材料自动刷！**
+
+基于 BetterGI 的社区智能养成规划工具（原角色一键养成增强版）。
+
+## 下载与使用
+
+- **[下载 1.0.0 RC1 一键安装包](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc1/Ganlin-Cultivation-Planner-v1.0.0-rc1.zip)**
+- [1.0 发布说明与 SHA-256](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/tag/v1.0.0-rc1)
+- [完整使用说明](使用说明.md) · [AI 配置指南](source/settings/AI-guide.md) · [验收与适用边界](发布候选验收.md)
+- [历史 v0.9.6 及更早版本](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/installers) · [独立材料折算补丁](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/material-fold)
+
+完整解压、关闭 BetterGI、运行「一键安装.cmd」。推荐 OCR V6。测试候选版支持 BGI 0.68/0.69，首次建议仅生成计划/零预算，原生战斗策略由玩家配置。
+
+## 四大功能
+
+| 模式 | 功能 |
+| --- | --- |
+| 角色养成 | 角色、等级、天赋与武器目标；自动盘点、计算缺口 |
+| 材料库存 | 指定材料及数量，经验书、摩拉与地脉花地区选择 |
+| 刷圣遗物 | 按套装选择，同一秘境自动合并 |
+| 每日养成 | 一键接入已有 BGI 一条龙，智能树脂与养成、智能补委托、智能材料采集 |
+
+全新独立桌面配置、按需缺失路线检测、智能采集配队、AI 四模式辅助配置。项目负责规划材料及刷取，不自动升级角色。
+
+![深色界面](说明图片/深色界面.png)
+
+**反馈 QQ 群：1128338336** · [Issues](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/issues)
+
+1.0 RC1 为公开测试候选版，504 项离线回归、安装升级、桌面配置及部分实机验证通过；完整每日与部分额外树脂场景仍待验证。
+
+感谢 yunxi、吉吉喵、冰城、DarkFlameMaster、LeiShi1313 和 BetterGI 社区开发者及路线作者。非 BGI 官方项目，相关许可与署名见 [第三方说明](source/THIRD_PARTY_NOTICES.md)；请自行评估游戏自动化风险。
+
+<details>
+<summary>配置与树脂使用边界</summary>
 
 交流与反馈 QQ 群：1128338336。
 
@@ -14,3 +47,6 @@ Windows 公开测试候选 RC1。完整解压后运行「一键安装.cmd」，�
 当前1.0新版配置中原粹每日上限默认200，按10点调节；浓缩与脆弱独立授权，默认关闭，脆弱可设置每日最多个数（默认2），不占用原粹每日额度。预算0不代表已经授权的额外道具被关闭，完全不消耗须同时关闭两种道具。已有浓缩优先，脆弱仅在普通树脂不足时使用。首领仅在明确授权且核实库存与不足时单枚补充；不购买、不合成、不使用须臾或原石。旧共享预算配置保持原有授权，须重新保存新版配置才迁移。
 
 材料库存新增「大英雄的经验」和「摩拉」。添加任一目标后，可在材料目标内选择地区（默认蒙德）；备用经验花/摩拉花也使用该模式的同一地区。仅按实际确认的库存缺口刷取，达标即停。地脉花通过已验证的原生分项参数或独立兼容流程领取；路线、战斗、库存或两帧奖励画面未确认时停止，不自动购买且不误用其他树脂。实测0.69蒙德经验花的路线、战斗、拾取和20点原粹领奖分段通过；其它地区及地脉花额外道具领取尚未逐一实机核实。
+
+
+</details>
