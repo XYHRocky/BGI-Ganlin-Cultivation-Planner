@@ -28,12 +28,16 @@ if(Test-Path -LiteralPath $base){
  if(Get-ChildItem -LiteralPath $base -Recurse -Force | Where-Object {$_.Attributes -band [IO.FileAttributes]::ReparsePoint}){throw '模型目录含重解析点，未覆盖'}
 }
 Write-Host '当前模型与完整1.0.42不一致；将下载官方完整资源包（约166 MB），整包校验后备份更新。'
-$url='https://api.nuget.org/v3-flatcontainer/bettergi.assets.model/1.0.42/bettergi.assets.model.1.0.42.nupkg'
 if(!$PackagePath){
- $PackagePath=Join-Path $WorkRoot 'bettergi.assets.model.1.0.42.nupkg'
- $curl=Get-Command curl.exe -ErrorAction SilentlyContinue
- if($curl){& $curl.Source --fail --location --retry 2 --connect-timeout 20 --max-time 420 --output $PackagePath $url;if($LASTEXITCODE -ne 0){throw '官方模型包下载失败，未更改模型。请检查网络后重新运行。'}}
- else{Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $PackagePath -TimeoutSec 420}
+ $offline=Join-Path $PSScriptRoot 'dependencies\offline\bettergi.assets.model.1.0.42.nupkg'
+ if(Test-Path -LiteralPath $offline -PathType Leaf){$PackagePath=$offline;Write-Host '使用本地官方模型包，逐项校验。'}
+ else{
+  $PackagePath=Join-Path $WorkRoot 'bettergi.assets.model.1.0.42.nupkg'
+  $bytes=[Convert]::FromBase64String('bIkWA3L9D5Ek9EduPzhj0e6tC+PuJqY44O/KBehT3C6WSpzTwTbEgCWevslphxnnYVnkwJI1mlOXThy+St7dSQ==')
+  $hex=([BitConverter]::ToString($bytes)).Replace('-','')
+  . (Join-Path $PSScriptRoot 'Get-VerifiedNuGet.ps1')
+  Get-VerifiedNuGetPackage 'BetterGI.Assets.Model' '1.0.42' $PackagePath $hex 173951771
+ }
 }
 if((Get-Item -LiteralPath $PackagePath).Length -ne 173951771){throw '官方模型包长度不匹配，未安装'}
 $sha=[Security.Cryptography.SHA512]::Create();$fs=[IO.File]::OpenRead($PackagePath)

@@ -6,8 +6,8 @@
 
 ## 下载与使用
 
-- **[下载 1.0.0 RC2.2 一键安装包](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.2/Ganlin-Cultivation-Planner-v1.0.0-rc2.2.zip)**
-- [1.0 发布说明与 SHA-256](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/tag/v1.0.0-rc2.2)
+- **[下载 1.0.0 RC2.3 一键安装包](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.3/Ganlin-Cultivation-Planner-v1.0.0-rc2.3.zip)**
+- [1.0 发布说明与 SHA-256](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/tag/v1.0.0-rc2.3)
 - [完整使用说明](使用说明.md) · [AI 配置指南](source/settings/AI-guide.md) · [功能验收](发布候选验收.md) · [安装专项验收](安装体验验收.md)
 - [历史 v0.9.6 及更早版本](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/installers) · [独立材料折算补丁](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/material-fold)
 
@@ -28,7 +28,7 @@
 
 **反馈 QQ 群：1128338336** · [Issues](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/issues)
 
-1.0 RC2.2 为公开测试候选版；修复 RC2.1 改名后桌面入口仍要求旧 R4 描述的问题。升级时保留原配置，Windows 隔离安装、快捷方式及真实配置窗口已复验通过。RC1 的 504 项离线回归及部分实机验证为历史记录；本次不重复游戏测试。完整每日与部分额外树脂场景仍待验证。
+1.0 RC2.3 为公开测试候选版；内置经过官方校验的 Node 运行时、增加依赖多源和离线入口。RC2.2 已修复 RC2.1 改名后桌面入口仍要求旧 R4 描述的问题。升级时保留原配置，Windows 隔离安装、快捷方式及真实配置窗口已复验通过。RC1 的 504 项离线回归及部分实机验证为历史记录；本次不重复游戏测试。完整每日与部分额外树脂场景仍待验证。
 
 感谢 yunxi、吉吉喵、冰城、DarkFlameMaster、LeiShi1313 和 BetterGI 社区开发者及路线作者。非 BGI 官方项目，相关许可与署名见 [第三方说明](source/THIRD_PARTY_NOTICES.md)；请自行评估游戏自动化风险。
 
@@ -39,7 +39,7 @@
 
 先读[一键下载与完整使用说明](使用说明.md) · [本地与聊天 AI 指南](source/settings/AI-guide.md) · [改动和验收边界](变更说明.md)
 
-Windows 公开测试候选 RC2.2。双击一键安装，自动建立桌面快捷方式；AI 完全可选。原调度器主组仍叫「角色一键养成增强版」。确认启动只提供手动交接。首次请设预算 0 并仅生成计划。
+Windows 公开测试候选 RC2.3。双击一键安装，自动建立桌面快捷方式；AI 完全可选。原调度器主组仍叫「角色一键养成增强版」。确认启动只提供手动交接。首次请设预算 0 并仅生成计划。
 
 请保留 source 内全部作者署名、许可证、THIRD_PARTY_NOTICES.md、ICE-NOTICE.md 和冰城改动说明。图标为用户提供的非官方甘雨同人形象。脚本工程的许可证不等于其他素材的再分发许可。
 
@@ -50,3 +50,5 @@ Windows 公开测试候选 RC2.2。双击一键安装，自动建立桌面快捷
 
 
 </details>
+
+RC2.3：完整发行 ZIP 内置官方 Node.js 22.24.0 LTS x64/ARM64 运行时与原许可证，安装前逐架构 SHA256 校验，不需预装 Node，也不需要下载 Node。请完整解压 Ganlin-Cultivation-Planner-v1.0.0-rc2.3.zip 后双击一键安装。其他缺失 BGI 依赖仍可能需要网络。GitHub 自动生成的源码 ZIP 不含运行时，请优先选择 Releases 完整安装包。

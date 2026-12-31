@@ -60,3 +60,6 @@ DarkFlameMaster 的 AutoCommissionNova 1.0.5：官方脚本仓库固定提交 1f
 R4.2 首领单个脆弱补充识别复用安装者本地 BetterGI AutoBoss 1920×1080 模板（open_resin_supplement_pane_button.png 与 fragile_resin_in_supplement_pane.png），由安装器从实际宿主复制，来源：https://github.com/babalae/better-genshin-impact 。不修改宿主素材，不存在时跳过。
 
 - Mora recognition template: BetterGI 0.69.0, GPL-3.0, https://github.com/babalae/better-genshin-impact/blob/0.69.0/BetterGenshinImpact/GameTask/AutoLeyLineOutcrop/Assets/1920x1080/mora_icon.png
+
+## 安装器便携 Node.js
+完整 RC2.3 发行包仅额外分发 Node.js 官方 v22.24.0 LTS Windows x64、ARM64 原始 node.exe（不改动），上游 LICENSE 与来源校验值保存在 dependencies/node-v22.24.0，详见 https://nodejs.org/en/blog/release/v22.24.0。其他 BGI 作者资源、模型及 WebView2 SDK 仍由用户本地/官方源或已验证镜像获取，不随包再分发。

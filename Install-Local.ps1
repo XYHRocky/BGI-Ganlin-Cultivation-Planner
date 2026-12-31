@@ -19,44 +19,62 @@ function Detect-BGI {
  return $dialog.SelectedPath
 }
 function Find-Node([string]$scratch){
- $n=if(!$UsePortableNode){Get-Command node.exe -ErrorAction SilentlyContinue}
- if($n){$v=& $n.Source --version;if($LASTEXITCODE -eq 0 -and ($v -match '^v(\d+)\.') -and [int]$Matches[1] -ge 22){return $n.Source}}
- $n=Join-Path $HOME 'Tools\node\node.exe';if(!$UsePortableNode -and (Test-Path -LiteralPath $n)){$v=& $n --version;if($LASTEXITCODE -eq 0 -and ($v -match '^v(\d+)\.') -and [int]$Matches[1] -ge 22){return $n}}
- # Portable Node only; official distribution and release checksum. No system installation or elevation.
- Write-Host '缺少 Node 22+，将下载临时便携 Node，并按 nodejs.org 官方校验值验证，不更改系统环境。'
- $base='https://nodejs.org/dist/latest-v22.x/'
- $s=(Invoke-WebRequest -UseBasicParsing -TimeoutSec 90 -Uri ($base+'SHASUMS256.txt')).Content
- $arch=if($env:PROCESSOR_ARCHITECTURE -eq 'ARM64'){'win-arm64'}else{'win-x64'}
- $m=[regex]::Match($s,'(?m)^([0-9a-f]{64})\s+\*?'+[regex]::Escape($arch+'/node.exe')+'\r?$')
- if(!$m.Success){throw '无法核验官方 Node 便携程序；请先安装 nodejs.org 官方 Node 22+。'}
- $v=[regex]::Match($s,'node-(v22\.\d+\.\d+)-'+[regex]::Escape($arch)+'\.zip').Groups[1].Value
- if(!$v){throw 'Node 版本无法核验'}
- $zipName='node-'+$v+'-'+$arch+'.zip'
- $z=[regex]::Match($s,'(?m)^([0-9a-f]{64})\s+\*?'+[regex]::Escape($zipName)+'\r?$')
- if(!$z.Success){throw 'Node 压缩包校验信息缺失'}
- $zip=Join-Path $scratch $zipName
- $urls=@(('https://registry.npmmirror.com/-/binary/node/'+$v+'/'+$zipName),('https://nodejs.org/dist/'+$v+'/'+$zipName))
+ # Released packages use a shipped, pinned executable and verify its hash before execution.
+ $hostArch=if($env:PROCESSOR_ARCHITEW6432){$env:PROCESSOR_ARCHITEW6432}else{$env:PROCESSOR_ARCHITECTURE}
+ $arch=switch($hostArch){'ARM64'{'win-arm64'} 'AMD64'{'win-x64'} default{throw '甘霖当前需要 64 位 Windows（x64 或 ARM64）。'}}
+ $version='v22.24.0'
+ $exeHash=@{'win-x64'='F691BE7921D1E32D13307F3ED4EF16958D2EA36B69586C5A51043CBD220CA825';'win-arm64'='9F698FB1CE34F5441DDA74F36BC1CC3A8CCC0B602117DB17FC6C96544D6ED0AC'}[$arch]
+ $zipHash=@{'win-x64'='4263B6F719B291CEEC663D4416100E745429F3981E76EB97D362409E635E3366';'win-arm64'='05F458A6F16A9F035B1EE8E007416892B081FC3E3CE89F8F60FEBA99A8EFAE61'}[$arch]
+ $runtimeRoot=Join-Path $here ('dependencies\node-'+$version)
+ $bundled=Join-Path $runtimeRoot ($arch+'\node.exe')
+ if(Test-Path -LiteralPath $runtimeRoot){
+   if(!(Test-Path -LiteralPath $bundled -PathType Leaf)){throw '安装包中的便携 Node 文件不完整，请重新完整解压新版安装包。'}
+   if((Get-FileHash -LiteralPath $bundled -Algorithm SHA256).Hash -ne $exeHash){throw '安装包内置 Node 的 SHA256 校验失败，未运行该文件。请重新下载并完整解压新版安装包。'}
+   $v=& $bundled --version
+   if($LASTEXITCODE -ne 0 -or $v -ne $version){throw '内置 Node 无法正常运行，请检查 Windows 架构及安全软件是否阻拦。'}
+   Write-Host "使用安装包内置的官方 Node $version ($arch)，SHA256 校验通过，无需联网下载 Node。"
+   return $bundled
+ }
+ if(!$UsePortableNode){
+   $paths=@()
+   $n=Get-Command node.exe -ErrorAction SilentlyContinue
+   if($n){$paths+=@($n.Source)}
+   $paths+=@(Join-Path $HOME 'Tools\node\node.exe')
+   foreach($base in @($env:ProgramFiles,[Environment]::GetEnvironmentVariable('ProgramFiles(x86)'),$env:LOCALAPPDATA)){
+    if($base){$paths+=@(Join-Path $base 'nodejs\node.exe');$paths+=@(Join-Path $base 'Programs\nodejs\node.exe')}
+   }
+   foreach($n in $paths|Select-Object -Unique){
+    if(!(Test-Path -LiteralPath $n -PathType Leaf)){continue}
+    try{$v=& $n --version;if($LASTEXITCODE -eq 0 -and ($v -match '^v(\d+)\.') -and [int]$Matches[1] -ge 22){Write-Host "使用已安装 Node $v";return $n}}catch{Write-Host "已有 Node 不可用：$($_.Exception.Message)"}
+   }
+ }
+ # Source-only checkout fallback; pinned release checksums from the official Node release page.
+ Write-Host '源码目录未包含便携 Node，尝试下载固定官方版本，若失败请使用完整发行安装包。'
+ $zipName='node-'+$version+'-'+$arch+'.zip';$zip=Join-Path $scratch $zipName
+ $urls=@(('https://registry.npmmirror.com/-/binary/node/'+$version+'/'+$zipName),('https://nodejs.org/dist/'+$version+'/'+$zipName),('https://r2.nodejs.org/dist/'+$version+'/'+$zipName))
  $valid=$false
  foreach($url in $urls){
   try{
-   Write-Host '下载 Node 便携压缩包，使用官方校验值验证：' $url
+   Write-Host "从 $url 尝试获取 Node，按固定官方 SHA256 进行校验。"
    $curl=Get-Command curl.exe -ErrorAction SilentlyContinue
-   if($curl){& $curl.Source --fail --location --connect-timeout 15 --max-time 180 --output $zip $url;if($LASTEXITCODE -ne 0){throw '下载失败'}}
-   else{Invoke-WebRequest -UseBasicParsing -TimeoutSec 180 -Uri $url -OutFile $zip}
-   if((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $z.Groups[1].Value){throw 'ZIP 校验失败'}
+   if($curl){
+    $proc=Start-Process -FilePath $curl.Source -ArgumentList @('--fail','--location','--silent','--show-error','--connect-timeout','15','--max-time','180','--output',('"' + $zip + '"'),('"' + $url + '"')) -WindowStyle Hidden -Wait -PassThru -RedirectStandardError (Join-Path $scratch 'node-download-error.txt')
+    if($proc.ExitCode -ne 0){$detail=Get-Content -LiteralPath (Join-Path $scratch 'node-download-error.txt') -Raw -ErrorAction SilentlyContinue;throw "curl exit $($proc.ExitCode): $detail"}
+   }else{Invoke-WebRequest -UseBasicParsing -TimeoutSec 180 -Uri $url -OutFile $zip}
+   if((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $zipHash){throw 'ZIP SHA256 校验不匹配'}
    $valid=$true;break
-  }catch{Write-Host '此下载源失败，将尝试下一个。'}
+  }catch{Write-Host "此下载源失败：$($_.Exception.Message)"}
  }
- if(!$valid){throw '未能取得官方校验通过的 Node，请从 nodejs.org 安装 Node 22+ 后重试。'}
+ if(!$valid){throw '源码目录无法获取校验通过的 Node。请下载完整的甘霖发行安装包（内置 Node），或安装 nodejs.org 官方 Node 22+ 后重试。'}
  Add-Type -AssemblyName System.IO.Compression.FileSystem
  $archive=[IO.Compression.ZipFile]::OpenRead($zip)
  $dest=Join-Path $scratch 'node.exe'
  try{
-  $entry=$archive.GetEntry('node-'+$v+'-'+$arch+'/node.exe')
+  $entry=$archive.GetEntry('node-'+$version+'-'+$arch+'/node.exe')
   if(!$entry){throw 'Node 解压文件名不匹配'}
   [IO.Compression.ZipFileExtensions]::ExtractToFile($entry,$dest,$false)
  }finally{$archive.Dispose()}
- if((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $m.Groups[1].Value){throw 'Node exe 校验失败；未执行下载文件。'}
+ if((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $exeHash){throw 'Node exe 校验失败；未执行下载文件。'}
  return $dest
 }
 if(!$BGIRoot){$BGIRoot=Detect-BGI}
@@ -72,6 +90,7 @@ Write-Host '步骤 1/4：检查运行组件和原版脚本（如缺失会自动�
 $node=Find-Node $work
 $sources=@();if($LocalDependency){$sources+=@($LocalDependency)}
 $sources+=@(Join-Path $root '背包材料统计')
+$sources+=@(Join-Path $here 'dependencies\offline\背包材料统计')
 foreach($repo in @('bettergi-scripts-list','bettergi-scripts-list-git')){$sources+=@(Join-Path $BGIRoot ('Repos\'+$repo+'\repo\js\背包材料统计'))}
 $built=$false
 foreach($s in $sources|Select-Object -Unique){if(!(Test-Path -LiteralPath (Join-Path $s 'manifest.json'))){continue}
@@ -89,6 +108,7 @@ if(!$built){
  if($LASTEXITCODE -ne 0){throw '官方依赖兼容检查失败；未安装增强版。'}
 }
 Write-Host '步骤 2/4：检查路线和兼容组件。' -ForegroundColor Cyan
+if(!$LocalDanicaDependency){$offlineBoss=Join-Path $here 'dependencies\offline\批量讨伐角色养成材料BOSS';if(Test-Path -LiteralPath $offlineBoss -PathType Container){$LocalDanicaDependency=$offlineBoss}}
 & (Join-Path $here 'Get-DanicaDependency.ps1') -SourceRoot $src -BGIRoot $BGIRoot -LocalDependency $LocalDanicaDependency
 & $node (Join-Path $src 'tools\route-index.mjs') $BGIRoot $src
 if($LASTEXITCODE -ne 0){throw '无法生成本地路线索引，请更新官方仓库或检查索引格式'}

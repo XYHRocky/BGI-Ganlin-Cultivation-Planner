@@ -1,0 +1,9 @@
+# 国内网络与离线依赖
+优先使用反馈群 1128338336 的群文件（需维护者发布）或 GitHub Releases 的同一个 RC2.3 ZIP。完整 ZIP 内置 Node.js，不需要单独安装 Node。请保持包结构完整；普通玩家无需动这个目录。
+安装器优先使用本机 BGI 已有脚本、缓存，NuGet 缺少时自动尝试华为云国内镜像及官方 v3、v2、CDN 地址，每个地址的内容都需通过原有的固定 SHA512 检查，不能跳过验证。
+如果联网仍失败，可从官方/已授权入口取得下列文件或目录，放到 dependencies/offline/，保持名称原样，重新双击一键安装：
+- microsoft.web.webview2.1.0.2903.40.nupkg（https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40）
+- bettergi.assets.model.1.0.42.nupkg（仅 BGI 0.68 缺模型时使用；https://www.nuget.org/packages/BetterGI.Assets.Model/1.0.42）
+- 背包材料统计（通过 BGI 自带脚本仓库 bgi.sh 或 s.bettergi.com 订阅兼容版本 2.77，或从已订阅的 BGI 本地脚本文件夹复制；安装程序仍逐文件核验）
+- 批量讨伐角色养成材料BOSS（通过 BGI 官方仓库订阅兼容内容；安装器仍按固定文件哈希核验）
+本目录不预分发未经许可的第三方脚本或识别素材。若任何源返回非预期版本或校验不符，拒绝继续，不安装未知文件。可选 AutoCommissionNova 由 BGI 自带仓库订阅。不要让玩家关闭系统安全软件。

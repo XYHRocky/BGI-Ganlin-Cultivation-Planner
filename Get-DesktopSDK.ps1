@@ -29,8 +29,9 @@ $stage=Join-Path $Parent "DesktopSDK-$id"
 try{
  if(!$PackageFile){
   [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
-  Invoke-WebRequest -UseBasicParsing -TimeoutSec 75 -Uri "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$version/microsoft.web.webview2.$version.nupkg" -OutFile $cache
-  $PackageFile=$cache
+  $offline=Join-Path $PSScriptRoot "dependencies\offline\microsoft.web.webview2.$version.nupkg"
+  if(Test-Path -LiteralPath $offline -PathType Leaf){$PackageFile=$offline;Write-Host '使用本地 WebView2 SDK 包并按官方 SHA512 校验。'}
+  else{. (Join-Path $PSScriptRoot 'Get-VerifiedNuGet.ps1');Get-VerifiedNuGetPackage 'Microsoft.Web.WebView2' $version $cache $hash;$PackageFile=$cache}
  }
  if((Get-FileHash -LiteralPath $PackageFile -Algorithm SHA512).Hash -ne $hash){throw 'Microsoft WebView2 SDK 校验失败'}
  Add-Type -AssemblyName System.IO.Compression.FileSystem

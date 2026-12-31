@@ -1,0 +1,7 @@
+Node.js v22.24.0 LTS (2026-12-09), unmodified official Windows portable executables. License included verbatim per architecture.
+Official release & published SHA256: https://nodejs.org/en/blog/release/v22.24.0
+x64 zip 4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366
+x64 exe f691be7921d1e32d13307f3ed4ef16958d2ea36b69586c5a51043cbd220ca825
+arm64 zip 05f458a6f16a9f035b1ee8e007416892b081fc3e3ce89f8f60feba99a8efae61
+arm64 exe 9f698fb1ce34f5441dda74f36bc1cc3a8ccc0b602117db17fc6c96544d6ed0ac
+Only used for installer JS scripts; no system Node installation, PATH modification, npm dependency installation, or executable patching.
