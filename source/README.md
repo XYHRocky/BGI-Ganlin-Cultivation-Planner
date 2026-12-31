@@ -126,6 +126,8 @@
 - BGI 官方 JS 文档：https://www.bettergi.com/dev/js/create.html
 - 源码与许可证：source/LICENSE、source/THIRD_PARTY_NOTICES.md。本整合增强项目按 GPL-3.0 分发自身及 GPL 上游的修改源码，不声称授予任何额外第三方素材许可。
 
-RC2.4 提供两种安装包：推荐联网版（*-online.zip），自动检测已安装的 Node.js 22+，缺失时从多个镜像下载并按官方 SHA256 校验。若下载失败，从 QQ 反馈群 1128338336 获取官方 Node.js 22.24.0 Windows 安装程序（通常选 x64，Windows ARM64 则选 ARM64），安装完成后重新双击一键安装.cmd。也可改用包含 x64/ARM64 Node 的完整备用包（Ganlin-Cultivation-Planner-v1.0.0-rc2.4.zip）。其他缺失 BGI 依赖仍可能需要联网。不要下载 GitHub 自动生成的 Source code 源码 ZIP。
+RC2.5 提供两种安装包：推荐联网版（*-online.zip），自动检测已安装的 Node.js 22+，缺失时从多个镜像下载并按官方 SHA256 校验。若下载失败，从 QQ 反馈群 1128338336 获取官方 Node.js 22.24.0 Windows 安装程序（通常选 x64，Windows ARM64 则选 ARM64），安装完成后重新双击一键安装.cmd。也可改用包含 x64/ARM64 Node 的完整备用包（Ganlin-Cultivation-Planner-v1.0.0-rc2.5.zip）。其他缺失 BGI 依赖仍可能需要联网。不要下载 GitHub 自动生成的 Source code 源码 ZIP。
 
 RC2.4 安装器热修：修复 curl 下载进度误判为 PowerShell 致命错误；将下载诊断与真正的退出状态区分，放宽慢速网络超时。游戏运行代码与 RC2.3 相同，已有用户无需迁移配置。
+
+RC2.5：下载专项复查。优先本机已有资源及逐项验证缓存；错误网页、半截压缩包或哈希不符都会自动切换来源；整仓获取不可用则按固定版本逐项下载缺失依赖，不重下已验证文件。离线文件损坏会尝试可用网络源，安装窗口显示已等待时间。仍需要可访问官方资源或提供经过校验的备用文件；不关闭安全软件，不跳过校验。

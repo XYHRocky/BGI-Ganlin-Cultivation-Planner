@@ -1,0 +1,1 @@
+{"commit": "1111111111111111111111111111111111111111", "files": [{"path": "manifest.json", "size": 15, "sha": "357e8e221b08918eb6f9e4e0b829e6bff870f513"}, {"path": "assets/payload.txt", "size": 14, "sha": "6cd957f40f7ad24ec8b20eab6baa50c99eac4ea8"}, {"path": "assets/other.txt", "size": 20, "sha": "6ac3b3d0059bf83a6489989405d5c8436f09b44a"}]}

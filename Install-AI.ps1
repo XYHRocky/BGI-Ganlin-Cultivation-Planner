@@ -14,13 +14,17 @@ $arch=switch($hostArch){'ARM64'{'win-arm64'} 'AMD64'{'win-x64'} default{throw '�
 $bundled=Join-Path $PSScriptRoot ('dependencies\node-v22.24.0\'+$arch+'\node.exe')
 $expected=@{'win-x64'='F691BE7921D1E32D13307F3ED4EF16958D2EA36B69586C5A51043CBD220CA825';'win-arm64'='9F698FB1CE34F5441DDA74F36BC1CC3A8CCC0B602117DB17FC6C96544D6ED0AC'}[$arch]
 $portable=Test-Path -LiteralPath (Join-Path $PSScriptRoot 'dependencies\node-v22.24.0')
+if(!$portable -and $env:LOCALAPPDATA){
+ $candidate=Join-Path $env:LOCALAPPDATA ('GanlinCultivationPlanner\dependency-cache\node-v22.24.0\'+$arch+'\node.exe')
+ if((Test-Path -LiteralPath $candidate -PathType Leaf) -and (Test-Path -LiteralPath (Join-Path (Split-Path $candidate -Parent) 'LICENSE') -PathType Leaf)){if((Get-FileHash -LiteralPath $candidate).Hash -eq $expected){$bundled=$candidate;$portable=$true}}
+}
 if($portable){
  if(!(Test-Path -LiteralPath $bundled -PathType Leaf) -or (Get-FileHash -LiteralPath $bundled).Hash -ne $expected){throw '完整包内 Node 文件缺失或校验失败，请重新完整解压。'}
  if((& $bundled --version) -ne 'v22.24.0' -or $LASTEXITCODE -ne 0){throw '内置 Node 不能运行'}
 }else{
  $node=(Get-Command node.exe -ErrorAction SilentlyContinue).Source
- if(!$node){$node="$HOME\Tools\node\node.exe"}
- if(!(Test-Path -LiteralPath $node) -or (& $node --version) -notmatch '^v(2[2-9]|[3-9]\d)\.'){throw '源码包可选 AI 需要 Node 22+，推荐使用完整发行安装包。'}
+ if(!$node){$node=@("$HOME\Tools\node\node.exe",(Join-Path $env:ProgramFiles 'nodejs\node.exe'),(Join-Path $env:LOCALAPPDATA 'Programs\nodejs\node.exe'))|Where-Object {Test-Path -LiteralPath $_ -PathType Leaf}|Select-Object -First 1}
+ if(!$node -or !(Test-Path -LiteralPath $node) -or (& $node --version) -notmatch '^v(2[2-9]|[3-9]\d)\.'){throw '源码包可选 AI 需要 Node 22+，推荐使用完整发行安装包。'}
 }
 New-Item -Path $SkillRoot -ItemType Directory -Force|Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'skill\bgi-cultivation') -Destination $to -Recurse

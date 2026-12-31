@@ -6,9 +6,9 @@
 
 ## 下载与使用
 
-- **[下载 RC2.4 联网安装包（推荐）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.4/Ganlin-Cultivation-Planner-v1.0.0-rc2.4-online.zip)**
-- [完整内置 Node 备用包](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.4/Ganlin-Cultivation-Planner-v1.0.0-rc2.4.zip)
-- [1.0 发布说明与 SHA-256](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/tag/v1.0.0-rc2.4)
+- **[下载 RC2.5 联网安装包（推荐）](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.5/Ganlin-Cultivation-Planner-v1.0.0-rc2.5-online.zip)**
+- [完整内置 Node 备用包](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/download/v1.0.0-rc2.5/Ganlin-Cultivation-Planner-v1.0.0-rc2.5.zip)
+- [1.0 发布说明与 SHA-256](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/releases/tag/v1.0.0-rc2.5)
 - [完整使用说明](使用说明.md) · [AI 配置指南](source/settings/AI-guide.md) · [功能验收](发布候选验收.md) · [安装专项验收](安装体验验收.md)
 - [历史 v0.9.6 及更早版本](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/installers) · [独立材料折算补丁](https://github.com/XYHRocky/BGI-Ganlin-Cultivation-Planner/tree/material-fold)
 
@@ -52,6 +52,8 @@ Windows 公开测试候选 RC2.3。双击一键安装，自动建立桌面快捷
 
 </details>
 
-RC2.4 提供两种安装包：推荐联网版（*-online.zip），自动检测已安装的 Node.js 22+，缺失时从多个镜像下载并按官方 SHA256 校验。若下载失败，从 QQ 反馈群 1128338336 获取官方 Node.js 22.24.0 Windows 安装程序（通常选 x64，Windows ARM64 则选 ARM64），安装完成后重新双击一键安装.cmd。也可改用包含 x64/ARM64 Node 的完整备用包（Ganlin-Cultivation-Planner-v1.0.0-rc2.4.zip）。其他缺失 BGI 依赖仍可能需要联网。不要下载 GitHub 自动生成的 Source code 源码 ZIP。
+RC2.5 提供两种安装包：推荐联网版（*-online.zip），自动检测已安装的 Node.js 22+，缺失时从多个镜像下载并按官方 SHA256 校验。若下载失败，从 QQ 反馈群 1128338336 获取官方 Node.js 22.24.0 Windows 安装程序（通常选 x64，Windows ARM64 则选 ARM64），安装完成后重新双击一键安装.cmd。也可改用包含 x64/ARM64 Node 的完整备用包（Ganlin-Cultivation-Planner-v1.0.0-rc2.5.zip）。其他缺失 BGI 依赖仍可能需要联网。不要下载 GitHub 自动生成的 Source code 源码 ZIP。
 
 RC2.4 安装器热修：修复 curl 下载进度误判为 PowerShell 致命错误；将下载诊断与真正的退出状态区分，放宽慢速网络超时。游戏运行代码与 RC2.3 相同，已有用户无需迁移配置。
+
+RC2.5：下载专项复查。优先本机已有资源及逐项验证缓存；错误网页、半截压缩包或哈希不符都会自动切换来源；整仓获取不可用则按固定版本逐项下载缺失依赖，不重下已验证文件。离线文件损坏会尝试可用网络源，安装窗口显示已等待时间。仍需要可访问官方资源或提供经过校验的备用文件；不关闭安全软件，不跳过校验。

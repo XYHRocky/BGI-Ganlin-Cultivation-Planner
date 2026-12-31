@@ -36,6 +36,9 @@ function Find-Node([string]$scratch){
    Write-Host "使用安装包内置的官方 Node $version ($arch)，SHA256 校验通过，无需联网下载 Node。"
    return $bundled
  }
+ $nodeCache=$null
+ if($env:LOCALAPPDATA){$nodeCache=Join-Path $env:LOCALAPPDATA ('GanlinCultivationPlanner\dependency-cache\node-'+$version+'\'+$arch+'\node.exe')}
+ if($nodeCache -and (Test-Path -LiteralPath $nodeCache -PathType Leaf)){try{if((Get-FileHash -LiteralPath $nodeCache -Algorithm SHA256).Hash -eq $exeHash -and (& $nodeCache --version) -eq $version){Write-Host '使用已校验 Node 本地缓存。';return $nodeCache}}catch{Write-Host 'Node 缓存不可用，继续查找。'}}
  if(!$UsePortableNode){
    $paths=@()
    $n=Get-Command node.exe -ErrorAction SilentlyContinue
@@ -74,8 +77,12 @@ function Find-Node([string]$scratch){
   $entry=$archive.GetEntry('node-'+$version+'-'+$arch+'/node.exe')
   if(!$entry){throw 'Node 解压文件名不匹配'}
   [IO.Compression.ZipFileExtensions]::ExtractToFile($entry,$dest,$false)
+  $licenseEntry=$archive.GetEntry('node-'+$version+'-'+$arch+'/LICENSE')
+  if(!$licenseEntry){throw '官方 Node ZIP 缺少许可证'}
+  [IO.Compression.ZipFileExtensions]::ExtractToFile($licenseEntry,(Join-Path $scratch 'LICENSE'),$false)
  }finally{$archive.Dispose()}
  if((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $exeHash){throw 'Node exe 校验失败；未执行下载文件。'}
+ if($nodeCache){try{New-Item -ItemType Directory -Path (Split-Path $nodeCache -Parent) -Force|Out-Null;$tmp=$nodeCache+'.partial-'+[guid]::NewGuid().ToString('N');Copy-Item -LiteralPath $dest -Destination $tmp;if((Get-FileHash -LiteralPath $tmp).Hash -eq $exeHash){Move-Item -LiteralPath $tmp -Destination $nodeCache -Force;Copy-Item -LiteralPath (Join-Path $scratch 'LICENSE') -Destination (Join-Path (Split-Path $nodeCache -Parent) 'LICENSE') -Force;return $nodeCache}}catch{Write-Host 'Node 缓存写入失败，本次不受影响。'}}
  return $dest
 }
 if(!$BGIRoot){$BGIRoot=Detect-BGI}
@@ -103,7 +110,7 @@ foreach($s in $sources|Select-Object -Unique){if(!(Test-Path -LiteralPath (Join-
 if(!$built){
  Write-Host '未找到兼容本地版本，从官方脚本仓库获取已验证 2.77 文件至临时目录。原插件不降级、不覆盖。'
  $dep=Join-Path $work 'official-dependency'
- $code=Invoke-InstallerNode $node @((Join-Path $src 'tools\download-legacy.mjs'),$dep)
+ $code=Invoke-InstallerNode $node (@((Join-Path $src 'tools\download-legacy.mjs'),$dep,(Join-Path $here 'dependencies\offline')) + @($sources|Where-Object {$_}))
  if($code -ne 0){throw '官方仓库下载失败；请检查网络或在 BGI 订阅背包材料统计 2.77 后重试。未安装增强版。'}
  $code=Invoke-InstallerNode $node @((Join-Path $src 'tools\sync-local.mjs'),$dep)
  if($code -ne 0){throw '官方依赖兼容检查失败；未安装增强版。'}

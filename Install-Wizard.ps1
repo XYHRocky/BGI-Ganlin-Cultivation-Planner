@@ -152,8 +152,9 @@ function Invoke-InstallStep([ValidateSet('Install-Local.ps1','Desktop.ps1')][str
  $body.Location=New-Object Drawing.Point(25,99);$body.Size=New-Object Drawing.Size(500,49)
  $body.Text='请保持联网。网络较慢时下载可能需要较长时间，完成后自动打开甘霖。'
  $form.Controls.AddRange(@($heading,$bar,$body))
+ $started=[DateTime]::UtcNow
  $timer=New-Object Windows.Forms.Timer;$timer.Interval=250
- $timer.Add_Tick({if($task.IsCompleted){$timer.Stop();$form.Close()}})
+ $timer.Add_Tick({if($task.IsCompleted){$timer.Stop();$form.Close()}else{$secs=[int]([DateTime]::UtcNow-$started).TotalSeconds;$body.Text=('请保持联网。慢速下载可能需要较长时间。已等待 '+[Math]::Floor($secs/60)+' 分 '+($secs%60)+' 秒。')}})
  $form.Add_FormClosing({if(!$task.IsCompleted){$_.Cancel=$true}})
  $failure=$null;$output=@()
  try{

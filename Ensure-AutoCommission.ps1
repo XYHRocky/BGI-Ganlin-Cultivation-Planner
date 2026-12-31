@@ -11,7 +11,10 @@ if(Test-Path -LiteralPath $dest){
  Write-Warning '已有同名目录但无法识别，未覆盖或启用。';return
 }
 $download=Join-Path $WorkRoot 'official-commission'
-$code=Invoke-InstallerNode $NodePath @((Join-Path $PSScriptRoot 'source\tools\download-commission.mjs'),$download)
+$offline=Join-Path $PSScriptRoot 'dependencies\offline'
+$local=@((Join-Path $offline 'AutoCommissionNova'))
+foreach($repo in @('bettergi-scripts-list','bettergi-scripts-list-git')){$local+=@(Join-Path $BGIRoot ('Repos\'+$repo+'\repo\js\AutoCommissionNova'))}
+$code=Invoke-InstallerNode $NodePath (@((Join-Path $PSScriptRoot 'source\tools\download-commission.mjs'),$download,$offline)+$local)
 if($code -ne 0){throw '官方委托依赖下载或校验失败；普通养成仍可使用。'}
 $m=Get-Content -LiteralPath (Join-Path $download 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
 if($m.name -ne '自动每日委托' -or $m.version -ne '1.0.5'){throw '委托版本不符，不安装。'}

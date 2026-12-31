@@ -30,8 +30,12 @@ if(Test-Path -LiteralPath $base){
 Write-Host '当前模型与完整1.0.42不一致；将下载官方完整资源包（约166 MB），整包校验后备份更新。'
 if(!$PackagePath){
  $offline=Join-Path $PSScriptRoot 'dependencies\offline\bettergi.assets.model.1.0.42.nupkg'
- if(Test-Path -LiteralPath $offline -PathType Leaf){$PackagePath=$offline;Write-Host '使用本地官方模型包，逐项校验。'}
- else{
+ if(Test-Path -LiteralPath $offline -PathType Leaf){
+  try{$expected=([BitConverter]::ToString([Convert]::FromBase64String('bIkWA3L9D5Ek9EduPzhj0e6tC+PuJqY44O/KBehT3C6WSpzTwTbEgCWevslphxnnYVnkwJI1mlOXThy+St7dSQ=='))).Replace('-','')
+   if((Get-Item -LiteralPath $offline).Length -eq 173951771 -and (Get-FileHash -LiteralPath $offline -Algorithm SHA512).Hash -eq $expected){$PackagePath=$offline;Write-Host '使用本地官方模型包，已核验。'}else{Write-Host '本地模型包校验不符，尝试联网。'}
+  }catch{Write-Host '本地模型包不可读，尝试联网。'}
+ }
+ if(!$PackagePath){
   $PackagePath=Join-Path $WorkRoot 'bettergi.assets.model.1.0.42.nupkg'
   $bytes=[Convert]::FromBase64String('bIkWA3L9D5Ek9EduPzhj0e6tC+PuJqY44O/KBehT3C6WSpzTwTbEgCWevslphxnnYVnkwJI1mlOXThy+St7dSQ==')
   $hex=([BitConverter]::ToString($bytes)).Replace('-','')

@@ -20,8 +20,12 @@ $dest=Join-Path $Parent "DesktopSDK-$version"
 if((Get-Item -LiteralPath $Parent).Attributes -band [IO.FileAttributes]::ReparsePoint){throw '备份目录不能是链接'}
 if(Test-Path -LiteralPath $dest){
  if((Get-Item -LiteralPath $dest).Attributes -band [IO.FileAttributes]::ReparsePoint){throw '组件目录不能是链接'}
- Confirm-Components $dest
- return
+ try{Confirm-Components $dest;return}catch{
+  # This directory is exclusively the Ganlin SDK cache. Keep invalid content as evidence.
+  $backup=Join-Path $Parent ('DesktopSDK-'+$version+'-invalid-'+[guid]::NewGuid().ToString('N'))
+  if((Resolve-Path -LiteralPath $dest).Path -ne $dest){throw '组件目录位置异常'}
+  [IO.Directory]::Move($dest,$backup);Write-Host '旧桌面组件缓存校验失败，已保留备份并重新获取。'
+ }
 }
 $id=[guid]::NewGuid().ToString('N')
 $cache=Join-Path $Parent "$id.nupkg"
@@ -30,8 +34,10 @@ try{
  if(!$PackageFile){
   [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
   $offline=Join-Path $PSScriptRoot "dependencies\offline\microsoft.web.webview2.$version.nupkg"
-  if(Test-Path -LiteralPath $offline -PathType Leaf){$PackageFile=$offline;Write-Host '使用本地 WebView2 SDK 包并按官方 SHA512 校验。'}
-  else{. (Join-Path $PSScriptRoot 'Get-VerifiedNuGet.ps1');Get-VerifiedNuGetPackage 'Microsoft.Web.WebView2' $version $cache $hash;$PackageFile=$cache}
+  if(Test-Path -LiteralPath $offline -PathType Leaf){
+   try{if((Get-FileHash -LiteralPath $offline -Algorithm SHA512).Hash -eq $hash){$PackageFile=$offline;Write-Host '使用本地 WebView2 SDK 包，SHA512 已确认。'}else{Write-Host '本地 WebView2 SDK 包校验不符，尝试联网。'}}catch{Write-Host '本地 WebView2 SDK 包不可读，尝试联网。'}
+  }
+  if(!$PackageFile){. (Join-Path $PSScriptRoot 'Get-VerifiedNuGet.ps1');Get-VerifiedNuGetPackage 'Microsoft.Web.WebView2' $version $cache $hash;$PackageFile=$cache}
  }
  if((Get-FileHash -LiteralPath $PackageFile -Algorithm SHA512).Hash -ne $hash){throw 'Microsoft WebView2 SDK 校验失败'}
  Add-Type -AssemblyName System.IO.Compression.FileSystem
