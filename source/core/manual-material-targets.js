@@ -22,7 +22,7 @@ export function parseMaterialInventoryTargets(text, materials, recipes, sourceCa
     const match=segment.match(/^(.+?)\s*[=＝:：]\s*(\d+(?:\s*[,，]\s*\d+){0,2})$/);
     if(!match)throw new Error(`材料目标格式错误：${segment}；示例 微光角菌=105;纳塔龙众=0,18,36`);
     const name=match[1].trim(), counts=match[2].split(/[,，]/).map(s=>Number(s.trim()));
-    if(counts.some(n=>!Number.isSafeInteger(n)||n<0||n>999999))throw new Error(`材料目标数量无效：${name}`);
+    if(counts.some(n=>!Number.isSafeInteger(n)||n<0||n>(name==='摩拉'?2147483647:999999)))throw new Error(`材料目标数量无效：${name}`);
     if(counts.length===1){
       const found=nameIds.get(name)??[];
       if(found.length!==1)throw new Error(`材料名称未收录或不唯一：${name}`);
@@ -71,4 +71,10 @@ export function augmentManualCatalog(materials, recipes, sourceCandidates, legac
     ensure(name,'localSpecialty',[name]);
   }
   return aliases;
+}
+export function augmentLeylineMaterials(materials){
+ for(const [id,name,kind] of [['202','摩拉','藏金之花'],['104003','大英雄的经验','启示之花']]){
+  if(materials[id]&&materials[id].name!==name)throw Error('地脉花材料 ID 冲突');
+  materials[id]={name,status:'supported',executionType:'leyLine',leyLineKind:kind,priority:1};
+ }
 }

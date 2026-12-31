@@ -25,7 +25,7 @@ if(!(Test-Root $BGIRoot)){throw '未找到安装好的增强版。请先运行�
 $BGIRoot=(Resolve-Path -LiteralPath $BGIRoot).Path
 $source=Join-Path $BGIRoot "User\JsScript\$plugin"
 $manifest=Get-Content -LiteralPath (Join-Path $source 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
-if($manifest.name -ne '角色一键养成增强版（社区测试）' -or $manifest.version -ne '0.9.6'){throw '插件版本不匹配；请安装 v0.9.6。'}
+if($manifest.name -ne '甘霖养成规划助手' -or $manifest.version -ne '1.0.0'){throw '插件版本不匹配；请安装 v1.0.0。'}
 if(!$Preview -and (Get-Process BetterGI,BetterGenshinImpact -ErrorAction SilentlyContinue)){throw '请正常退出 BGI，再创建配置组。'}
 $schema=Get-Content -LiteralPath (Join-Path $source 'settings.json') -Raw -Encoding UTF8|ConvertFrom-Json
 $actions=@('常规运行','角色养成增强版｜智能树脂与每日补委托','角色养成增强版｜智能材料采集')
@@ -37,7 +37,7 @@ if(Test-Path -LiteralPath $groupDir){
 }else{$existing=@()}
 $last=0
 foreach($g in $existing){if([int]$g.index -gt $last){$last=[int]$g.index}}
-$names=@('角色一键养成增强版',$actions[1],$actions[2])
+$names=@('角色一键养成增强版','甘霖养成规划助手｜智能树脂与养成','甘霖养成规划助手｜智能材料采集','甘霖养成规划助手｜智能补委托')
 $commission=Join-Path $BGIRoot 'User\JsScript\AutoCommissionNova\manifest.json'
 $hasCommission=$false
 if(Test-Path -LiteralPath $commission -PathType Leaf){
@@ -52,9 +52,11 @@ for($i=0;$i -lt $(if($MainOnly){1}else{$names.Count});$i++){
  $name=$names[$i];$path=Join-Path $groupDir ($name+'.json')
  if((Test-Path -LiteralPath $path) -or @($existing|Where-Object name -eq $name).Count){Write-Host "保留既有配置组：$name";continue}
  $last++
- $pr=Project $actions[$i] ($i -ne 0)
+ if($i -eq 3 -and !$hasCommission){continue}
+ $pr=Project $actions[[Math]::Min($i,2)] ($i -ne 0)
  $items=@($pr)
- if($i -eq 1 -and $hasCommission){
+ if($i -eq 3 -and $hasCommission){
+  $items=@()
   $items+=([ordered]@{name='自动每日委托';folderName='AutoCommissionNova';index=1;type='Javascript';status='Disabled';schedule='Daily';runNum=1;allowJsNotification=$false;allowJsHTTPHash='DENY';jsScriptSettingsObject=[ordered]@{showConfigEditor=$true;runMode='运行自动每日委托'}})
  }
  # Group-specific pathing override disabled; do not impose another player's party or strategy.
@@ -71,7 +73,7 @@ foreach($plan in $plans){
  Write-Host "已创建：$($plan.Path)"
 }
 if($MainOnly){Write-Host '打开 BGI 调度器，选择角色一键养成增强版进行完整培养；若想启用长期计划，可在同一个设置页保存目标。';return}
-Write-Host '在完整角色一键养成增强版设置中选择开启或更新长期每日设置（仅保存），再将两组按需加入一条龙。'
-if($hasCommission){Write-Host '已附带关闭状态的补委托项目。设置委托地区、队伍、历练点补足，关闭配置编辑后自行启用。'}
-else{Write-Host '未安装自动每日委托；如需要补委托，请先订阅并按 README 设置，再手动添加到智能树脂组。'}
+Write-Host '在完整角色一键养成增强版设置中选择开启或更新长期每日设置（仅保存），再在甘霖桌面配置中预览接入三个独立组。'
+if($hasCommission){Write-Host '已创建独立补委托组，默认关闭。设置委托地区、队伍、历练点补足，关闭配置编辑后自行启用。'}
+else{Write-Host '未安装自动每日委托；如需要补委托，请先订阅并按 README 设置，再运行本入口补建独立委托组。'}
 Write-Host '未启动任务，未改已有配置组、一条龙或原生树脂计划。'

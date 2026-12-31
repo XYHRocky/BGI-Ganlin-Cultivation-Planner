@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([string]$BGIRoot,[string]$LocalDependency,[switch]$DryRun,[switch]$UsePortableNode)
+param([string]$BGIRoot,[string]$LocalDependency,[string]$LocalDanicaDependency,[switch]$DryRun,[switch]$UsePortableNode,[switch]$OfferDesktop)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
@@ -87,13 +87,32 @@ if(!$built){
  & $node (Join-Path $src 'tools\sync-local.mjs') $dep
  if($LASTEXITCODE -ne 0){throw '官方依赖兼容检查失败；未安装增强版。'}
 }
-& (Join-Path $here 'Get-DanicaDependency.ps1') -SourceRoot $src -BGIRoot $BGIRoot
+& (Join-Path $here 'Get-DanicaDependency.ps1') -SourceRoot $src -BGIRoot $BGIRoot -LocalDependency $LocalDanicaDependency
+& $node (Join-Path $src 'tools\route-index.mjs') $BGIRoot $src
+if($LASTEXITCODE -ne 0){throw '无法生成本地路线索引，请更新官方仓库或检查索引格式'}
 $runtime=Join-Path $work 'runtime'
 & $node (Join-Path $src 'tools\build-production.mjs') $runtime | Out-Null
+ if($LASTEXITCODE -ne 0){throw '构建失败'}
+ # Reuse the installed BetterGI image templates only, never modify the host. Missing templates disable boss refill.
+ $resinAssets=Join-Path $BGIRoot 'GameTask\AutoBoss\Assets\1920x1080'
+ $destAssets=Join-Path $runtime 'resin-assets'
+ foreach($asset in @('open_resin_supplement_pane_button.png','fragile_resin_in_supplement_pane.png')){
+  $assetPath=Join-Path $resinAssets $asset
+  if(Test-Path -LiteralPath $assetPath){New-Item -ItemType Directory -Path $destAssets -Force|Out-Null;Copy-Item -LiteralPath $assetPath -Destination $destAssets}
+ }
+$ley=Join-Path $BGIRoot 'GameTask\AutoLeyLineOutcrop\Assets'
+$leyDest=Join-Path $runtime 'leyline-assets'
+if((Test-Path (Join-Path $ley 'LeyLineOutcropData.json')) -and (Test-Path (Join-Path $ley 'pathing'))){
+  New-Item -ItemType Directory -Path $leyDest -Force|Out-Null
+  foreach($rel in @('LeyLineOutcropData.json','icon','1920x1080','pathing')){
+    $from=Join-Path $ley $rel
+    if(Test-Path -LiteralPath $from){Copy-Item -LiteralPath $from -Destination (Join-Path $leyDest $rel) -Recurse}
+  }
+}
 if($LASTEXITCODE -ne 0){throw '组装失败'}
 & $node --check (Join-Path $runtime 'main.js');if($LASTEXITCODE -ne 0){throw '入口语法检查失败'}
 $manifest=Get-Content -LiteralPath (Join-Path $runtime 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
-if($manifest.name -ne '角色一键养成增强版（社区测试）' -or $manifest.version -ne '0.9.6'){throw '发行标识错误'}
+if($manifest.name -ne '甘霖养成规划助手' -or $manifest.version -ne '1.0.0'){throw '发行标识错误'}
 & (Join-Path $here 'Update-BGIModels.ps1') -BGIRoot $BGIRoot -WorkRoot $work -DryRun:$DryRun
 if($DryRun){Write-Host '预检成功。未安装，构建目录：' $runtime;return}
 # Keep original scripts and any prior community version. Use a new folder, backup old version before replacement.
@@ -101,12 +120,14 @@ if(Get-Process BetterGI,BetterGenshinImpact -ErrorAction SilentlyContinue){throw
 $backup=$null
 if(Test-Path -LiteralPath $dest){
  $current=Get-Content -LiteralPath (Join-Path $dest 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
- if($current.name -ne $manifest.name){throw '同名目录不是本社区版；未覆盖。'}
+ if($current.name -notin @($manifest.name,'角色一键养成增强版（社区测试）')){throw '同名目录不是本社区版；未覆盖。'}
  foreach($rel in @('record','data\route-overrides.json')){
   $from=Join-Path $dest $rel;$to=Join-Path $runtime $rel
   if(Test-Path -LiteralPath $from -PathType Container){foreach($f in Get-ChildItem -LiteralPath $from -File -Filter '*.json'){Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to $f.Name)}}
   elseif(Test-Path -LiteralPath $from -PathType Leaf){Copy-Item -LiteralPath $from -Destination $to -Force}
  }
+ & $node (Join-Path $src 'tools\restore-views.mjs') $runtime
+ if($LASTEXITCODE -ne 0){throw '未能核验旧长期计划，保留原目录'}
  $backupRoot=Join-Path $BGIRoot 'User\BGICommunityBackups'
  New-Item -ItemType Directory -Path $backupRoot -Force|Out-Null
  $backup=Join-Path $backupRoot ('GenshinCultivationPlanner-Community-'+(Get-Date -Format yyyyMMdd-HHmmss)+'-'+[guid]::NewGuid().ToString('N').Substring(0,6))
@@ -126,7 +147,7 @@ try{Copy-Item -LiteralPath $runtime -Destination $dest -Recurse -ErrorAction Sto
  if($backup -and !(Test-Path -LiteralPath $dest)){Move-Item -LiteralPath $backup -Destination $dest}
  throw
 }
-Write-Host '安装成功！原版插件未被更改。启动 BGI，在调度器添加「角色一键养成增强版（社区测试）」。'
+Write-Host '甘霖养成规划助手安装成功！原版插件未被更改。请按提示完成安装选项，再进入调度器选择「角色一键养成增强版」。'
 Write-Host '首次请选单次测试；先配置自己的队伍和已订阅路线。'
 try { & (Join-Path $here 'Ensure-AutoCommission.ps1') -BGIRoot $BGIRoot -NodePath $node -WorkRoot $work }
 catch { Write-Warning ('自动每日委托可选依赖未安装：'+$_.Exception.Message+'。不影响已安装的角色养成增强版；可重新运行安装器重试。') }
@@ -139,4 +160,8 @@ $resolvedWork=(Resolve-Path -LiteralPath $work).Path
 $resolvedTemp=(Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path.TrimEnd('\')
 if((Split-Path $resolvedWork -Parent) -eq $resolvedTemp -and (Split-Path $resolvedWork -Leaf) -match '^BGI-Community-[0-9a-f]{32}$' -and -not ((Get-Item -LiteralPath $resolvedWork).Attributes -band [IO.FileAttributes]::ReparsePoint)){
  try {Remove-Item -LiteralPath $resolvedWork -Recurse -Force -ErrorAction Stop}catch{Write-Host '安装已完成；临时构建目录未能清理，可稍后由系统清理。'}
+}
+if($OfferDesktop -and (Read-Host '可选创建「甘霖养成规划助手」桌面快捷方式？需下载并验证微软 WebView2 组件 [y/N]') -match '^(y|yes|是)$'){
+ try{& "$PSScriptRoot\Desktop.ps1" -BGIRoot $BGIRoot}
+ catch{Write-Warning ('快捷方式未完成，主程序安装不受影响。可改用 BGI 原生右键设置。'+$_.Exception.Message)}
 }

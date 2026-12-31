@@ -1,0 +1,15 @@
+{
+  "budget": 0,
+  "heroes": [
+    {
+      "level": 90,
+      "name": "北斗",
+      "talents": [
+        6,
+        9,
+        9
+      ]
+    }
+  ],
+  "fallback": "保留树脂"
+}

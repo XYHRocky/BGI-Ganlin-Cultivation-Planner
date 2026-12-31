@@ -128,6 +128,7 @@ function toTask(item) {
     bossName: material.bossName,
     sundaySelectedValue: material.sundaySelectedValue,
     materialName: material.name,
+    ...(material.leyLineKind?{leyLineKind:material.leyLineKind,stockGoal:item.owned+item.shortage}:{}),
     priority: material.priority ?? 0,
     cultivationPriority: item.cultivationPriority ?? 0,
     status: material.status,

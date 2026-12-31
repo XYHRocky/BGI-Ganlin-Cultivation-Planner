@@ -22,7 +22,7 @@ function filesBelow(directory) {
 test('清单、源码包、README和能力检查使用一致的版本与入口', () => {
   const manifest = json('manifest.json');
   assert.equal(manifest.version, json('package.json').version);
-  assert.equal(manifest.name, '角色一键养成增强版（社区测试）');
+  assert.equal(manifest.name, '甘霖养成规划助手');
   assert.ok(existsSync(path.join(root, manifest.main)));
   assert.ok(existsSync(path.join(root, manifest.settings_ui)));
   assert.match(text('README.md'), new RegExp(manifest.bgi_version.replaceAll('.', '\\.')));

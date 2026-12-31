@@ -77,19 +77,25 @@ export function limitDomainResinPolicyByPoints(policy, maxResin) {
   };
   const allocations = [];
   let remaining = maxResin;
+  let originalRemaining = Number.isSafeInteger(policy.originalPointsLimit) ? policy.originalPointsLimit : Infinity;
   for (const name of new Set(policy.priority)) {
     if (!choices[name]) throw new Error(`未知的秘境树脂类型：“${name}”`);
     let used = false;
-    for (const [type, field, label] of choices[name]) {
+    // 0.68/0.69 native maps mixed 20/40 old fields to one default tier; never mix tiers on a strict budget.
+    const originalAvailable=Math.floor(Math.min(remaining,originalRemaining)/20)*20;
+    const types=policy.strictNativeBudget&&name==='原粹树脂' ? choices[name].filter(([t])=>t===(originalAvailable%40===0?'original40':'original20')) : choices[name];
+    for (const [type, field, label] of types) {
       // 顺序只是优先级，不代表授权；还必须检查对应的原次数配置。
       const enabled = type.startsWith('original')
         ? policy.originalResinUseCount > 0 || policy[field] > 0 : policy[field] > 0;
       if (!enabled) continue;
       const pointsPerUse = RESIN_POINTS[type];
-      const count = Math.floor(remaining / pointsPerUse);
+      const cap = type === 'condensed' && Number.isSafeInteger(policy.condensedStockLimit) ? policy.condensedStockLimit : type === 'fragile' && Number.isSafeInteger(policy.fragileStockLimit) ? Math.min(policy.fragileStockLimit,policy.fragileResinUseCount) : type.startsWith('original') ? Math.floor(originalRemaining / pointsPerUse) : Infinity;
+      const count = Math.min(Math.floor(remaining / pointsPerUse), cap,policy.strictNativeBudget?999:Infinity);
       if (count === 0) continue;
       bounded[field] = count;
       remaining -= count * pointsPerUse;
+      if(type.startsWith('original')) originalRemaining -= count * pointsPerUse;
       allocations.push({ type, label, count, pointsPerUse });
       used = true;
     }
@@ -100,4 +106,39 @@ export function limitDomainResinPolicyByPoints(policy, maxResin) {
   }
   return { ...bounded, maxClaims: allocations.reduce((sum, item) => sum + item.count, 0),
     resinBudget: { maxResin, plannedResin: maxResin - remaining, unallocatedResin: remaining, allocations } };
+}
+
+// 0.69 exposes the exact unified model. Legacy ley-line count allows other types by default.
+// Fail before dispatch unless the native object preserves every count and original tier.
+export function configureStrictLeyLineResin(param, donor, policy){
+  if(!policy?.strictNativeBudget||typeof donor?.ResolveResinUsage!=='function'||typeof param?.ResolveResinUsage!=='function')throw Error('当前 BGI 不支持地脉花分项树脂限量（需新版原生接口）');
+  applyDomainResinPolicyToParam(donor,policy);
+  donor.ResolveResinUsage();
+  const expected={Original:(policy.originalResin20UseCount??0)+(policy.originalResin40UseCount??0),Condensed:policy.condensedResinUseCount,Transient:0,Fragile:policy.fragileResinUseCount};
+  const tier=policy.originalResin20UseCount?'Only20':policy.originalResin40UseCount?'Prefer40':null;
+  const name=value=>typeof value?.ToString==='function'?String(value.ToString()):String(value);
+  function check(u){
+    if(!u||name(u.Mode)!=='PerType'||Object.entries(expected).some(([k,v])=>Number(u.Counts?.[k])!==v)||tier&&name(u.OriginalTier)!==tier)
+      throw Error('地脉花限量参数回读不一致，未启动');
+  }
+  check(donor.ResinUsage);
+  param.ResinUsage=donor.ResinUsage;
+  param.ResolveResinUsage();
+  check(param.ResinUsage);
+  param.IsGoToSynthesizer=false;
+  param.TargetItems?.Clear();
+  return param;
+}
+
+// Real 0.69 single-condensed acceptance confirmed these legacy properties are exposed.
+// Do not dispatch a strict native claim unless every authorized count reads back.
+export function verifyStrictDomainResin(param,policy,maxClaims){
+ if(!policy?.strictNativeBudget)return false;
+ if(!Number.isSafeInteger(maxClaims)||maxClaims<1||maxClaims>9999)throw Error('严格秘境领奖次数无效');
+ param.DomainRoundNum=maxClaims;
+ const fields=['OriginalResinUseCount','OriginalResin20UseCount','OriginalResin40UseCount','CondensedResinUseCount','TransientResinUseCount','FragileResinUseCount'];
+ const expected=['originalResinUseCount','originalResin20UseCount','originalResin40UseCount','condensedResinUseCount','transientResinUseCount','fragileResinUseCount'];
+ if(param.SpecifyResinUse!==true||Number(param.DomainRoundNum)!==maxClaims||fields.some((f,i)=>Number(param[f])!==Number(policy[expected[i]]??0)))throw Error('严格秘境树脂次数回读不符，未调用原生任务');
+ if(param.AutoArtifactSalvage!==false)throw Error('禁止自动分解圣遗物');
+ return true;
 }

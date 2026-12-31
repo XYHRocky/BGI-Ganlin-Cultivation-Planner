@@ -346,7 +346,12 @@ test('精简设置页的级联默认值有效且不再暴露旧开关', () => {
   assert.deepEqual(daily.map(field => field.name), ['dailyAction','dailyFallback','dailySunday']);
   assert.equal(daily[0].default, '常规运行');
   assert.equal(daily[1].default, '保留树脂');
-  assert.equal(editableItems.length - nativeOnly.length - progress.length - daily.length, 46);
+  const joint = editableItems.filter(i=>['planJson','planKey','planRev'].includes(i.name));
+  assert.equal(joint.length,3);
+  const r3=editableItems.filter(i=>['smartGather','confirmGatherTeam','defaultBattleTeam','resinEnabled','trainingDomains','inventoryPreviewOnly','reduceMotion'].includes(i.name));
+  assert.equal(r3.length,7);
+  const r4=editableItems.filter(i=>i.name.startsWith('ganlin'));assert.equal(r4.length,10);assert.equal(r4.find(x=>x.name==='ganlinFragile').default,false);assert.equal(r4.find(x=>x.name==='ganlinFragileLimit').default,'2');
+  assert.equal(editableItems.length - nativeOnly.length - progress.length - daily.length - joint.length - r3.length - r4.length, 46);
   assert.equal(nativeOnly.length, 1);
   assert.equal(nativeOnly[0].type, 'checkbox');
   assert.equal(nativeOnly[0].default, false);

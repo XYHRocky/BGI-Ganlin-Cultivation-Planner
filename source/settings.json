@@ -2,7 +2,7 @@
   {
     "name": "basicSection",
     "type": "separator",
-    "label": "【角色一键养成】选择角色和目标后，自动计算、匹配并刷取材料。需要 BetterGI 0.66+ 和 OCR V6。"
+    "label": "甘霖养成规划助手 · v1.0 R4"
   },
   {
     "name": "executionConfirmed",
@@ -13,7 +13,7 @@
   {
     "name": "runPurpose",
     "type": "select",
-    "label": "运行用途",
+    "label": "运行用途（单角色、库存、独立圣遗物请先清空联合目标）",
     "options": [
       "正常培养",
       "仅刷角色圣遗物"
@@ -30,6 +30,133 @@
       "材料库存目标（跳过角色识别）"
     ],
     "default": "读取档案并执行"
+  },
+  {
+    "name": "planJson",
+    "label": "联合目标（可选）  留空用下方单角色或库存设置。按顺序填写，例如\n北斗 80+ 6/9/9；欧洛伦 90；原粹0\n+ 表示已突破，天赋不填则跳过。原粹上限未填为 0，路线另设。也可保留完整 JSON。",
+    "type": "input-text",
+    "default": ""
+  },
+  {
+    "name": "domainSection",
+    "type": "separator",
+    "label": "\n━━━━━━━━━━━━━━━━━ 培养材料秘境 ━━━━━━━━━━━━━━━━━\n"
+  },
+  {
+    "name": "domainTeamName",
+    "type": "input-text",
+    "label": "秘境队伍名称",
+    "default": ""
+  },
+  {
+    "name": "domainCombatStrategyName",
+    "type": "input-text",
+    "label": "秘境战斗策略（填已有策略名。留空沿用 BGI 默认，自动匹配可能失败）",
+    "default": ""
+  },
+  {
+    "name": "defaultBattleTeam",
+    "label": "默认战斗队（怪物、秘境、首领和圣遗物可单独覆盖）",
+    "type": "input-text",
+    "default": ""
+  },
+  {
+    "name": "resinEnabled",
+    "label": "允许树脂任务（关闭后含备用一起跳过）",
+    "type": "checkbox",
+    "default": true
+  },
+  {
+    "name": "trainingDomains",
+    "label": "启用天赋与武器培养秘境",
+    "type": "checkbox",
+    "default": true
+  },
+  {
+    "name": "inventoryPreviewOnly",
+    "label": "仅生成计划（读取档案和库存，不跑路线或树脂）",
+    "type": "checkbox",
+    "default": false
+  },
+  {
+    "name": "dailyAction",
+    "type": "select",
+    "label": "长期每日（可选，默认关闭）",
+    "options": [
+      "常规运行",
+      "开启或更新长期每日设置（仅保存）",
+      "角色养成增强版｜智能树脂与每日补委托",
+      "角色养成增强版｜智能材料采集",
+      "停用本账号长期计划"
+    ],
+    "default": "常规运行"
+  },
+  {
+    "name": "dailyFallback",
+    "type": "cascade-select",
+    "label": "长期备用（培养后剩余原粹，地脉花允许原生使用已有浓缩）",
+    "cascadeOptions": {
+      "保留或地脉花": [
+        "保留树脂",
+        "经验花（允许已有浓缩）",
+        "摩拉花（允许已有浓缩）"
+      ],
+      "圣遗物秘境": [
+        "圣遗物｜铭记之谷",
+        "圣遗物｜仲夏庭园",
+        "圣遗物｜无妄引咎密宫",
+        "圣遗物｜孤云凌霄之处",
+        "圣遗物｜华池岩岫",
+        "圣遗物｜芬德尼尔之顶",
+        "圣遗物｜山脊守望",
+        "圣遗物｜椛染之庭",
+        "圣遗物｜沉眠之庭",
+        "圣遗物｜缘觉塔",
+        "圣遗物｜岩中幽谷",
+        "圣遗物｜赤金的城墟",
+        "圣遗物｜熔铁的孤塞",
+        "圣遗物｜罪祸的终末",
+        "圣遗物｜临瀑之城",
+        "圣遗物｜褪色的剧场",
+        "圣遗物｜虹灵的净土",
+        "圣遗物｜荒废砌造坞",
+        "圣遗物｜霜凝的机枢",
+        "圣遗物｜月童的库藏",
+        "圣遗物｜山风的荆冕",
+        "圣遗物｜逆悬的冰河",
+        "圣遗物｜影蚀的遗伤（0.69+）"
+      ],
+      "培养秘境": [
+        "培养｜忘却之峡",
+        "培养｜太山府",
+        "培养｜菫色之庭",
+        "培养｜昏识塔",
+        "培养｜苍白的遗荣",
+        "培养｜蕴火的幽墟",
+        "培养｜无光的深都",
+        "培养｜荒坠的圣迹",
+        "培养｜塞西莉亚苗圃",
+        "培养｜震雷连山密宫",
+        "培养｜砂流之庭",
+        "培养｜有顶塔",
+        "培养｜深潮的余响",
+        "培养｜深古瞭望所",
+        "培养｜失落的月庭",
+        "培养｜妄念的创痕"
+      ]
+    },
+    "default": "保留树脂"
+  },
+  {
+    "name": "dailySunday",
+    "type": "select",
+    "label": "备用培养秘境的周日奖励组（其他日期自动匹配）",
+    "options": [
+      "1",
+      "2",
+      "3"
+    ],
+    "default": "1"
   },
   {
     "name": "materialInventoryTargets",
@@ -207,6 +334,20 @@
       ]
     },
     "default": "不选择角色"
+  },
+  {
+    "name": "domainRunMode",
+    "type": "cascade-select",
+    "label": "运行模式（自动匹配当天秘境）",
+    "cascadeOptions": {
+      "正式使用": [
+        "正式运行"
+      ],
+      "安全测试": [
+        "单次测试"
+      ]
+    },
+    "default": "正式运行"
   },
   {
     "name": "overlayProgress",
@@ -633,37 +774,6 @@
     "default": "80>90"
   },
   {
-    "name": "domainSection",
-    "type": "separator",
-    "label": "\n━━━━━━━━━━━━━━━━━━ 培养材料秘境 ━━━━━━━━━━━━━━━━━━\n"
-  },
-  {
-    "name": "domainRunMode",
-    "type": "cascade-select",
-    "label": "运行模式（自动匹配当天秘境）",
-    "cascadeOptions": {
-      "正式使用": [
-        "正式运行"
-      ],
-      "安全测试": [
-        "单次测试"
-      ]
-    },
-    "default": "正式运行"
-  },
-  {
-    "name": "domainTeamName",
-    "type": "input-text",
-    "label": "秘境队伍名称",
-    "default": ""
-  },
-  {
-    "name": "domainCombatStrategyName",
-    "type": "input-text",
-    "label": "秘境战斗策略",
-    "default": ""
-  },
-  {
     "name": "gatheringRouteSection",
     "type": "separator",
     "label": "\n━━━━━━━━━━━━━━━━━━ 地方特产路线 ━━━━━━━━━━━━━━━━━━\n"
@@ -678,6 +788,18 @@
     "name": "gatheringTeamName",
     "type": "input-text",
     "label": "地方特产队伍名称",
+    "default": ""
+  },
+  {
+    "name": "smartGather",
+    "label": "智能自动配队（仅采集，需专用预设队）",
+    "type": "checkbox",
+    "default": false
+  },
+  {
+    "name": "confirmGatherTeam",
+    "label": "再次输入专用采集队名称，授权仅调整此队",
+    "type": "input-text",
     "default": ""
   },
   {
@@ -906,87 +1028,7 @@
   {
     "name": "longPlanSection",
     "type": "separator",
-    "label": "长期每日计划（可选）"
-  },
-  {
-    "name": "dailyAction",
-    "type": "select",
-    "label": "长期每日计划（可选，默认关闭）\n① 选择角色、目标、队伍与备用项目。\n② 选择「开启或更新长期每日设置（仅保存）」，勾选允许实际执行，运行一次（不刷材料）。\n③ 关闭 BGI，双击原安装包中的「一键创建长期计划配置组.cmd」，再重开 BGI。\n④ 将生成的智能树脂与智能材料采集两组按需加入一条龙；关闭重复树脂任务。\n安装器会尝试自动安装官方补委托插件；生成组后按需启用并首次配置队伍。长期计划仅使用已授权树脂。",
-    "options": [
-      "常规运行",
-      "开启或更新长期每日设置（仅保存）",
-      "角色养成增强版｜智能树脂与每日补委托",
-      "角色养成增强版｜智能材料采集",
-      "停用本账号长期计划"
-    ],
-    "default": "常规运行"
-  },
-  {
-    "name": "dailyFallback",
-    "type": "cascade-select",
-    "label": "长期备用（培养后剩余原粹，地脉花允许原生使用已有浓缩）",
-    "cascadeOptions": {
-      "保留或地脉花": [
-        "保留树脂",
-        "经验花（允许已有浓缩）",
-        "摩拉花（允许已有浓缩）"
-      ],
-      "圣遗物秘境": [
-        "圣遗物｜铭记之谷",
-        "圣遗物｜仲夏庭园",
-        "圣遗物｜无妄引咎密宫",
-        "圣遗物｜孤云凌霄之处",
-        "圣遗物｜华池岩岫",
-        "圣遗物｜芬德尼尔之顶",
-        "圣遗物｜山脊守望",
-        "圣遗物｜椛染之庭",
-        "圣遗物｜沉眠之庭",
-        "圣遗物｜缘觉塔",
-        "圣遗物｜岩中幽谷",
-        "圣遗物｜赤金的城墟",
-        "圣遗物｜熔铁的孤塞",
-        "圣遗物｜罪祸的终末",
-        "圣遗物｜临瀑之城",
-        "圣遗物｜褪色的剧场",
-        "圣遗物｜虹灵的净土",
-        "圣遗物｜荒废砌造坞",
-        "圣遗物｜霜凝的机枢",
-        "圣遗物｜月童的库藏",
-        "圣遗物｜山风的荆冕",
-        "圣遗物｜逆悬的冰河",
-        "圣遗物｜影蚀的遗伤（0.69+）"
-      ],
-      "培养秘境": [
-        "培养｜忘却之峡",
-        "培养｜太山府",
-        "培养｜菫色之庭",
-        "培养｜昏识塔",
-        "培养｜苍白的遗荣",
-        "培养｜蕴火的幽墟",
-        "培养｜无光的深都",
-        "培养｜荒坠的圣迹",
-        "培养｜塞西莉亚苗圃",
-        "培养｜震雷连山密宫",
-        "培养｜砂流之庭",
-        "培养｜有顶塔",
-        "培养｜深潮的余响",
-        "培养｜深古瞭望所",
-        "培养｜失落的月庭",
-        "培养｜妄念的创痕"
-      ]
-    },
-    "default": "保留树脂"
-  },
-  {
-    "name": "dailySunday",
-    "type": "select",
-    "label": "备用培养秘境的周日奖励组（其他日期自动匹配）",
-    "options": [
-      "1",
-      "2",
-      "3"
-    ],
-    "default": "1"
+    "label": "进阶设置"
   },
   {
     "name": "advancedSection",
@@ -1343,6 +1385,99 @@
     "type": "input-text",
     "label": "每批最多路线条数（1-20，默认4；不足时自动缩短）",
     "default": "4"
+  },
+  {
+    "type": "separator",
+    "name": "jointSection",
+    "label": "共享计划绑定（一般无需填写） · 周本默认关闭，仅手动规划。专用队伍或策略缺失可能打不过。"
+  },
+  {
+    "name": "planKey",
+    "label": "计划绑定码（自动生成，不填 UID）",
+    "type": "input-text",
+    "default": ""
+  },
+  {
+    "name": "planRev",
+    "label": "共享计划基准修订",
+    "type": "input-text",
+    "default": "0"
+  },
+  {
+    "name": "reduceMotion",
+    "label": "减少动态效果",
+    "type": "checkbox",
+    "default": false
+  },
+  {
+    "name": "ganlinV4",
+    "label": "使用新版统一预算",
+    "default": false,
+    "type": "checkbox"
+  },
+  {
+    "name": "ganlinBudget",
+    "label": "每日原粹树脂上限",
+    "default": "200",
+    "type": "input-text"
+  },
+  {
+    "name": "ganlinLeyLineCountry",
+    "label": "地脉花地区",
+    "type": "select",
+    "options": [
+      "蒙德",
+      "璃月",
+      "稻妻",
+      "须弥",
+      "枫丹",
+      "纳塔",
+      "挪德卡莱",
+      "至冬"
+    ],
+    "default": "蒙德"
+  },
+  {
+    "name": "ganlinSets",
+    "label": "圣遗物多选（套装 JSON 数组）",
+    "default": "",
+    "type": "input-text"
+  },
+  {
+    "name": "ganlinDrafts",
+    "label": "分模式草稿（完整页面维护）",
+    "default": "",
+    "type": "input-text"
+  },
+  {
+    "name": "ganlinCondensed",
+    "label": "优先使用已有浓缩树脂",
+    "default": false,
+    "type": "checkbox"
+  },
+  {
+    "name": "ganlinFragile",
+    "label": "允许使用脆弱树脂（默认关闭）",
+    "type": "checkbox",
+    "default": false
+  },
+  {
+    "name": "ganlinFragileLimit",
+    "label": "每日最多使用脆弱树脂（个）",
+    "type": "input-text",
+    "default": "2"
+  },
+  {
+    "name": "ganlinCurrent",
+    "label": "未配置时沿用当前队伍",
+    "default": false,
+    "type": "checkbox"
+  },
+  {
+    "name": "ganlinSkipMissing",
+    "label": "已确认跳过缺失路线",
+    "default": false,
+    "type": "checkbox"
   },
   {
     "name": "sendRunSummary",

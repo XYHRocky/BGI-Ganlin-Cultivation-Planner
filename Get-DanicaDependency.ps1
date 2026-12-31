@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][string]$SourceRoot,[string]$BGIRoot)
+﻿param([Parameter(Mandatory=$true)][string]$SourceRoot,[string]$BGIRoot,[string]$LocalDependency)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 function Get-BlobHash([byte[]]$bytes) {
@@ -8,7 +8,7 @@ function Get-BlobHash([byte[]]$bytes) {
  try{return ([BitConverter]::ToString($sha.ComputeHash($m.ToArray())).Replace('-','').ToLowerInvariant())}finally{$sha.Dispose();$m.Dispose()}
 }
 $map=[ordered]@{'src/auto-fight.js'='0c8f6494e4ac70cac2b58e54ad2f110db83f967c';'src/boss-pathing.js'='72841d17136367d05edcd40549764f827d3faa0d';'src/reward.js'='df0b51ad7afe9cc4dcb7510a78ec08080ce1b5ea';'src/utils.js'='5734220a7abd8f47a20bdc894f6d4ca36fdc1b06';'assets/Pathing/嵌合海盘兽前往.json'='870de4a6b396e4740589a5f2d44763a574370311';'assets/RecognitionObject/box.png'='521895c43c191135dbfba35c3e03ec5709755e40';'assets/RecognitionObject/mainUi.png'='ac549cdd2d16e6ac31ab7de3b02561a36908d8ae'}
-$roots=@()
+$roots=@();if($LocalDependency){$roots+=@(Resolve-Path -LiteralPath $LocalDependency | Select-Object -ExpandProperty Path)}
 if($BGIRoot){$roots+=@(Join-Path $BGIRoot 'User\JsScript\批量讨伐角色养成材料BOSS');foreach($repo in @('bettergi-scripts-list','bettergi-scripts-list-git')){$roots+=@(Join-Path $BGIRoot ('Repos\'+$repo+'\repo\js\批量讨伐角色养成材料BOSS'))}}
 $target=Join-Path $SourceRoot 'community-danica'
 foreach($key in $map.Keys){

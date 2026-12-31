@@ -43,3 +43,20 @@ SOFTWARE.
 
 ## 可选自动每日委托依赖
 DarkFlameMaster 的 AutoCommissionNova 1.0.5：官方脚本仓库固定提交 1f86b63cb13ea9a08d7393d9fdda3c817130742c（https://github.com/babalae/bettergi-scripts-list ）。安装器仅在缺失时从官方仓库下载并核验，不再分发其原代码和识别素材；保留上游作者、文档与许可说明。
+
+
+## R3 自动采集配队来源
+
+参见 [冰城 2.8.2 与原鸣谢](ICE-NOTICE.md)。界面以用户提供的 V2.1 原型为基准。目录元数据来自 babalae/bettergi-scripts-list，提交 15fbfb08004cff98ac44989184c455e0564b5b9e，只含相关目录索引。
+
+## 甘霖界面素材
+
+项目的甘雨主题图标为非官方 AI 辅助同人形象，与游戏厂商和 BetterGI 无官方隶属关系，角色及相关权利归原权利人。未从识别模型提取角色、材料或套装图片。未改变 BGI 应用图标。
+
+- 用户提供 PNG，SHA-256 C3876A6E41D8762ADC10A08AB3DE30CFCB67F48DF2B62EB5CE0C6A3E672D5386。
+- 用户提供 Windows ICO，SHA-256 F2E3E6E274733924807C5DA80F26194FCAB5A436E482333A8DB29E11A8C3F1D0。
+- 交互依据用户确认的 V3.3 HTML。仅作交互参考，不随包导入演示状态。冰城 2.8.2 来源和授权限制继续适用，见 ICE-NOTICE.md。
+
+R4.2 首领单个脆弱补充识别复用安装者本地 BetterGI AutoBoss 1920×1080 模板（open_resin_supplement_pane_button.png 与 fragile_resin_in_supplement_pane.png），由安装器从实际宿主复制，来源：https://github.com/babalae/better-genshin-impact 。不修改宿主素材，不存在时跳过。
+
+- Mora recognition template: BetterGI 0.69.0, GPL-3.0, https://github.com/babalae/better-genshin-impact/blob/0.69.0/BetterGenshinImpact/GameTask/AutoLeyLineOutcrop/Assets/1920x1080/mora_icon.png
